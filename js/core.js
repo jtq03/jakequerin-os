@@ -48,7 +48,7 @@ const I={
 };
 
 /* ---------- BIOS ---------- */
-const LINES=[['JQ-BIOS v26.11   (c) Querin Systems. All rights reserved, some wrongs too.',''],['',''],['CPU: Curiosity @ 4.2 GHz ................. ','OK'],['Memory test: 22 years .................... ','OK'],['Detecting cameras ....... ','Sony A7 III found'],['Detecting printers ...... ','A1 Mini found (spaghetti risk: low)'],['Detecting aircraft ...... ','student pilot, do not disturb'],['Preparing photography and project disks . ','READY'],['Coffee level ........................... ','<span class="warn">LOW, continuing anyway</span>'],['','']];
+const LINES=[['JQ-BIOS v26.11   (c) Querin Systems. All rights reserved, some wrongs too.',''],['',''],['CPU: Curiosity @ 4.2 GHz ................. ','OK'],['Memory test ............................. ','OK'],['Detecting cameras ....... ','Sony A7 III found'],['Detecting printers ...... ','A1 Mini found (spaghetti risk: low)'],['Preparing photography and project disks . ','READY'],['Coffee level ........................... ','<span class="warn">LOW, continuing anyway</span>'],['','']];
 let biosRun=0;
 async function bios(){const run=++biosRun;const log=$('#log');log.innerHTML='';for(const [a,b] of LINES){if(run!==biosRun)return;const d=document.createElement('div');log.appendChild(d);for(const ch of a){d.textContent+=ch;await new Promise(r=>setTimeout(r,5))}await new Promise(r=>setTimeout(r,b?180:50));d.innerHTML+=b}$('#choose').classList.add('on')}
 let sel=0;const disks=$$('.disk');

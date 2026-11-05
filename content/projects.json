@@ -23,11 +23,11 @@
     "NOAA AWC API",
     "GitHub Pages"
    ],
-   "summary": "A weather dashboard for student pilots flying out of Waterloo, London and Toronto Pearson. Live METARs and TAFs, decoded into plain language, wrapped in a sky that matches the actual conditions.",
+   "summary": "A weather dashboard for Waterloo, London and Toronto Pearson. Live METARs and TAFs, decoded into plain language, wrapped in a sky that matches the actual conditions.",
    "sections": [
     {
      "h": "Why",
-     "p": "Checking weather before a lesson meant juggling raw METAR strings, three airport codes and a lot of squinting. I wanted one glance that tells you what the sky is doing, while still showing the original report so nothing gets lost in translation."
+     "p": "Comparing aviation weather meant juggling raw METAR strings, three airport codes and a lot of squinting. I wanted one glance that tells you what the sky is doing, while still showing the original report so nothing gets lost in translation."
     },
     {
      "h": "What it does",
@@ -47,7 +47,7 @@
     },
     {
      "h": "What I would explore next",
-     "p": "The next useful test is a real pre-lesson routine: can a student find the airport, identify the age of the report, and reach the official briefing tools without hunting? That is a design question to test, not a performance result I am claiming here."
+     "p": "The next useful test is a weather-checking routine: can someone find the airport, identify the age of the report, and reach the official briefing tools without hunting? That is a design question to test, not a performance result I am claiming here."
     }
    ],
    "images": [
@@ -62,7 +62,7 @@
     }
    ],
    "featured": true,
-   "context": "Independent product \u00b7 Live web app",
+   "context": "Independent product · Live web app",
    "outcome": "A working, installable weather companion for Southern Ontario. Official briefing tools remain the source for flight planning.",
    "question": "How do you make weather easier to read without hiding the report behind it?",
    "collection": "Product & code",
@@ -114,7 +114,7 @@
    "cover": "projects/thockwheel/overview.svg",
    "draft": true,
    "draftNote": "Needs photos or Bambu Studio screenshots of the print.",
-   "context": "Personal making project \u00b7 Mechanical prototype",
+   "context": "Personal making project · Mechanical prototype",
    "outcome": "A parametric design exploring a rolling, three-switch mechanism. Physical prototype imagery is still to come.",
    "question": "Turn a familiar keyboard click into a continuous, tactile interaction.",
    "collection": "Making",
@@ -158,7 +158,7 @@
    "cover": "projects/iphone-air-flow/overview.svg",
    "draft": true,
    "draftNote": "Needs photos of the case (and the pile of failed versions).",
-   "context": "Personal making project \u00b7 Physical prototype",
+   "context": "Personal making project · Physical prototype",
    "outcome": "Version 2.4 achieved the intended fit. Photos and documentation of the printed prototype are still to come.",
    "question": "Keep a thin phone thin, while making its buttons feel intentional.",
    "collection": "Making",
@@ -205,9 +205,9 @@
    "cover": "projects/lumeto/overview.svg",
    "draft": true,
    "draftNote": "Public role overview. Specific client and campaign assets will be added only when cleared for sharing.",
-   "context": "Professional work \u00b7 Marketing Associate co-op",
+   "context": "Professional work · Marketing Associate co-op",
    "outcome": "A role overview. Specific campaign assets and performance results are not included in this public case file.",
-   "question": "Translate a complex product into an educator\u2019s next useful step.",
+   "question": "Translate a complex product into an educator’s next useful step.",
    "collection": "UX & digital",
    "imageCaptions": [
     "Design study / project overview. This is a diagram, not a photograph of a finished product."
@@ -262,7 +262,7 @@
     "projects/beyond-the-seat/12.webp"
    ],
    "cover": "projects/beyond-the-seat/09.webp",
-   "context": "Team project \u00b7 Rogers UXperience Design Jam",
+   "context": "Team project · Rogers UXperience Design Jam",
    "outcome": "A perks-hub concept explored through a sports prediction game and immersive viewing. A rapid prototype, not a launched Rogers product.",
    "question": "Give customers a reason to return before asking them to redeem.",
    "collection": "UX & digital"
@@ -313,7 +313,7 @@
     "projects/safe-space/10.webp"
    ],
    "cover": "projects/safe-space/12.webp",
-   "context": "Team project \u00b7 Sun Life design-a-thon",
+   "context": "Team project · Sun Life design-a-thon",
    "outcome": "A one-day mental-health resource concept. My focus was ideation, interface design and usability testing; this is not a clinical service.",
    "question": "How can an unfamiliar resource feel welcoming enough to open?",
    "collection": "UX & digital"
@@ -362,7 +362,7 @@
     "projects/design-different/01.webp"
    ],
    "cover": "projects/design-different/12.webp",
-   "context": "Independent installation \u00b7 University of Waterloo",
+   "context": "Independent installation · University of Waterloo",
    "outcome": "Selected from more than 100 student installations to remain at the Stratford School.",
    "question": "A familiar visual language can be a useful way to challenge familiar thinking.",
    "collection": "Brand & print"
@@ -447,8 +447,8 @@
     "projects/logo/06.webp"
    ],
    "cover": "projects/logo/01.webp",
-   "context": "Identity design \u00b7 School rebrand competition",
-   "outcome": "The winning mark was adopted as Eastwood Collegiate Institute\u2019s visual identity.",
+   "context": "Identity design · School rebrand competition",
+   "outcome": "The winning mark was adopted as Eastwood Collegiate Institute’s visual identity.",
    "question": "Build a symbol the school community can make its own.",
    "collection": "Brand & print"
   },
@@ -492,9 +492,9 @@
     "projects/jake-os/overview.svg"
    ],
    "cover": "projects/jake-os/overview.svg",
-   "context": "Independent web project \u00b7 You are here",
+   "context": "Independent web project · You are here",
    "outcome": "Two focused workspaces: a photo studio and a project desk, connected by a shared listening room.",
-   "question": "Make exploring the work feel like discovering someone\u2019s computer.",
+   "question": "Make exploring the work feel like discovering someone’s computer.",
    "collection": "Product & code",
    "imageCaptions": [
     "Design study / project overview. This is a diagram, not a photograph of a finished product."

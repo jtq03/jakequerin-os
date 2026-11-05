@@ -6,33 +6,130 @@
  "email": "hello@jakequerin.com",
  "emailIsPlaceholder": true,
  "links": [
-  {"label": "Instagram", "url": "https://www.instagram.com/jakequerin/"},
-  {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jake-querin-238054173"},
-  {"label": "GitHub", "url": "https://github.com/jtq03"}
+  {
+   "label": "Instagram",
+   "url": "https://www.instagram.com/jakequerin/"
+  },
+  {
+   "label": "LinkedIn",
+   "url": "https://www.linkedin.com/in/jake-querin-238054173"
+  },
+  {
+   "label": "GitHub",
+   "url": "https://github.com/jtq03"
+  }
  ],
  "bio": [
   "I work across marketing, UX and web, and I like making complicated things feel obvious. Right now that means helping Lumeto explain AI-powered clinical simulation to educators who don't have time for jargon.",
-  "Outside of work I shoot on a Sony A7 III, print too many things on a Bambu A1 Mini, build little tools like Flightdeck for my flight training, and treat every keyboard as a project.",
+  "Outside of work I shoot on a Sony A7 III, print too many things on a Bambu A1 Mini, build little tools like Flightdeck, and treat every keyboard as a project.",
   "Before design, I danced competitively for most of my life, including representing Team Canada in Riesa, Germany in 2018, where my team took silver. The first question I ask about any design still comes from performing: what do I want the audience to feel?"
  ],
  "facts": [
-  ["Studied", "Global Business and Digital Arts, University of Waterloo"],
-  ["Exchange", "Malmö University, Sweden"],
-  ["Day job", "Marketing Associate, Lumeto"],
-  ["Camera", "Sony A7 III"],
-  ["Printer", "Bambu Lab A1 Mini"],
-  ["Training for", "Private pilot licence, out of CYKF"],
-  ["Firmware", "Team Canada dance, silver, 2018"]
+  [
+   "Studied",
+   "Global Business and Digital Arts, University of Waterloo"
+  ],
+  [
+   "Exchange",
+   "Malmö University, Sweden"
+  ],
+  [
+   "Day job",
+   "Marketing Associate, Lumeto"
+  ],
+  [
+   "Camera",
+   "Sony A7 III"
+  ],
+  [
+   "Printer",
+   "Bambu Lab A1 Mini"
+  ],
+  [
+   "Firmware",
+   "Team Canada dance, silver, 2018"
+  ]
  ],
  "available": "Not job hunting, but always up for a good side project: a shoot, a logo, a prototype, a strange 3D print.",
  "skills": [
-  {"id": "proto", "name": "Rapid Prototyping", "glyph": "⚡", "blurb": "Napkin to clickable before the meeting gets scheduled. Figma, code, cardboard, whatever gets the idea into someone's hands fastest.", "projects": ["beyond-the-seat", "flightdeck", "thockwheel"]},
-  {"id": "print", "name": "3D Printing", "glyph": "▲", "blurb": "CAD (often in code), slicing, printing, failing, printing again. Fidgets, phone cases, fixes, gifts.", "projects": ["thockwheel", "iphone-air-flow"]},
-  {"id": "ux", "name": "UI / UX", "glyph": "◐", "blurb": "Flows before screens. Making complicated systems feel obvious.", "projects": ["safe-space", "beyond-the-seat", "flightdeck"]},
-  {"id": "web", "name": "Web Dev", "glyph": "</>", "blurb": "HTML, CSS, JS, workers, CMS wrangling. This whole site is hand-built, which is sort of the point.", "projects": ["flightdeck", "jake-os", "lumeto"]},
-  {"id": "photo", "name": "Photography", "glyph": "◎", "blurb": "Travel and street, mostly on the A7 III. Colour is a personality trait.", "projects": []},
-  {"id": "brand", "name": "Branding", "glyph": "★", "blurb": "Logos, identities and packaging that tell a story.", "projects": ["eastwood-lions", "shoe-box", "design-different"]},
-  {"id": "mops", "name": "Marketing", "glyph": "✉", "blurb": "Email, automation, landing pages, webinars. The unglamorous stuff that makes the glamorous stuff work.", "projects": ["lumeto"]},
-  {"id": "elec", "name": "Electronics", "glyph": "⌁", "blurb": "Raspberry Pis, switches, magnets and keyboards louder than necessary.", "projects": ["thockwheel"]}
+  {
+   "id": "proto",
+   "name": "Rapid Prototyping",
+   "glyph": "⚡",
+   "blurb": "Napkin to clickable before the meeting gets scheduled. Figma, code, cardboard, whatever gets the idea into someone's hands fastest.",
+   "projects": [
+    "beyond-the-seat",
+    "flightdeck",
+    "thockwheel"
+   ]
+  },
+  {
+   "id": "print",
+   "name": "3D Printing",
+   "glyph": "▲",
+   "blurb": "CAD (often in code), slicing, printing, failing, printing again. Fidgets, phone cases, fixes, gifts.",
+   "projects": [
+    "thockwheel",
+    "iphone-air-flow"
+   ]
+  },
+  {
+   "id": "ux",
+   "name": "UI / UX",
+   "glyph": "◐",
+   "blurb": "Flows before screens. Making complicated systems feel obvious.",
+   "projects": [
+    "safe-space",
+    "beyond-the-seat",
+    "flightdeck"
+   ]
+  },
+  {
+   "id": "web",
+   "name": "Web Dev",
+   "glyph": "</>",
+   "blurb": "HTML, CSS, JS, workers, CMS wrangling. This whole site is hand-built, which is sort of the point.",
+   "projects": [
+    "flightdeck",
+    "jake-os",
+    "lumeto"
+   ]
+  },
+  {
+   "id": "photo",
+   "name": "Photography",
+   "glyph": "◎",
+   "blurb": "Travel and street, mostly on the A7 III. Colour is a personality trait.",
+   "projects": []
+  },
+  {
+   "id": "brand",
+   "name": "Branding",
+   "glyph": "★",
+   "blurb": "Logos, identities and packaging that tell a story.",
+   "projects": [
+    "eastwood-lions",
+    "shoe-box",
+    "design-different"
+   ]
+  },
+  {
+   "id": "mops",
+   "name": "Marketing",
+   "glyph": "✉",
+   "blurb": "Email, automation, landing pages, webinars. The unglamorous stuff that makes the glamorous stuff work.",
+   "projects": [
+    "lumeto"
+   ]
+  },
+  {
+   "id": "elec",
+   "name": "Electronics",
+   "glyph": "⌁",
+   "blurb": "Raspberry Pis, switches, magnets and keyboards louder than necessary.",
+   "projects": [
+    "thockwheel"
+   ]
+  }
  ]
 }
