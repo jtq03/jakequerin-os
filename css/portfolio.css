@@ -1,0 +1,62 @@
+/* ======== JakePad Reader (case studies) ======== */
+.csw .body{background:#e9e6df}
+.cs{max-width:760px;margin:0 auto;background:#fffdf8;color:#1c1b19;font-family:"DM Sans",system-ui,sans-serif;min-height:100%;box-shadow:0 0 0 1px #d6d0c4}
+.cs-hero{background:var(--pc);aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}
+.cs-heroimg{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.cs-head{padding:26px clamp(18px,5vw,44px) 10px}
+.cs-kind{font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--pc);filter:brightness(.8)}
+.cs h1{font-size:clamp(30px,6vw,52px);line-height:.95;letter-spacing:-.03em;margin:10px 0 12px;font-weight:800}
+.cs-wip{display:inline-block;vertical-align:middle;font:700 11px/1 "IBM Plex Mono",monospace;background:#ffd166;color:#1c1b19;padding:5px 7px;border-radius:4px;letter-spacing:.08em}
+.cs-sum{font-size:18px;line-height:1.5;max-width:60ch}
+.cs-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0 6px;padding:14px 0;border-top:1px solid #e3ddd1;border-bottom:1px solid #e3ddd1}
+.cs-meta dt{font:600 10px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a8478;margin-bottom:6px}
+.cs-meta dd{font-size:14px;line-height:1.4}
+.cs-tag{display:inline-block;background:#f0ebe1;border-radius:999px;padding:2px 9px;margin:0 4px 4px 0;font-size:12px}
+.cs-links{margin:14px 0 4px;display:flex;gap:10px;flex-wrap:wrap}
+.cs-links a{background:#1c1b19;color:#fffdf8;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
+.cs-body{padding:6px clamp(18px,5vw,44px) 20px}
+.cs-body section{margin:22px 0 10px}
+.cs-body h2{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.cs-body p{font-size:16px;line-height:1.65;max-width:62ch;color:#33302b}
+.cs-body figure{margin:22px calc(-1 * clamp(18px,5vw,44px))}
+.cs-body figure img,.cs-gal img{width:100%;display:block;cursor:zoom-in;background:#eee}
+.cs-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:22px}
+.cs-gal img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.cs-note{margin-top:22px;padding:12px 14px;background:#fff6d6;border:1px dashed #d4b44a;border-radius:6px;font-size:14px!important}
+.cs-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:18px clamp(18px,5vw,44px) 30px;border-top:1px solid #e3ddd1}
+.cs-foot button{font-weight:700;padding:10px 14px;border-radius:8px;background:#f0ebe1}
+.cs-foot button:hover{background:var(--pc);color:#fff}
+.lbx{position:fixed;inset:0;z-index:30000;background:rgba(10,10,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out;padding:16px}
+.lbx img{max-width:100%;max-height:90vh;box-shadow:0 20px 60px #000}
+.lbx span{color:#999;font:12px "IBM Plex Mono",monospace}
+
+/* ======== My Projects explorer ======== */
+.projx .body{background:#fff;display:flex;flex-direction:column}
+.px-addr{margin:2px 2px 0;padding:3px 6px;font-size:11px;background:#fff}
+.px-grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:12px;align-content:start}
+.px-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;text-align:center;color:#000}
+.px-item:hover .px-nm,.px-item:focus .px-nm{background:#0a246a;color:#fff}
+.px-th{position:relative;width:100%;aspect-ratio:4/3;background:#ddd center/cover;border:2px solid #fff;box-shadow:1px 1px 0 #808080,-1px -1px 0 #dfdfdf,2px 3px 0 rgba(0,0,0,.25)}
+.px-th i{position:absolute;right:4px;top:4px;font:700 9px/1 Tahoma,sans-serif;background:#ffd166;padding:3px 4px;font-style:normal}
+.px-nm{font-size:12px;font-weight:700;padding:1px 4px;line-height:1.2}
+.px-k{font-size:10px;color:#666}
+
+/* ======== Say Hi ======== */
+.hiw .body{background:#fff;font-family:"DM Sans",system-ui,sans-serif;color:#222;display:flex;flex-direction:column}
+.hi-row{display:flex;gap:8px;padding:9px 14px;border-bottom:1px solid #eee;font-size:13px}
+.hi-row span{color:#888;width:58px;flex:none}
+.hi-msg{flex:1;padding:14px;font-size:15px;line-height:1.55}
+.hi-links{margin-top:12px;font-size:13px}
+.hi-links a{color:#2f6fd6}
+.hi-act{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #eee}
+.hi-send{background:#2f6fd6;color:#fff;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:6px}
+.hi-copy{padding:8px 14px;border-radius:6px;background:#f0f0f0;font-weight:600}
+.ab-hi{background:#111;color:#fff;padding:6px 12px;border-radius:4px}
+
+/* ======== hooks into existing apps ======== */
+.ps-open{display:block;width:100%;margin:8px 0;padding:7px;background:#31a8ff;color:#001e36;font-weight:800;border-radius:4px}
+.ps-draft{font-size:9px;background:#ffd166;color:#222;padding:1px 4px;border-radius:3px;vertical-align:middle}
+.sl-proj{margin:2px 0 10px;padding:9px 10px;background:rgba(18,163,106,.1);border:1px solid rgba(18,163,106,.35);border-radius:6px;font-size:12px;line-height:1.4}
+.sl-proj p{margin:4px 0 8px;color:#bbb}
+.jph-fd{display:block;width:100%;margin:2px 0 12px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.22);color:#fff;font-weight:600;text-align:left}
+.br-pic img{object-fit:contain}

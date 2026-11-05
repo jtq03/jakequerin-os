@@ -1,0 +1,1205 @@
+{
+ "generated": "2026-11-04T23:54:44.885Z",
+ "albums": [
+  {
+   "id": "lake-como",
+   "title": "Lake Como",
+   "place": "Lombardy, Italy",
+   "blurb": "Ferries, terracotta, and water that looks colour-graded before you even touch it.",
+   "order": 1,
+   "cover": "dsc04267-2",
+   "photos": [
+    {
+     "id": "dsc04159-2",
+     "sm": "media/photos/lake-como/dsc04159-2-sm.webp",
+     "lg": "media/photos/lake-como/dsc04159-2-lg.webp",
+     "w": 5107,
+     "h": 3405,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/10",
+      "shutter": "1/320s",
+      "iso": 100,
+      "focal": "32mm"
+     }
+    },
+    {
+     "id": "dsc04198-2",
+     "sm": "media/photos/lake-como/dsc04198-2-sm.webp",
+     "lg": "media/photos/lake-como/dsc04198-2-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/200s",
+      "iso": 200,
+      "focal": "37mm"
+     }
+    },
+    {
+     "id": "dsc04246",
+     "sm": "media/photos/lake-como/dsc04246-sm.webp",
+     "lg": "media/photos/lake-como/dsc04246-lg.webp",
+     "w": 5705,
+     "h": 3803,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/320s",
+      "iso": 125,
+      "focal": "59mm"
+     }
+    },
+    {
+     "id": "dsc04267-2",
+     "sm": "media/photos/lake-como/dsc04267-2-sm.webp",
+     "lg": "media/photos/lake-como/dsc04267-2-lg.webp",
+     "w": 5848,
+     "h": 3899,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/320s",
+      "iso": 200,
+      "focal": "60mm"
+     }
+    },
+    {
+     "id": "dsc04306-2",
+     "sm": "media/photos/lake-como/dsc04306-2-sm.webp",
+     "lg": "media/photos/lake-como/dsc04306-2-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/200s",
+      "iso": 250,
+      "focal": "41mm"
+     }
+    },
+    {
+     "id": "dsc04348",
+     "sm": "media/photos/lake-como/dsc04348-sm.webp",
+     "lg": "media/photos/lake-como/dsc04348-lg.webp",
+     "w": 3157,
+     "h": 4735,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/9",
+      "shutter": "1/200s",
+      "iso": 125,
+      "focal": "64mm"
+     }
+    },
+    {
+     "id": "dsc04390-2",
+     "sm": "media/photos/lake-como/dsc04390-2-sm.webp",
+     "lg": "media/photos/lake-como/dsc04390-2-lg.webp",
+     "w": 2765,
+     "h": 4148,
+     "orientation": "portrait",
+     "color": "rgb(72,168,168)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/14",
+      "shutter": "1/200s",
+      "iso": 160,
+      "focal": "70mm"
+     }
+    },
+    {
+     "id": "dsc04423",
+     "sm": "media/photos/lake-como/dsc04423-sm.webp",
+     "lg": "media/photos/lake-como/dsc04423-lg.webp",
+     "w": 6000,
+     "h": 2571,
+     "orientation": "landscape",
+     "color": "rgb(8,120,184)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/14",
+      "shutter": "1/200s",
+      "iso": 100,
+      "focal": "52mm"
+     }
+    }
+   ],
+   "coords": [
+    46,
+    9
+   ]
+  },
+  {
+   "id": "chamonix",
+   "title": "Chamonix",
+   "place": "Haute-Savoie, France",
+   "blurb": "Mont Blanc doing its thing while I tried to keep my hands warm enough to shoot.",
+   "order": 2,
+   "cover": "dsc02816",
+   "photos": [
+    {
+     "id": "dsc02707",
+     "sm": "media/photos/chamonix/dsc02707-sm.webp",
+     "lg": "media/photos/chamonix/dsc02707-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(200,200,200)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/4.5",
+      "shutter": "1/1250s",
+      "iso": 250,
+      "focal": "28mm"
+     }
+    },
+    {
+     "id": "dsc02758",
+     "sm": "media/photos/chamonix/dsc02758-sm.webp",
+     "lg": "media/photos/chamonix/dsc02758-lg.webp",
+     "w": 5882,
+     "h": 3309,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/4.5",
+      "shutter": "1/1000s",
+      "iso": 64,
+      "focal": "31mm"
+     }
+    },
+    {
+     "id": "dsc02785",
+     "sm": "media/photos/chamonix/dsc02785-sm.webp",
+     "lg": "media/photos/chamonix/dsc02785-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5",
+      "shutter": "1/1000s",
+      "iso": 100,
+      "focal": "58mm"
+     }
+    },
+    {
+     "id": "dsc02816",
+     "sm": "media/photos/chamonix/dsc02816-sm.webp",
+     "lg": "media/photos/chamonix/dsc02816-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(136,152,168)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5",
+      "shutter": "1/640s",
+      "iso": 80,
+      "focal": "52mm"
+     }
+    },
+    {
+     "id": "dsc02840",
+     "sm": "media/photos/chamonix/dsc02840-sm.webp",
+     "lg": "media/photos/chamonix/dsc02840-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(24,24,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/640s",
+      "iso": 80,
+      "focal": "64mm"
+     }
+    },
+    {
+     "id": "dsc02889",
+     "sm": "media/photos/chamonix/dsc02889-sm.webp",
+     "lg": "media/photos/chamonix/dsc02889-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(184,184,184)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/640s",
+      "iso": 250,
+      "focal": "28mm"
+     }
+    },
+    {
+     "id": "dsc02940",
+     "sm": "media/photos/chamonix/dsc02940-sm.webp",
+     "lg": "media/photos/chamonix/dsc02940-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(152,168,200)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/3.5",
+      "shutter": "1/1000s",
+      "iso": 100,
+      "focal": "31mm"
+     }
+    },
+    {
+     "id": "dsc02988",
+     "sm": "media/photos/chamonix/dsc02988-sm.webp",
+     "lg": "media/photos/chamonix/dsc02988-lg.webp",
+     "w": 2968,
+     "h": 4452,
+     "orientation": "portrait",
+     "color": "rgb(184,184,184)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/4",
+      "shutter": "1/1250s",
+      "iso": 100,
+      "focal": "38mm"
+     }
+    }
+   ],
+   "coords": [
+    46,
+    7
+   ]
+  },
+  {
+   "id": "bergen",
+   "title": "Bergen",
+   "place": "Vestland, Norway",
+   "blurb": "Fjords, wooden houses and the rare dry afternoon.",
+   "order": 3,
+   "cover": "dsc03197-2",
+   "photos": [
+    {
+     "id": "dsc03197-2",
+     "sm": "media/photos/bergen/dsc03197-2-sm.webp",
+     "lg": "media/photos/bergen/dsc03197-2-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(72,136,200)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/13",
+      "shutter": "1/320s",
+      "iso": 250,
+      "focal": "64mm"
+     }
+    },
+    {
+     "id": "dsc03265",
+     "sm": "media/photos/bergen/dsc03265-sm.webp",
+     "lg": "media/photos/bergen/dsc03265-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(88,168,168)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/500s",
+      "iso": 400,
+      "focal": "70mm"
+     }
+    },
+    {
+     "id": "dsc03352",
+     "sm": "media/photos/bergen/dsc03352-sm.webp",
+     "lg": "media/photos/bergen/dsc03352-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/320s",
+      "iso": 320,
+      "focal": "63mm"
+     }
+    },
+    {
+     "id": "dsc03457",
+     "sm": "media/photos/bergen/dsc03457-sm.webp",
+     "lg": "media/photos/bergen/dsc03457-lg.webp",
+     "w": 5825,
+     "h": 2496,
+     "orientation": "landscape",
+     "color": "rgb(120,136,152)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/640s",
+      "iso": 160,
+      "focal": "52mm"
+     }
+    },
+    {
+     "id": "dsc03561",
+     "sm": "media/photos/bergen/dsc03561-sm.webp",
+     "lg": "media/photos/bergen/dsc03561-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(24,24,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/640s",
+      "iso": 200,
+      "focal": "28mm"
+     }
+    },
+    {
+     "id": "dsc03625",
+     "sm": "media/photos/bergen/dsc03625-sm.webp",
+     "lg": "media/photos/bergen/dsc03625-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/400s",
+      "iso": 800,
+      "focal": "49mm"
+     }
+    },
+    {
+     "id": "dsc03733",
+     "sm": "media/photos/bergen/dsc03733-sm.webp",
+     "lg": "media/photos/bergen/dsc03733-lg.webp",
+     "w": 3609,
+     "h": 5414,
+     "orientation": "portrait",
+     "color": "rgb(72,104,136)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/400s",
+      "iso": 200,
+      "focal": "54mm"
+     }
+    },
+    {
+     "id": "dsc03811",
+     "sm": "media/photos/bergen/dsc03811-sm.webp",
+     "lg": "media/photos/bergen/dsc03811-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(88,104,104)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/200s",
+      "iso": 1000,
+      "focal": "62mm"
+     }
+    }
+   ],
+   "coords": [
+    60,
+    5
+   ]
+  },
+  {
+   "id": "banff",
+   "title": "Banff",
+   "place": "Alberta, Canada",
+   "blurb": "Proof that the postcards aren't lying.",
+   "order": 4,
+   "cover": "dsc01248",
+   "photos": [
+    {
+     "id": "dsc00601",
+     "sm": "media/photos/banff/dsc00601-sm.webp",
+     "lg": "media/photos/banff/dsc00601-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(88,152,200)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/1000s",
+      "iso": 64,
+      "focal": "70mm"
+     }
+    },
+    {
+     "id": "dsc00741",
+     "sm": "media/photos/banff/dsc00741-sm.webp",
+     "lg": "media/photos/banff/dsc00741-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(72,120,152)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "----",
+      "aperture": null,
+      "shutter": "1/800s",
+      "iso": 80,
+      "focal": null
+     }
+    },
+    {
+     "id": "dsc00867",
+     "sm": "media/photos/banff/dsc00867-sm.webp",
+     "lg": "media/photos/banff/dsc00867-lg.webp",
+     "w": 12000,
+     "h": 8000,
+     "orientation": "landscape",
+     "color": "rgb(120,152,136)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "----",
+      "aperture": null,
+      "shutter": "1/160s",
+      "iso": 400,
+      "focal": null
+     }
+    },
+    {
+     "id": "dsc00952",
+     "sm": "media/photos/banff/dsc00952-sm.webp",
+     "lg": "media/photos/banff/dsc00952-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/320s",
+      "iso": 125,
+      "focal": "31mm"
+     }
+    },
+    {
+     "id": "dsc01048",
+     "sm": "media/photos/banff/dsc01048-sm.webp",
+     "lg": "media/photos/banff/dsc01048-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/160s",
+      "iso": 320,
+      "focal": "69mm"
+     }
+    },
+    {
+     "id": "dsc01100",
+     "sm": "media/photos/banff/dsc01100-sm.webp",
+     "lg": "media/photos/banff/dsc01100-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(248,248,248)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/13",
+      "shutter": "1/125s",
+      "iso": 160,
+      "focal": "28mm"
+     }
+    },
+    {
+     "id": "dsc01161",
+     "sm": "media/photos/banff/dsc01161-sm.webp",
+     "lg": "media/photos/banff/dsc01161-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(200,200,216)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/400s",
+      "iso": 50,
+      "focal": "70mm"
+     }
+    },
+    {
+     "id": "dsc01248",
+     "sm": "media/photos/banff/dsc01248-sm.webp",
+     "lg": "media/photos/banff/dsc01248-lg.webp",
+     "w": 5886,
+     "h": 3924,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/400s",
+      "iso": 100,
+      "focal": "28mm"
+     }
+    }
+   ],
+   "coords": [
+    51,
+    -116
+   ]
+  },
+  {
+   "id": "copenhagen-christmas",
+   "title": "Copenhagen at Christmas",
+   "place": "Copenhagen, Denmark",
+   "blurb": "A solo December walk through markets, lights and 3pm sunsets.",
+   "order": 5,
+   "cover": "dsc05148",
+   "photos": [
+    {
+     "id": "dsc04924",
+     "sm": "media/photos/copenhagen-christmas/dsc04924-sm.webp",
+     "lg": "media/photos/copenhagen-christmas/dsc04924-lg.webp",
+     "w": 3537,
+     "h": 5305,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5",
+      "shutter": "1/125s",
+      "iso": 400,
+      "focal": "56mm"
+     }
+    },
+    {
+     "id": "dsc04972-2",
+     "sm": "media/photos/copenhagen-christmas/dsc04972-2-sm.webp",
+     "lg": "media/photos/copenhagen-christmas/dsc04972-2-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,104,200)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/1000s",
+      "iso": 250,
+      "focal": "68mm"
+     }
+    },
+    {
+     "id": "dsc05032",
+     "sm": "media/photos/copenhagen-christmas/dsc05032-sm.webp",
+     "lg": "media/photos/copenhagen-christmas/dsc05032-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(104,184,184)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/320s",
+      "iso": 100,
+      "focal": "67mm"
+     }
+    },
+    {
+     "id": "dsc05089",
+     "sm": "media/photos/copenhagen-christmas/dsc05089-sm.webp",
+     "lg": "media/photos/copenhagen-christmas/dsc05089-lg.webp",
+     "w": 3763,
+     "h": 5645,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/11",
+      "shutter": "1/125s",
+      "iso": 1250,
+      "focal": "70mm"
+     }
+    },
+    {
+     "id": "dsc05148",
+     "sm": "media/photos/copenhagen-christmas/dsc05148-sm.webp",
+     "lg": "media/photos/copenhagen-christmas/dsc05148-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/125s",
+      "iso": 2000,
+      "focal": "61mm"
+     }
+    },
+    {
+     "id": "dsc05182",
+     "sm": "media/photos/copenhagen-christmas/dsc05182-sm.webp",
+     "lg": "media/photos/copenhagen-christmas/dsc05182-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/125s",
+      "iso": 6400,
+      "focal": "60mm"
+     }
+    },
+    {
+     "id": "dsc05232",
+     "sm": "media/photos/copenhagen-christmas/dsc05232-sm.webp",
+     "lg": "media/photos/copenhagen-christmas/dsc05232-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/125s",
+      "iso": 2500,
+      "focal": "60mm"
+     }
+    },
+    {
+     "id": "dsc05267",
+     "sm": "media/photos/copenhagen-christmas/dsc05267-sm.webp",
+     "lg": "media/photos/copenhagen-christmas/dsc05267-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/125s",
+      "iso": 250,
+      "focal": "44mm"
+     }
+    }
+   ],
+   "coords": [
+    56,
+    13
+   ]
+  },
+  {
+   "id": "stockholm",
+   "title": "Stockholm",
+   "place": "Stockholm, Sweden",
+   "blurb": "Gamla stan, waterfront light and a lot of walking.",
+   "order": 6,
+   "cover": "dsc05503",
+   "photos": [
+    {
+     "id": "dsc05386",
+     "sm": "media/photos/stockholm/dsc05386-sm.webp",
+     "lg": "media/photos/stockholm/dsc05386-lg.webp",
+     "w": 3483,
+     "h": 5225,
+     "orientation": "portrait",
+     "color": "rgb(8,8,24)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/80s",
+      "iso": 2000,
+      "focal": "60mm"
+     }
+    },
+    {
+     "id": "dsc05503",
+     "sm": "media/photos/stockholm/dsc05503-sm.webp",
+     "lg": "media/photos/stockholm/dsc05503-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/100s",
+      "iso": 800,
+      "focal": "61mm"
+     }
+    },
+    {
+     "id": "dsc05602",
+     "sm": "media/photos/stockholm/dsc05602-sm.webp",
+     "lg": "media/photos/stockholm/dsc05602-lg.webp",
+     "w": 3217,
+     "h": 4825,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/250s",
+      "iso": 400,
+      "focal": "70mm"
+     }
+    },
+    {
+     "id": "dsc05682",
+     "sm": "media/photos/stockholm/dsc05682-sm.webp",
+     "lg": "media/photos/stockholm/dsc05682-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(56,72,88)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/8",
+      "shutter": "1/250s",
+      "iso": 400,
+      "focal": "70mm"
+     }
+    },
+    {
+     "id": "dsc05785",
+     "sm": "media/photos/stockholm/dsc05785-sm.webp",
+     "lg": "media/photos/stockholm/dsc05785-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/9",
+      "shutter": "1/250s",
+      "iso": 640,
+      "focal": "57mm"
+     }
+    },
+    {
+     "id": "dsc05880",
+     "sm": "media/photos/stockholm/dsc05880-sm.webp",
+     "lg": "media/photos/stockholm/dsc05880-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/80s",
+      "iso": 2500,
+      "focal": "60mm"
+     }
+    },
+    {
+     "id": "dsc06001",
+     "sm": "media/photos/stockholm/dsc06001-sm.webp",
+     "lg": "media/photos/stockholm/dsc06001-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/200s",
+      "iso": 1000,
+      "focal": "66mm"
+     }
+    },
+    {
+     "id": "dsc06157",
+     "sm": "media/photos/stockholm/dsc06157-sm.webp",
+     "lg": "media/photos/stockholm/dsc06157-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 28-70mm F3.5-5.6 OSS",
+      "aperture": "f/5.6",
+      "shutter": "1/80s",
+      "iso": 2000,
+      "focal": "44mm"
+     }
+    }
+   ],
+   "coords": [
+    59,
+    18
+   ]
+  },
+  {
+   "id": "costa-rica",
+   "title": "Costa Rica",
+   "place": "Costa Rica",
+   "blurb": "Green on green on green.",
+   "order": 7,
+   "cover": "dsc06717",
+   "photos": [
+    {
+     "id": "dsc06527",
+     "sm": "media/photos/costa-rica/dsc06527-sm.webp",
+     "lg": "media/photos/costa-rica/dsc06527-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/5.6",
+      "shutter": "1/320s",
+      "iso": 200,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06544",
+     "sm": "media/photos/costa-rica/dsc06544-sm.webp",
+     "lg": "media/photos/costa-rica/dsc06544-lg.webp",
+     "w": 2453,
+     "h": 3680,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/5.6",
+      "shutter": "1/200s",
+      "iso": 1250,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06563",
+     "sm": "media/photos/costa-rica/dsc06563-sm.webp",
+     "lg": "media/photos/costa-rica/dsc06563-lg.webp",
+     "w": 3860,
+     "h": 5790,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/5.6",
+      "shutter": "1/200s",
+      "iso": 2000,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06595",
+     "sm": "media/photos/costa-rica/dsc06595-sm.webp",
+     "lg": "media/photos/costa-rica/dsc06595-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(24,24,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/5.6",
+      "shutter": "1/250s",
+      "iso": 800,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06633",
+     "sm": "media/photos/costa-rica/dsc06633-sm.webp",
+     "lg": "media/photos/costa-rica/dsc06633-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/4",
+      "shutter": "1/500s",
+      "iso": 250,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06675-2",
+     "sm": "media/photos/costa-rica/dsc06675-2-sm.webp",
+     "lg": "media/photos/costa-rica/dsc06675-2-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(56,40,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/9",
+      "shutter": "1/200s",
+      "iso": 1250,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06689",
+     "sm": "media/photos/costa-rica/dsc06689-sm.webp",
+     "lg": "media/photos/costa-rica/dsc06689-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/9",
+      "shutter": "1/400s",
+      "iso": 200,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06717",
+     "sm": "media/photos/costa-rica/dsc06717-sm.webp",
+     "lg": "media/photos/costa-rica/dsc06717-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/10",
+      "shutter": "1/250s",
+      "iso": 160,
+      "focal": "50mm"
+     }
+    }
+   ],
+   "coords": [
+    10,
+    -84
+   ]
+  },
+  {
+   "id": "porsche-tour",
+   "title": "Porsche Tour",
+   "place": null,
+   "blurb": "Cars, curves, and very shiny paint.",
+   "order": 8,
+   "cover": "dsc06893",
+   "photos": [
+    {
+     "id": "dsc06772",
+     "sm": "media/photos/porsche-tour/dsc06772-sm.webp",
+     "lg": "media/photos/porsche-tour/dsc06772-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/1.8",
+      "shutter": "1/2500s",
+      "iso": 100,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06779",
+     "sm": "media/photos/porsche-tour/dsc06779-sm.webp",
+     "lg": "media/photos/porsche-tour/dsc06779-lg.webp",
+     "w": 3184,
+     "h": 4776,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/1.8",
+      "shutter": "1/2500s",
+      "iso": 100,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06786",
+     "sm": "media/photos/porsche-tour/dsc06786-sm.webp",
+     "lg": "media/photos/porsche-tour/dsc06786-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/1.8",
+      "shutter": "1/1600s",
+      "iso": 100,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06808",
+     "sm": "media/photos/porsche-tour/dsc06808-sm.webp",
+     "lg": "media/photos/porsche-tour/dsc06808-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/1.8",
+      "shutter": "1/3200s",
+      "iso": 100,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06826",
+     "sm": "media/photos/porsche-tour/dsc06826-sm.webp",
+     "lg": "media/photos/porsche-tour/dsc06826-lg.webp",
+     "w": 5114,
+     "h": 3409,
+     "orientation": "landscape",
+     "color": "rgb(8,120,120)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/1.8",
+      "shutter": "1/400s",
+      "iso": 100,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06845",
+     "sm": "media/photos/porsche-tour/dsc06845-sm.webp",
+     "lg": "media/photos/porsche-tour/dsc06845-lg.webp",
+     "w": 6000,
+     "h": 4000,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/1.8",
+      "shutter": "1/1600s",
+      "iso": 250,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06871",
+     "sm": "media/photos/porsche-tour/dsc06871-sm.webp",
+     "lg": "media/photos/porsche-tour/dsc06871-lg.webp",
+     "w": 4000,
+     "h": 6000,
+     "orientation": "portrait",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/1.8",
+      "shutter": "1/320s",
+      "iso": 400,
+      "focal": "50mm"
+     }
+    },
+    {
+     "id": "dsc06893",
+     "sm": "media/photos/porsche-tour/dsc06893-sm.webp",
+     "lg": "media/photos/porsche-tour/dsc06893-lg.webp",
+     "w": 5403,
+     "h": 3602,
+     "orientation": "landscape",
+     "color": "rgb(8,8,8)",
+     "exif": {
+      "camera": "Sony ILCE-7M3",
+      "lens": "FE 50mm F1.8",
+      "aperture": "f/1.8",
+      "shutter": "1/500s",
+      "iso": 320,
+      "focal": "50mm"
+     }
+    }
+   ],
+   "coords": [
+    44,
+    -79
+   ]
+  }
+ ]
+}

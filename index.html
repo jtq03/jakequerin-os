@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jake Querin · Jake OS</title>
+<meta name="description" content="Jake Querin: designer, photographer and maker. A portfolio disguised as two operating systems. Pick one and boot.">
+<meta property="og:title" content="Jake Querin · Jake OS">
+<meta property="og:description" content="A portfolio disguised as two operating systems. Photography in Shutter OS 9, everything I make in Build 95.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/og.jpg">
+<meta name="theme-color" content="#050805">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans:wght@400;600&family=M+PLUS+Rounded+1c:wght@400;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/os.css">
+<link rel="stylesheet" href="css/apps.css">
+<link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+<body>
+<section id="bios">
+ <div id="log"></div>
+ <div id="choose">
+  <div>Two operating systems detected. <span class="warn">Choose one to boot.</span> <span class="dim">(arrows + enter, or tap)</span></div>
+  <div class="disks">
+   <button class="disk sel" data-os="shutter"><b>[1] SHUTTER OS 9</b>photography · Brightroom, jPhone, Flightdeck, the stuff I saw</button>
+   <button class="disk" data-os="b95"><b>[2] BUILD 95</b>things I make · projects, Photoshoppe, Slice Studio, more</button>
+  </div>
+ </div>
+</section>
+<section id="os"><div id="env"></div><div id="desk"></div></section>
+<div id="toast"></div>
+<noscript><div style="color:#9dff9a;font:20px monospace;padding:40px">Jake OS needs JavaScript to boot. The short version: Jake Querin, designer, photographer and maker. Email hello@jakequerin.com.</div></noscript>
+<script>
+// Loader: content lives in content/*.json (edited by hand or by the future CMS app).
+// Fetch it, expose it as window.DATA, then load the OS scripts in order.
+(async () => {
+  const get = f => fetch('content/' + f + '.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+  try {
+    const [site, albums, projects] = await Promise.all([get('site'), get('albums'), get('projects')]);
+    window.DATA = { site, albums: albums.albums, projects: projects.projects };
+  } catch (e) {
+    document.getElementById('log').textContent = 'JQ-BIOS: could not read content (' + e.message + '). If you opened this file directly, run "npm run dev" instead.';
+    return;
+  }
+  for (const s of ['core', 'apps-creative', 'apps-devices', 'apps-system', 'apps-portfolio', 'boot']) {
+    await new Promise((ok, no) => { const t = document.createElement('script'); t.src = 'js/' + s + '.js'; t.onload = ok; t.onerror = no; document.body.appendChild(t); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "jakequerin-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jake Querin's portfolio, disguised as two operating systems.",
+  "type": "module",
+  "scripts": {
+    "photos": "node scripts/process-photos.mjs",
+    "media": "node scripts/process-media.mjs",
+    "dev": "npx --yes serve -l 4173 .",
+    "check": "node scripts/check-content.mjs"
+  },
+  "devDependencies": {
+    "exifr": "^7.1.3",
+    "sharp": "^0.33.5"
+  }
+}
