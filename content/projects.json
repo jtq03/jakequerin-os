@@ -6,184 +6,499 @@
    "title": "Flightdeck",
    "year": 2026,
    "kind": "Product / Web app",
-   "tags": ["product design", "web dev", "aviation"],
-   "apps": ["photoshoppe", "jphone"],
+   "tags": [
+    "product design",
+    "web dev",
+    "aviation"
+   ],
+   "apps": [
+    "photoshoppe",
+    "jphone"
+   ],
    "role": "Solo: design, front end, API worker",
-   "tools": ["HTML/CSS/JS", "PWA", "Cloudflare Workers", "NOAA AWC API", "GitHub Pages"],
+   "tools": [
+    "HTML/CSS/JS",
+    "PWA",
+    "Cloudflare Workers",
+    "NOAA AWC API",
+    "GitHub Pages"
+   ],
    "summary": "A weather dashboard for student pilots flying out of Waterloo, London and Toronto Pearson. Live METARs and TAFs, decoded into plain language, wrapped in a sky that matches the actual conditions.",
    "sections": [
-    {"h": "Why", "p": "Checking weather before a lesson meant juggling raw METAR strings, three airport codes and a lot of squinting. I wanted one glance that tells you what the sky is doing, while still showing the original report so nothing gets lost in translation."},
-    {"h": "What it does", "p": "Live METAR/SPECI and TAF reports for CYKF, CYXU and CYYZ, decoded into wind, visibility, ceiling and conditions. The sky card is drawn from the real observation: clouds, weather glyphs, and a sun arc that follows the airport's actual daylight. A separate hourly outlook shows temperature and precipitation, clearly labelled as a model, not an aviation forecast."},
-    {"h": "How it's built", "p": "An installable iPhone web app on GitHub Pages, backed by a tiny Cloudflare Worker that fetches and caches NOAA Aviation Weather data. Offline shell, saved last-known reports that are unmistakably marked as saved, and tests for partial failures and stale data."},
-    {"h": "Honest limits", "p": "It is not a preflight briefing. NOTAMs, GFAs and advisories link out to the official tools instead of pretending to be complete. Designing what an app should refuse to claim was half the work."}
+    {
+     "h": "Why",
+     "p": "Checking weather before a lesson meant juggling raw METAR strings, three airport codes and a lot of squinting. I wanted one glance that tells you what the sky is doing, while still showing the original report so nothing gets lost in translation."
+    },
+    {
+     "h": "What it does",
+     "p": "Live METAR/SPECI and TAF reports for CYKF, CYXU and CYYZ, decoded into wind, visibility, ceiling and conditions. The sky card is drawn from the real observation: clouds, weather glyphs, and a sun arc that follows the airport's actual daylight. A separate hourly outlook shows temperature and precipitation, clearly labelled as a model, not an aviation forecast."
+    },
+    {
+     "h": "Design decisions",
+     "p": "The interface starts with a place and a sky, then moves into the measurements. Saved airport cards make Waterloo, London and Pearson one tap apart. Observations and model forecasts stay visibly separate, and timestamps and saved-data labels sit beside the values they describe. The design aims for a calm first glance without sacrificing the underlying report."
+    },
+    {
+     "h": "How it's built",
+     "p": "An installable iPhone web app on GitHub Pages, backed by a tiny Cloudflare Worker that fetches and caches NOAA Aviation Weather data. Offline shell, saved last-known reports that are unmistakably marked as saved, and tests for partial failures and stale data."
+    },
+    {
+     "h": "Honest limits",
+     "p": "It is not a preflight briefing. NOTAMs, GFAs and advisories link out to the official tools instead of pretending to be complete. Designing what an app should refuse to claim was half the work."
+    },
+    {
+     "h": "What I would explore next",
+     "p": "The next useful test is a real pre-lesson routine: can a student find the airport, identify the age of the report, and reach the official briefing tools without hunting? That is a design question to test, not a performance result I am claiming here."
+    }
    ],
-   "images": ["projects/flightdeck/flightdeck-redesign-phone.webp", "projects/flightdeck/flightdeck-atmosphere-live.webp", "projects/flightdeck/flightdeck-iphone-preview.webp"],
-   "cover": "projects/flightdeck/flightdeck-redesign-phone.webp",
-   "links": [{"label": "Open Flightdeck", "url": "https://jtq03.github.io/ontario-flightdeck/"}],
-   "featured": true
+   "images": [
+    "projects/flightdeck/screen-desktop.png",
+    "projects/flightdeck/screen-phone.png"
+   ],
+   "cover": "projects/flightdeck/screen-phone.png",
+   "links": [
+    {
+     "label": "Open Flightdeck",
+     "url": "https://jtq03.github.io/ontario-flightdeck/"
+    }
+   ],
+   "featured": true,
+   "context": "Independent product \u00b7 Live web app",
+   "outcome": "A working, installable weather companion for Southern Ontario. Official briefing tools remain the source for flight planning.",
+   "question": "How do you make weather easier to read without hiding the report behind it?",
+   "collection": "Product & code",
+   "imageCaptions": [
+    "Flightdeck in the browser. Screen captured from the working app; weather shown is illustrative of that moment.",
+    "The same product at a phone viewport, with saved airports, the sky card, and observation details."
+   ]
   },
   {
    "id": "thockwheel",
    "title": "Thockwheel",
    "year": 2026,
    "kind": "3D printing / Product",
-   "tags": ["3d printing", "cad", "mechanical"],
-   "apps": ["slice", "photoshoppe"],
+   "tags": [
+    "3d printing",
+    "cad",
+    "mechanical"
+   ],
+   "apps": [
+    "slice",
+    "photoshoppe"
+   ],
    "role": "Design, CAD, printing",
-   "tools": ["Bambu A1 Mini", "manifold3d (Python CAD)", "Bambu Studio", "MX switches", "Magnets"],
+   "tools": [
+    "Bambu A1 Mini",
+    "manifold3d (Python CAD)",
+    "Bambu Studio",
+    "MX switches",
+    "Magnets"
+   ],
    "summary": "A thumb-roller fidget toy. Spin the fluted wheel and three cam tracks press three mechanical keyboard switches in sequence: clack, clack, clack, then a magnetic detent catches it.",
    "sections": [
-    {"h": "The idea", "p": "Clicky fidgets are great, but pressing one switch gets old. What if a wheel played the switches like a music box?"},
-    {"h": "Mechanism", "p": "Three offset cam tracks, 30 degrees apart with two lobes each, push printed tappets onto the switch stems. Each lobe rises over 50 degrees, dwells for 3, then drops in 10 so the stem snaps back up and clacks. Four 4x2 mm magnets in the wheel and two 5x2 in the cheeks give it a resting click between cascades."},
-    {"h": "Built in code", "p": "The whole model is generated by a Python script, so tolerances are parameters, not guesswork: a 28 mm wheel with 36 flutes, 16.5 mm switch pitch, and tappet variants at plus and minus 0.5 mm for tuning feel."}
+    {
+     "h": "The idea",
+     "p": "Clicky fidgets are great, but pressing one switch gets old. What if a wheel played the switches like a music box?"
+    },
+    {
+     "h": "Mechanism",
+     "p": "Three offset cam tracks, 30 degrees apart with two lobes each, push printed tappets onto the switch stems. Each lobe rises over 50 degrees, dwells for 3, then drops in 10 so the stem snaps back up and clacks. Four 4x2 mm magnets in the wheel and two 5x2 in the cheeks give it a resting click between cascades."
+    },
+    {
+     "h": "Built in code",
+     "p": "The whole model is generated by a Python script, so tolerances are parameters, not guesswork: a 28 mm wheel with 36 flutes, 16.5 mm switch pitch, and tappet variants at plus and minus 0.5 mm for tuning feel."
+    }
    ],
-   "images": [],
-   "cover": null,
+   "images": [
+    "projects/thockwheel/overview.svg"
+   ],
+   "cover": "projects/thockwheel/overview.svg",
    "draft": true,
-   "draftNote": "Needs photos or Bambu Studio screenshots of the print."
+   "draftNote": "Needs photos or Bambu Studio screenshots of the print.",
+   "context": "Personal making project \u00b7 Mechanical prototype",
+   "outcome": "A parametric design exploring a rolling, three-switch mechanism. Physical prototype imagery is still to come.",
+   "question": "Turn a familiar keyboard click into a continuous, tactile interaction.",
+   "collection": "Making",
+   "imageCaptions": [
+    "Design study / project overview. This is a diagram, not a photograph of a finished product."
+   ]
   },
   {
    "id": "iphone-air-flow",
    "title": "iPhone Air Flow Case",
    "year": 2026,
    "kind": "3D printing / Product",
-   "tags": ["3d printing", "industrial design"],
-   "apps": ["slice"],
+   "tags": [
+    "3d printing",
+    "industrial design"
+   ],
+   "apps": [
+    "slice"
+   ],
    "role": "Design, CAD, printing, a lot of test fits",
-   "tools": ["Bambu A1 Mini", "PLA / PETG", "Python CAD", "MakerWorld"],
+   "tools": [
+    "Bambu A1 Mini",
+    "PLA / PETG",
+    "Python CAD",
+    "MakerWorld"
+   ],
    "summary": "A custom case for a phone whose whole personality is being thin. Version 2.4 finally nailed the fit: 0.30 mm side clearance, a 1 mm front lip, and very clicky, very intentional buttons.",
    "sections": [
-    {"h": "Rules I set", "p": "Never bulky. Buttons should be funky and satisfying, not an afterthought. Forms should feel natural in the hand rather than a plain smooth shell."},
-    {"h": "Iteration", "p": "Started from an open-back case for a different phone, then rebuilt the pocket from measurements. Moved from translucent PETG to matte PLA, and went through a stack of versions until v2.4 clicked into place perfectly."}
+    {
+     "h": "Rules I set",
+     "p": "Never bulky. Buttons should be funky and satisfying, not an afterthought. Forms should feel natural in the hand rather than a plain smooth shell."
+    },
+    {
+     "h": "Iteration",
+     "p": "Started from an open-back case for a different phone, then rebuilt the pocket from measurements. Moved from translucent PETG to matte PLA, and went through a stack of versions until v2.4 clicked into place perfectly."
+    }
    ],
-   "images": [],
-   "cover": null,
+   "images": [
+    "projects/iphone-air-flow/overview.svg"
+   ],
+   "cover": "projects/iphone-air-flow/overview.svg",
    "draft": true,
-   "draftNote": "Needs photos of the case (and the pile of failed versions)."
+   "draftNote": "Needs photos of the case (and the pile of failed versions).",
+   "context": "Personal making project \u00b7 Physical prototype",
+   "outcome": "Version 2.4 achieved the intended fit. Photos and documentation of the printed prototype are still to come.",
+   "question": "Keep a thin phone thin, while making its buttons feel intentional.",
+   "collection": "Making",
+   "imageCaptions": [
+    "Design study / project overview. This is a diagram, not a photograph of a finished product."
+   ]
   },
   {
    "id": "lumeto",
    "title": "Lumeto / InvolveXR",
    "year": 2026,
    "kind": "Work / Marketing, UX, Web",
-   "tags": ["marketing", "ux", "web", "healthcare xr"],
-   "apps": ["photoshoppe"],
+   "tags": [
+    "marketing",
+    "ux",
+    "web",
+    "healthcare xr"
+   ],
+   "apps": [
+    "photoshoppe"
+   ],
    "role": "Marketing Associate (co-op)",
-   "tools": ["HubSpot", "Elementor / WordPress", "Figma", "Canva", "Unity builds"],
+   "tools": [
+    "HubSpot",
+    "Elementor / WordPress",
+    "Figma",
+    "Canva",
+    "Unity builds"
+   ],
    "summary": "Marketing, UX and web for an AI-powered clinical simulation platform used by nursing and medical educators. Translating a deep, modular product into something an overwhelmed educator understands in thirty seconds.",
    "sections": [
-    {"h": "What I work on", "p": "Website pages and landing pages, email campaigns and newsletters, webinar positioning, social content, customer-facing guides, and visual direction for showing the product in action."},
-    {"h": "The real job", "p": "Being the translator between technical reality, clinical educators and marketing language. The product shines when you see the whole ecosystem working together, so most of my work is about showing, not telling."}
+    {
+     "h": "What I work on",
+     "p": "Website pages and landing pages, email campaigns and newsletters, webinar positioning, social content, customer-facing guides, and visual direction for showing the product in action."
+    },
+    {
+     "h": "The real job",
+     "p": "Being the translator between technical reality, clinical educators and marketing language. The product shines when you see the whole ecosystem working together, so most of my work is about showing, not telling."
+    }
    ],
-   "images": [],
-   "cover": null,
+   "images": [
+    "projects/lumeto/overview.svg"
+   ],
+   "cover": "projects/lumeto/overview.svg",
    "draft": true,
-   "draftNote": "Pick 2 or 3 specific pieces (a page, a campaign, a guide) and add screenshots. Check what's OK to show publicly."
+   "draftNote": "Public role overview. Specific client and campaign assets will be added only when cleared for sharing.",
+   "context": "Professional work \u00b7 Marketing Associate co-op",
+   "outcome": "A role overview. Specific campaign assets and performance results are not included in this public case file.",
+   "question": "Translate a complex product into an educator\u2019s next useful step.",
+   "collection": "UX & digital",
+   "imageCaptions": [
+    "Design study / project overview. This is a diagram, not a photograph of a finished product."
+   ]
   },
   {
    "id": "beyond-the-seat",
    "title": "Beyond the Seat",
    "year": null,
    "kind": "UX / Design Jam",
-   "tags": ["ux", "ui", "rapid prototyping", "vr"],
-   "apps": ["photoshoppe"],
+   "tags": [
+    "ux",
+    "ui",
+    "rapid prototyping",
+    "vr"
+   ],
+   "apps": [
+    "photoshoppe"
+   ],
    "role": "UX/UI designer on a jam team",
-   "tools": ["Figma", "Rapid prototyping"],
+   "tools": [
+    "Figma",
+    "Rapid prototyping"
+   ],
    "summary": "Rogers' UXperience Design Jam: reinvent their digital perks program. We built a perks hub with a sports prediction game called \"Called It!\" and live events you can watch in VR.",
    "sections": [
-    {"h": "The brief", "p": "Use Rogers' sports and entertainment partnerships to increase brand awareness, offer exclusive rewards, and make customers actually care about their perks."},
-    {"h": "Called It!", "p": "Daily predictions and event trivia that earn points. Points also come from loyalty, card usage and referrals, and they turn into real things: tickets, merch, experiences."},
-    {"h": "Live and in VR", "p": "Watch live events while tracking your predictions in real time, including an immersive VR viewing mode that set the concept apart."},
-    {"h": "Takeaway", "p": "We didn't win. I did come out much faster at rapid prototyping under pressure, and convinced that games are a better loyalty engine than points tables."}
+    {
+     "h": "The brief",
+     "p": "Use Rogers' sports and entertainment partnerships to increase brand awareness, offer exclusive rewards, and make customers actually care about their perks."
+    },
+    {
+     "h": "Called It!",
+     "p": "Daily predictions and event trivia that earn points. Points also come from loyalty, card usage and referrals, and they turn into real things: tickets, merch, experiences."
+    },
+    {
+     "h": "Live and in VR",
+     "p": "Watch live events while tracking your predictions in real time, including an immersive VR viewing mode that set the concept apart."
+    },
+    {
+     "h": "Takeaway",
+     "p": "We didn't win. I did come out much faster at rapid prototyping under pressure, and convinced that games are a better loyalty engine than points tables."
+    }
    ],
-   "images": ["projects/beyond-the-seat/09.webp", "projects/beyond-the-seat/01.webp", "projects/beyond-the-seat/02.webp", "projects/beyond-the-seat/07.webp", "projects/beyond-the-seat/04.webp", "projects/beyond-the-seat/10.webp", "projects/beyond-the-seat/13.webp", "projects/beyond-the-seat/12.webp"],
-   "cover": "projects/beyond-the-seat/09.webp"
+   "images": [
+    "projects/beyond-the-seat/09.webp",
+    "projects/beyond-the-seat/01.webp",
+    "projects/beyond-the-seat/02.webp",
+    "projects/beyond-the-seat/07.webp",
+    "projects/beyond-the-seat/04.webp",
+    "projects/beyond-the-seat/10.webp",
+    "projects/beyond-the-seat/13.webp",
+    "projects/beyond-the-seat/12.webp"
+   ],
+   "cover": "projects/beyond-the-seat/09.webp",
+   "context": "Team project \u00b7 Rogers UXperience Design Jam",
+   "outcome": "A perks-hub concept explored through a sports prediction game and immersive viewing. A rapid prototype, not a launched Rogers product.",
+   "question": "Give customers a reason to return before asking them to redeem.",
+   "collection": "UX & digital"
   },
   {
    "id": "safe-space",
    "title": "SafeSpace",
    "year": null,
    "kind": "UX / Design-a-thon",
-   "tags": ["ux", "ui", "usability testing", "social impact"],
-   "apps": ["photoshoppe", "jphone"],
+   "tags": [
+    "ux",
+    "ui",
+    "usability testing",
+    "social impact"
+   ],
+   "apps": [
+    "photoshoppe",
+    "jphone"
+   ],
    "role": "Led ideation, UI/UX and usability testing",
-   "tools": ["Figma", "Usability testing", "Personas"],
+   "tools": [
+    "Figma",
+    "Usability testing",
+    "Personas"
+   ],
    "summary": "A one-day Sun Life design-a-thon on immigrant mental health. SafeSpace is a concept app for first- and second-generation Canadians, with kid-friendly, visual mental health resources.",
    "sections": [
-    {"h": "Why it mattered", "p": "The topic was close to home for several people on our team, so we wanted to approach it gently and differently, not as another clinical resource list."},
-    {"h": "Design choices", "p": "Soft blues, purples and yellows for calm. A playful space theme with friendly characters, journaling with mood check-ins, and help nearby without the intimidation."},
-    {"h": "Outcome", "p": "We didn't win, but the final pitch moved a few judges to tears. It's still one of the projects I'm proudest of."}
+    {
+     "h": "Why it mattered",
+     "p": "The topic was close to home for several people on our team, so we wanted to approach it gently and differently, not as another clinical resource list."
+    },
+    {
+     "h": "Design choices",
+     "p": "Soft blues, purples and yellows for calm. A playful space theme with friendly characters, journaling with mood check-ins, and help nearby without the intimidation."
+    },
+    {
+     "h": "Outcome",
+     "p": "We didn't win, but the final pitch moved a few judges to tears. It's still one of the projects I'm proudest of."
+    }
    ],
-   "images": ["projects/safe-space/12.webp", "projects/safe-space/11.webp", "projects/safe-space/03.webp", "projects/safe-space/06.webp", "projects/safe-space/08.webp", "projects/safe-space/09.webp", "projects/safe-space/10.webp"],
-   "cover": "projects/safe-space/12.webp"
+   "images": [
+    "projects/safe-space/12.webp",
+    "projects/safe-space/11.webp",
+    "projects/safe-space/03.webp",
+    "projects/safe-space/06.webp",
+    "projects/safe-space/08.webp",
+    "projects/safe-space/09.webp",
+    "projects/safe-space/10.webp"
+   ],
+   "cover": "projects/safe-space/12.webp",
+   "context": "Team project \u00b7 Sun Life design-a-thon",
+   "outcome": "A one-day mental-health resource concept. My focus was ideation, interface design and usability testing; this is not a clinical service.",
+   "question": "How can an unfamiliar resource feel welcoming enough to open?",
+   "collection": "UX & digital"
   },
   {
    "id": "design-different",
    "title": "Design Different.",
    "year": null,
    "kind": "Installation / Graphic design",
-   "tags": ["graphic design", "installation", "typography"],
-   "apps": ["photoshoppe"],
+   "tags": [
+    "graphic design",
+    "installation",
+    "typography"
+   ],
+   "apps": [
+    "photoshoppe"
+   ],
    "role": "Concept, design, build",
-   "tools": ["Illustrator", "Print", "Physical installation"],
+   "tools": [
+    "Illustrator",
+    "Print",
+    "Physical installation"
+   ],
    "summary": "A physical installation and PSA to young designers, parodying a certain famous 'Think Different.' campaign. One of the few pieces out of 100+ student installations kept as a permanent fixture at UWaterloo's Stratford School.",
    "sections": [
-    {"h": "The idea", "p": "Borrow a famous visual language to celebrate the designs that changed everything, from the Concorde to the original Beetle, and nudge new designers to break from the expected."},
-    {"h": "The look", "p": "Monochrome, bold type, lots of negative space, and one-liners like 'Sound wasn't the only thing it was ahead of.'"},
-    {"h": "Result", "p": "Chosen from a two-week exhibition to stay up permanently. Easily the most validating sticky-tack job of my life."}
+    {
+     "h": "The idea",
+     "p": "Borrow a famous visual language to celebrate the designs that changed everything, from the Concorde to the original Beetle, and nudge new designers to break from the expected."
+    },
+    {
+     "h": "The look",
+     "p": "Monochrome, bold type, lots of negative space, and one-liners like 'Sound wasn't the only thing it was ahead of.'"
+    },
+    {
+     "h": "Result",
+     "p": "Chosen from a two-week exhibition to stay up permanently. Easily the most validating sticky-tack job of my life."
+    }
    ],
-   "images": ["projects/design-different/12.webp", "projects/design-different/04.webp", "projects/design-different/03.webp", "projects/design-different/08.webp", "projects/design-different/11.webp", "projects/design-different/13.webp", "projects/design-different/01.webp"],
-   "cover": "projects/design-different/12.webp"
+   "images": [
+    "projects/design-different/12.webp",
+    "projects/design-different/04.webp",
+    "projects/design-different/03.webp",
+    "projects/design-different/08.webp",
+    "projects/design-different/11.webp",
+    "projects/design-different/13.webp",
+    "projects/design-different/01.webp"
+   ],
+   "cover": "projects/design-different/12.webp",
+   "context": "Independent installation \u00b7 University of Waterloo",
+   "outcome": "Selected from more than 100 student installations to remain at the Stratford School.",
+   "question": "A familiar visual language can be a useful way to challenge familiar thinking.",
+   "collection": "Brand & print"
   },
   {
    "id": "shoe-box",
    "title": "Shoe Box Redesign",
    "year": null,
    "kind": "Packaging",
-   "tags": ["packaging", "branding", "art direction"],
-   "apps": ["photoshoppe"],
+   "tags": [
+    "packaging",
+    "branding",
+    "art direction"
+   ],
+   "apps": [
+    "photoshoppe"
+   ],
    "role": "Concept, research, packaging design",
-   "tools": ["Illustrator", "Photoshop", "Mockups"],
+   "tools": [
+    "Illustrator",
+    "Photoshop",
+    "Mockups"
+   ],
    "summary": "Premium packaging for a limited New Balance 990v6 collab with Action Bronson. Magnetic closures, his own paintings on the box, and a carry case so the box becomes part of the collectible.",
    "sections": [
-    {"h": "The gap", "p": "A premium, story-heavy sneaker shipped in a box that told no story at all."},
-    {"h": "The answer", "p": "Wrap the box in Bronson's artwork, add magnetic closures, and design a matching carry case. The packaging becomes a piece of the collab rather than something you throw out."}
+    {
+     "h": "The gap",
+     "p": "A premium, story-heavy sneaker shipped in a box that told no story at all."
+    },
+    {
+     "h": "The answer",
+     "p": "Wrap the box in Bronson's artwork, add magnetic closures, and design a matching carry case. The packaging becomes a piece of the collab rather than something you throw out."
+    }
    ],
-   "images": ["projects/shoe-box/02.webp", "projects/shoe-box/01.webp", "projects/shoe-box/03.webp", "projects/shoe-box/07.webp", "projects/shoe-box/08.webp", "projects/shoe-box/05.webp"],
-   "cover": "projects/shoe-box/02.webp"
+   "images": [
+    "projects/shoe-box/02.webp",
+    "projects/shoe-box/01.webp",
+    "projects/shoe-box/03.webp",
+    "projects/shoe-box/07.webp",
+    "projects/shoe-box/08.webp",
+    "projects/shoe-box/05.webp"
+   ],
+   "cover": "projects/shoe-box/02.webp",
+   "context": "Independent packaging concept",
+   "outcome": "A proposed collectible packaging system for the New Balance 990v6 and Action Bronson collaboration. An independent concept, not commissioned by either brand.",
+   "question": "What if the box felt as considered as the thing inside it?",
+   "collection": "Brand & print"
   },
   {
    "id": "eastwood-lions",
    "title": "Eastwood Lions",
    "year": null,
    "kind": "Brand identity",
-   "tags": ["logo", "branding"],
-   "apps": ["photoshoppe"],
+   "tags": [
+    "logo",
+    "branding"
+   ],
+   "apps": [
+    "photoshoppe"
+   ],
    "role": "Designer (contest winner, now the school's identity)",
-   "tools": ["Illustrator", "Sketching"],
+   "tools": [
+    "Illustrator",
+    "Sketching"
+   ],
    "summary": "A rebrand contest for Eastwood Collegiate Institute as it moved from the Rebels to the Lions. My black lion over a red flame became the school's actual identity.",
    "sections": [
-    {"h": "Process", "p": "Research into the school's history and community feedback, then sketches across flame, circle and sun variations before landing on the final mark."},
-    {"h": "Result", "p": "Adopted as Eastwood's visual identity. Seeing it on jerseys still feels unreal."}
+    {
+     "h": "Process",
+     "p": "Research into the school's history and community feedback, then sketches across flame, circle and sun variations before landing on the final mark."
+    },
+    {
+     "h": "Result",
+     "p": "Adopted as Eastwood's visual identity. Seeing it on jerseys still feels unreal."
+    }
    ],
-   "images": ["projects/logo/01.webp", "projects/logo/02.webp", "projects/logo/03.webp", "projects/logo/05.webp", "projects/logo/06.webp"],
-   "cover": "projects/logo/01.webp"
+   "images": [
+    "projects/logo/01.webp",
+    "projects/logo/02.webp",
+    "projects/logo/03.webp",
+    "projects/logo/05.webp",
+    "projects/logo/06.webp"
+   ],
+   "cover": "projects/logo/01.webp",
+   "context": "Identity design \u00b7 School rebrand competition",
+   "outcome": "The winning mark was adopted as Eastwood Collegiate Institute\u2019s visual identity.",
+   "question": "Build a symbol the school community can make its own.",
+   "collection": "Brand & print"
   },
   {
    "id": "jake-os",
    "title": "Jake OS (this site)",
    "year": 2026,
    "kind": "Web / Interaction design",
-   "tags": ["web dev", "interaction design", "humour"],
-   "apps": ["photoshoppe", "terminal"],
-   "role": "Everything, plus Claude as a co-pilot",
-   "tools": ["Vanilla JS", "Web Audio", "sharp", "GitHub Pages"],
+   "tags": [
+    "web dev",
+    "interaction design",
+    "humour"
+   ],
+   "apps": [
+    "photoshoppe",
+    "terminal"
+   ],
+   "role": "Design and development, with AI assistance",
+   "tools": [
+    "Vanilla JS",
+    "Web Audio",
+    "sharp",
+    "GitHub Pages"
+   ],
    "summary": "You're in it. A portfolio disguised as two parody operating systems, with content driven by JSON so a future CMS app can edit it without touching code.",
    "sections": [
-    {"h": "Why an OS", "p": "Everyone knows me as the tech person, so the portfolio should feel like poking around my computer. Each app parodies real software, and each one is a different way into the work."}
+    {
+     "h": "Two reasons to visit",
+     "p": "Shutter OS is entirely about photography: albums, contact sheets, a light table, a photo atlas and a develop playground. Build 95 is about making: product work, identity design, packaging, interaction experiments and physical prototypes."
+    },
+    {
+     "h": "An interface with a job",
+     "p": "Windows move, resize, minimize and restore. Menus open real tools. The listening room plays through YouTube and stays with you between desktops. The OS metaphor should help people find the work and have fun doing it."
+    },
+    {
+     "h": "A small, editable system",
+     "p": "The site uses plain HTML, CSS and JavaScript. Projects, albums and music live in JSON, and GitHub Pages publishes changes from the main branch. The content stays separate from the window manager, so the experience can grow without rewriting the shell."
+    }
    ],
-   "images": [],
-   "cover": null
+   "images": [
+    "projects/jake-os/overview.svg"
+   ],
+   "cover": "projects/jake-os/overview.svg",
+   "context": "Independent web project \u00b7 You are here",
+   "outcome": "Two focused workspaces: a photo studio and a project desk, connected by a shared listening room.",
+   "question": "Make exploring the work feel like discovering someone\u2019s computer.",
+   "collection": "Product & code",
+   "imageCaptions": [
+    "Design study / project overview. This is a diagram, not a photograph of a finished product."
+   ]
   }
  ]
 }

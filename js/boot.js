@@ -9,10 +9,7 @@
   if (os === 'shutter' || os === 'b95') {
     $('#bios').style.display = 'none';
     startOS(os);
-    if (project && projectById(project)) TIMERS.push(setTimeout(() => caseStudy(project, null), 2500));
-    if (album) TIMERS.push(setTimeout(() => {
-      const i = DATA.albums.findIndex(a => a.id === album);
-      const b = i > -1 && document.querySelector(`#os .br-cols [data-a="${i}"]`); if (b) b.click();
-    }, 2700));
+    if (project && projectById(project)) TIMERS.push(setTimeout(() => caseStudy(project, null), 600));
+    if (album) TIMERS.push(setTimeout(() => albumApp(album), 600));
   } else bios();
 })();

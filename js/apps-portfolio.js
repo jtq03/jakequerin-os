@@ -25,68 +25,16 @@ function coverPH(title, col = '#3a6ea5') {
 }
 
 /* ---------- JakePad Reader (case study) ---------- */
-function caseStudy(id, from) {
-  const p = projectById(id); if (!p) { toast('That project wandered off.'); return; }
-  const imgs = (p.images || []).map(media);
-  const col = PCOLS[DATA.projects.indexOf(p) % PCOLS.length];
-  const hero = imgs[0] || coverPH(p.title, col);
-  const others = DATA.projects.filter(x => x.id !== p.id);
-  const next = others[(others.indexOf(others.find(x => DATA.projects.indexOf(x) > DATA.projects.indexOf(p))) + others.length) % others.length] || others[0];
-  const el = win({
-    id: 'cs-' + id, title: `${p.title} · JakePad Reader`, cls: 'csw', w: 820, h: 640, from, menu: true,
-    status: `${p.kind}${p.year ? ' · ' + p.year : ''}${p.draft ? ' · WIP' : ''}`,
-    html: `<article class="cs" style="--pc:${col}">
-  <header class="cs-hero"><img alt="" src="${hero}" class="cs-heroimg"></header>
-  <div class="cs-head">
-   <div class="cs-kind">${esc(p.kind)}${p.year ? ' · ' + p.year : ''}</div>
-   <h1>${esc(p.title)}${p.draft ? ' <span class="cs-wip" title="' + esc(p.draftNote || '') + '">WIP</span>' : ''}</h1>
-   <p class="cs-sum">${esc(p.summary)}</p>
-   <dl class="cs-meta"><div><dt>Role</dt><dd>${esc(p.role || '')}</dd></div><div><dt>Tools</dt><dd>${esc((p.tools || []).join(', '))}</dd></div>${p.tags ? `<div><dt>Tags</dt><dd>${p.tags.map(t => `<span class="cs-tag">${esc(t)}</span>`).join('')}</dd></div>` : ''}</dl>
-   ${(p.links || []).length ? `<div class="cs-links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
-  </div>
-  <div class="cs-body">${(p.sections || []).map((s, i) => `<section><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p></section>${imgs[i + 1] ? `<figure><img loading="lazy" alt="" src="${imgs[i + 1]}"></figure>` : ''}`).join('')}
-   ${imgs.length > (p.sections || []).length + 1 ? `<div class="cs-gal">${imgs.slice((p.sections || []).length + 1).map(s => `<img loading="lazy" alt="" src="${s}">`).join('')}</div>` : ''}
-   ${p.draft ? `<p class="cs-note">Work in progress: ${esc(p.draftNote || 'more coming soon.')}</p>` : ''}
-  </div>
-  <footer class="cs-foot"><button data-next="${next.id}">Next: ${esc(next.title)} →</button><button data-hi>Want something like this? Say hi</button></footer>
- </article>`
-  });
-  if (el._w) return; el._w = 1;
-  el.querySelector('[data-next]').onclick = e => caseStudy(e.currentTarget.dataset.next, e.currentTarget.getBoundingClientRect());
-  el.querySelector('[data-hi]').onclick = e => sayHi(e.currentTarget.getBoundingClientRect());
-  el.querySelectorAll('.cs-body img, .cs-heroimg').forEach(im => im.onclick = () => lightbox(im.src));
+function flightdeckHero(){return `<div class="fd-hero"><div class="fd-hero-copy"><span class="eyebrow">INDEPENDENT PRODUCT / 2026</span><b>flightdeck<span>Eyes on the sky.</span></b><p>A calmer way to read the weather.</p><small>Design, development & a little perspective.</small></div><div class="device-phone"><div class="device-island"></div><img src="media/projects/flightdeck/screen-phone.png" alt="Flightdeck running at a phone viewport"></div><span class="fd-hero-caption">REAL APP CAPTURE / RESPONSIVE WEB</span></div>`}
+function caseStudy(id,from){if(OS!=='b95')switchOS('b95');const p=projectById(id);if(!p)return;const imgs=(p.images||[]).map(media),col=PCOLS[DATA.projects.indexOf(p)%PCOLS.length],next=DATA.projects[(DATA.projects.indexOf(p)+1)%DATA.projects.length];const hero=p.id==='flightdeck'?flightdeckHero():`<header class="cs-hero"><img alt="${esc(p.title)} project overview" src="${media(p.cover)||imgs[0]}" class="cs-heroimg"></header>`;
+ const el=win({id:'cs-'+id,title:p.title+' · Case File',cls:'csw',w:960,h:700,from,status:p.context,html:`<article class="cs" style="--pc:${col}"><nav class="case-toolbar"><button data-back>← My Projects</button><span>CASE FILE / ${String(DATA.projects.indexOf(p)+1).padStart(2,'0')}</span><button data-share>Copy project link</button></nav>${hero}<div class="cs-head"><div class="cs-kind">${esc(p.context||p.kind)}</div><h1>${esc(p.title)}${p.draft?' <span class="cs-wip">IN PROGRESS</span>':''}</h1><p class="cs-question">${esc(p.question||'')}</p><p class="cs-sum">${esc(p.summary)}</p><dl class="cs-meta"><div><dt>My role</dt><dd>${esc(p.role)}</dd></div><div><dt>Tools & materials</dt><dd>${esc(p.tools.join(' · '))}</dd></div><div><dt>Project type</dt><dd>${esc(p.collection)}</dd></div></dl>${(p.links||[]).length?`<div class="cs-links">${p.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>`:''}</div><nav class="case-toc" aria-label="Case study sections">${p.sections.map((s,i)=>`<button data-section="${i}">${esc(s.h)}</button>`).join('')}</nav><div class="cs-body">${p.sections.map((s,i)=>`<section id="section-${id}-${i}"><span class="section-number">${String(i+1).padStart(2,'0')}</span><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p></section>${imgs[i+(p.id==='flightdeck'?0:1)]?`<figure class="project-figure ${p.id==='flightdeck'?'fd-screen':''}"><img loading="lazy" src="${imgs[i+(p.id==='flightdeck'?0:1)]}" alt="${esc(p.title)}: ${esc(s.h)}"><figcaption>${esc(p.imageCaptions?.[i+(p.id==='flightdeck'?0:1)]||'From the project / '+String(i+2).padStart(2,'0'))}</figcaption></figure>`:''}`).join('')}${imgs.slice(p.sections.length+(p.id==='flightdeck'?0:1)).length?`<div class="cs-gal">${imgs.slice(p.sections.length+(p.id==='flightdeck'?0:1)).map((src,i)=>`<button class="gallery-frame" data-image="${src}"><img loading="lazy" src="${src}" alt="${esc(p.title)}, additional project image ${i+1}"><span>Inspect image ↗</span></button>`).join('')}</div>`:''}<aside class="case-result"><span class="eyebrow">WHERE IT LANDED</span><p>${esc(p.outcome)}</p></aside>${p.draft?`<p class="cs-note">Still documenting: ${esc(p.draftNote)}</p>`:''}</div><footer class="cs-foot"><button data-next>Next file: ${esc(next.title)} →</button><button data-hi>Have something in mind? Say hi ↗</button></footer></article>`});if(el._w)return;el._w=1;el.querySelector('[data-back]').onclick=()=>projectsApp();el.querySelector('[data-share]').onclick=()=>copyText(location.origin+location.pathname+'?project='+p.id);el.querySelector('[data-next]').onclick=()=>caseStudy(next.id);el.querySelector('[data-hi]').onclick=()=>sayHi();el.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>el.querySelector(`#section-${id}-${b.dataset.section}`).scrollIntoView({behavior:'smooth',block:'start'}));el.querySelectorAll('.cs-body img,.cs-heroimg,.device-phone img').forEach(im=>{im.tabIndex=0;im.onclick=()=>lightbox(im.src);im.onkeydown=e=>{if(e.key==='Enter')lightbox(im.src)}})
 }
-
-function lightbox(src) {
-  const lb = document.createElement('div'); lb.className = 'lbx';
-  lb.innerHTML = `<img alt="" src="${src}"><span>click anywhere to close</span>`;
-  lb.onclick = () => lb.remove(); document.body.appendChild(lb);
-}
-
-/* ---------- My Projects (explorer) ---------- */
-function projectsApp(from) {
-  const P = DATA.projects;
-  const el = win({
-    id: 'proj', title: 'C:\\JAKE\\PROJECTS', cls: 'explorer projx', w: 640, h: 420, from, menu: true,
-    status: `${P.length} object(s) · ${P.filter(p => p.draft).length} still cooking`,
-    html: `<div class="px-addr sunk">Address: <b>C:\\JAKE\\PROJECTS</b></div><div class="px-grid">${P.map(p => `<button class="px-item" data-p="${p.id}"><span class="px-th" style="background-image:url('${p.cover ? media(p.cover) : coverPH(p.title, PCOLS[P.indexOf(p) % PCOLS.length])}')">${p.draft ? '<i>WIP</i>' : ''}</span><span class="px-nm">${esc(p.title)}</span><span class="px-k">${esc(p.kind.split('/')[0].trim())}</span></button>`).join('')}</div>`
-  });
-  if (el._w) return; el._w = 1;
-  el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => caseStudy(b.dataset.p, b.getBoundingClientRect()));
+function lightbox(src){$$('.lbx').forEach(x=>x.remove());const lb=document.createElement('div');lb.className='lbx';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Image preview');lb.innerHTML=`<button class="lightbox-close" aria-label="Close image preview">×</button><img alt="Expanded project or photograph" src="${src}"><span>Esc or click to close</span>`;const previous=document.activeElement;lb._dismiss=()=>{lb.remove();previous?.focus()};lb.onclick=lb._dismiss;lb.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();lb.querySelector('button').focus()}};document.body.appendChild(lb);lb.querySelector('button').focus()}
+function projectsApp(from){if(OS!=='b95'){switchOS('b95');return}const el=win({id:'proj',title:'My Projects · C:\\JAKE\\WORK',cls:'explorer projx',w:900,h:630,from,status:DATA.projects.length+' case files · Design / Code / Making',html:`<div class="px-addr sunk">Address: <b>C:\\JAKE\\WORK</b></div><div class="project-workspace"><aside class="project-sidebar"><span>WORK / INDEX</span><h2>A few things<br>I have made.</h2><p>From a first idea to something you can use, hold, or walk past.</p><nav aria-label="Project collections">${['All projects','Product & code','UX & digital','Brand & print','Making','In progress'].map((t,i)=>`<button data-filter="${t}" class="${i?'':'selected'}">${t}</button>`).join('')}</nav><div class="project-sidebar-note">JAKE QUERIN<br>Design + code + curiosity</div></aside><div class="project-main"><label class="project-search">Find a project<input type="search" aria-label="Find a project" placeholder="Search by name, tool, or skill…"></label><div class="project-count" role="status"></div><div class="px-grid"></div></div></div>`});if(el._w)return;el._w=1;let filter='All projects';const render=()=>{const q=el.querySelector('input').value.toLowerCase(),ps=DATA.projects.filter(p=>(filter==='All projects'||filter==='In progress'&&p.draft||p.collection===filter)&&[p.title,p.summary,...p.tags,...p.tools].join(' ').toLowerCase().includes(q));el.querySelector('.project-count').textContent=`${ps.length} case file${ps.length===1?'':'s'} / ${filter}`;el.querySelector('.px-grid').innerHTML=ps.length?ps.map((p,i)=>`<button class="px-item" data-project="${p.id}"><span class="px-th ${p.id==='flightdeck'?'phone-cover':''}"><img src="${media(p.cover)}" alt="${esc(p.title)} overview">${p.draft?'<i>IN PROGRESS</i>':''}</span><span class="px-file">FILE ${String(DATA.projects.indexOf(p)+1).padStart(2,'0')} / ${esc(p.collection)}</span><b class="px-nm">${esc(p.title)}</b><span class="px-summary">${esc(p.question)}</span><span class="px-open">Open case file →</span></button>`).join(''):'<p class="empty-state">No matching projects. Try another name or collection.</p>';el.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>caseStudy(b.dataset.project))};el.querySelector('input').oninput=render;el.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;el.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('selected',x===b));render()});render()
 }
 
 /* ---------- Say Hi ---------- */
-function sayHi(from) {
-  const S = DATA.site;
-  win({
-    id: 'hi', title: 'New Message', cls: 'hiw', w: 440, h: 360, from,
-    html: `<div class="hi-row"><span>To:</span><b>${esc(S.name)} &lt;${esc(S.email)}&gt;</b></div><div class="hi-row"><span>Subject:</span><b>I saw your portfolio and</b></div>
-  <div class="hi-msg"><p>${esc(S.available)}</p><p class="hi-links">${S.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p></div>
-  <div class="hi-act"><a class="hi-send" href="mailto:${esc(S.email)}?subject=${encodeURIComponent('Hi Jake, I saw your portfolio')}">Send</a><button class="hi-copy">Copy email</button></div>`
-  });
-  const el = openWins.hi; if (el._w) return; el._w = 1;
-  el.querySelector('.hi-copy').onclick = () => { navigator.clipboard?.writeText(S.email); toast('Copied. Your move.'); };
-}
+function sayHi(from){const S=DATA.site;win({id:'hi',title:OS==='shutter'?'Contact · Photography':'Contact · Projects',cls:'studio-doc',w:500,h:350,from,html:`<span class="eyebrow">LET’S MAKE SOMETHING</span><h2>Hi, I’m Jake.</h2><p>${esc(S.available)}</p><div class="doc-actions">${S.links.filter(l=>l.label!=='GitHub'||OS==='b95').map(l=>`<a class="action" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}${!S.emailIsPlaceholder?`<a class="action" href="mailto:${esc(S.email)}">Email Jake ↗</a>`:''}</div><p class="small-note">${S.emailIsPlaceholder?'Find me on Instagram or LinkedIn. Email contact is coming soon.':'I would love to hear what you have in mind.'}</p>`})}
 
 /* ---------- registry additions ---------- */
 function openApp(k, from) { APPS[k] && APPS[k].f(from); }
