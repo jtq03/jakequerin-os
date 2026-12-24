@@ -10,6 +10,7 @@ import desk from './work.js';
 import project from './project.js';
 import about from './about.js';
 import notebook from './write.js';
+import './music.js';
 
 // ---- front door: one sheet of paper pulled across one photograph
 const home = $('#home'), cover = $('#cover'), handle = $('.handle'); let first, drag = null, leaving = false;

@@ -11,7 +11,7 @@ export function wrap(t, w, size) { const out = []; let l = ''; for (const x of c
 export const measure = t => [...t].reduce((a, c) => a + (glyphs[c]?.w ?? 400) + TR, 0) / 1000;
 
 // lines: [{ text, size, speed?, lead?, indent? }]. `within` caps how long the whole thing may take, in ms.
-export function write(host, lines, { delay = 0, speed = 1, halo = '', underline = false, label, within = 0 } = {}) {
+export function write(host, lines, { delay = 0, speed = 1, halo = '', underline = false, label, within = 0, instant = false } = {}) {
   host.stopWriting?.();
   const d = Math.min(devicePixelRatio || 1, 2), pad = lines[0].size * .3, jobs = []; let y = pad, W = 0, t = delay, n = 0, first = null;
   const pace = speed;
@@ -63,6 +63,13 @@ export function write(host, lines, { delay = 0, speed = 1, halo = '', underline 
     if (underline && T > uT) line(c, 1 - (1 - (T - uT) / uD) ** 3);
     raf = requestAnimationFrame(frame); };
   host.stopWriting = () => cancelAnimationFrame(raf);
-  if (calm.matches) finish(); else raf = requestAnimationFrame(frame);
+  if (calm.matches || instant) finish(); else raf = requestAnimationFrame(frame);
   return end;
+}
+
+// Fits a note to a card: penned when it is short, set in type when it is not.
+export function fill(host, text, w, h, { instant = false } = {}) {
+  host.stopWriting?.();
+  if (text.length <= 110) { let s = Math.min(38, h * .3), ls; do ls = wrap(text, w * .96, s -= 1); while (s > 13 && ls.length * s * 1.3 > h * .9); write(host, ls.map(t => ({ text: t, size: s, lead: .32 })), { instant, within: 500 + text.length * 18, label: text }); return; }
+  const p = document.createElement('p'); p.textContent = text; host.replaceChildren(p); let s = 30; do p.style.fontSize = --s + 'px'; while (s > 13 && p.offsetHeight > h);
 }

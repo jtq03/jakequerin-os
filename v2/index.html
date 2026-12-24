@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Jake Querin</title>
-<meta name="claude:search" content="A designer and photographer's personal portfolio prototype. One side is travel photography: a slow full-screen slideshow, a photo wall and a halftone world map built from real terrain. The other is design work, laid out as a pile of prints you can drag around over overprinted ink type.">
+<meta name="claude:search" content="A designer and photographer's personal portfolio prototype. One side is travel photography: a slow full-screen slideshow, a photo wall and a halftone world map built from real terrain. The other is design work, laid out as a pile of prints you can drag around over overprinted ink type. It also has guided photo tours with short written notes, an about page, and a small record player in the menu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Photography and design work by Jake Querin.">
 <meta name="theme-color" content="#f4f4f1">
@@ -18,10 +18,13 @@
 
 <header id="bar">
   <a class="name" href="#home">Jake<span> Querin</span></a>
+  <div id="now" role="group" aria-label="Now playing"></div>
   <nav aria-label="Main">
     <a href="#map">Map</a><a href="#photos">Slideshow</a><a href="#work">Work</a><a href="#about">About</a>
+    <button id="music" aria-label="Music" aria-expanded="false" aria-controls="deck"><i class="mini"></i><span>Music</span></button>
   </nav>
 </header>
+<aside id="deck" aria-label="Record player" inert></aside>
 
 <main>
   <section id="home" class="view" hidden>
@@ -80,7 +83,6 @@
       <a class="btn leave" href="#map">End tour</a>
       <div class="done" inert><button class="btn main" data-a="again">Take me somewhere else</button><a class="btn seeall" href="#map"></a></div>
     </div>
-    <p class="credit">© OpenStreetMap contributors, Overture Maps, Natural Earth, Mapzen terrain</p>
   </section>
 
   <section id="work" class="view" hidden aria-label="Work">

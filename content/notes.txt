@@ -1,156 +1,49 @@
-# Write under a [heading]. Leave it blank and nothing shows on the site.
+# Everything personal on the site. Write under a [heading].
+# Places: leave a blank line between thoughts. Each one becomes its own note. The first is the opening line.
+# To tie a note to one photo, add a heading like [lake-como/dsc04267-2].
 
 [about]
+I'm a designer, photographer and marketer from Kitchener, Ontario. I just finished university, I work at Lumeto, and most of my free time goes into taking photos, editing them, or 3D printing something oddly specific. This site is where I get to put all of it.
 
-[about/now]
+[about/school]
+I just finished my degree at the University of Waterloo in Global Business and Digital Arts, or GBDA, which always takes a bit of explaining. Basically it's half business and half design. You learn how to make things, and you also learn how to get people to care about them. I like both halves, so it was a pretty good fit.
 
-[about/before]
+[about/lumeto]
+Lumeto makes simulation software for healthcare training. People like nursing students get to practise with virtual patients, so they can try things, mess up and learn from it before it's a real person in front of them.
+
+I started there as a co-op student, then stayed on part time as an associate for two years while I finished school. Now that I've graduated I'm moving into a full-time role as a product marketing specialist, which means I get to split my time between marketing and design.
+
+[about/dance]
+I grew up dancing, and it was a huge part of my life. I went to Eastwood Collegiate in Kitchener, which is an arts school, for dance and digital arts.
+
+Dance is where I learned how to communicate and how to tell a story, and it gave me a lot of the softer creative skills I still use. It's not on any software list, but it's in pretty much everything I make.
+
+[about/making]
+A lot of my free time goes to photography, and editing the photos after.
+
+The newer obsession is 3D printing, and learning to model the prints myself. There's this moment where you notice some random, very niche problem, realize you could just make the exact thing that fixes it, and a few hours later you're holding it. Honestly one of the best feelings.
 
 [about/hello]
+If you want to talk photos, design or printing, or you have a song I need to hear, send me a message.
+
+[music]
+I grew up a dancer, so music has always been a huge creative inspiration for me. I almost always have something on when I'm editing photos or working on a design. These are a few songs that shaped my work while I was building this site, and I hope they inspire you a bit too while you look around.
 
 [lake-como]
 
-[lake-como/dsc04159-2]
-
-[lake-como/dsc04198-2]
-
-[lake-como/dsc04246]
-
-[lake-como/dsc04267-2]
-
-[lake-como/dsc04306-2]
-
-[lake-como/dsc04348]
-
-[lake-como/dsc04390-2]
-
-[lake-como/dsc04423]
-
 [chamonix]
-
-[chamonix/dsc02707]
-
-[chamonix/dsc02758]
-
-[chamonix/dsc02785]
-
-[chamonix/dsc02816]
-
-[chamonix/dsc02840]
-
-[chamonix/dsc02889]
-
-[chamonix/dsc02940]
-
-[chamonix/dsc02988]
 
 [bergen]
 
-[bergen/dsc03197-2]
-
-[bergen/dsc03265]
-
-[bergen/dsc03352]
-
-[bergen/dsc03457]
-
-[bergen/dsc03561]
-
-[bergen/dsc03625]
-
-[bergen/dsc03733]
-
-[bergen/dsc03811]
-
 [banff]
-
-[banff/dsc00601]
-
-[banff/dsc00741]
-
-[banff/dsc00867]
-
-[banff/dsc00952]
-
-[banff/dsc01048]
-
-[banff/dsc01100]
-
-[banff/dsc01161]
-
-[banff/dsc01248]
 
 [copenhagen-christmas]
 
-[copenhagen-christmas/dsc04924]
-
-[copenhagen-christmas/dsc04972-2]
-
-[copenhagen-christmas/dsc05032]
-
-[copenhagen-christmas/dsc05089]
-
-[copenhagen-christmas/dsc05148]
-
-[copenhagen-christmas/dsc05182]
-
-[copenhagen-christmas/dsc05232]
-
-[copenhagen-christmas/dsc05267]
-
 [stockholm]
-
-[stockholm/dsc05386]
-
-[stockholm/dsc05503]
-
-[stockholm/dsc05602]
-
-[stockholm/dsc05682]
-
-[stockholm/dsc05785]
-
-[stockholm/dsc05880]
-
-[stockholm/dsc06001]
-
-[stockholm/dsc06157]
 
 [costa-rica]
 
-[costa-rica/dsc06527]
-
-[costa-rica/dsc06544]
-
-[costa-rica/dsc06563]
-
-[costa-rica/dsc06595]
-
-[costa-rica/dsc06633]
-
-[costa-rica/dsc06675-2]
-
-[costa-rica/dsc06689]
-
-[costa-rica/dsc06717]
-
 [porsche-tour]
-
-[porsche-tour/dsc06772]
-
-[porsche-tour/dsc06779]
-
-[porsche-tour/dsc06786]
-
-[porsche-tour/dsc06808]
-
-[porsche-tour/dsc06826]
-
-[porsche-tour/dsc06845]
-
-[porsche-tour/dsc06871]
-
-[porsche-tour/dsc06893]
 
 [flightdeck]
 
