@@ -1,27 +1,64 @@
-// Writes text stroke by stroke with a single-line font (EMS Felix, OFL).
+// Writes words the way a felt-tip would: each letter is a real pen path (traced from Rock Salt),
+// uncovered at pen speed, with pauses where the pen lifts and a quick underline to sign off.
 import { glyphs } from './data.js';
-import { calm } from './util.js';
-const NS = 'http://www.w3.org/2000/svg';
-export function write(host, text, { size = 64, delay = 0, halo = false, speed = 1 } = {}) {
-  const sc = size / 1000, svg = document.createElementNS(NS, 'svg'), strokes = []; let x = 0;
-  for (const ch of text) {
-    const g = glyphs[ch]; if (!g) { x += 300; continue; }
-    for (const d of g[1].split(/(?=M)/).filter(s => s.trim())) strokes.push([x, d]);
-    x += g[0];
+import { calm, clamp } from './util.js';
+const outlines = {}, outline = ch => outlines[ch] ??= new Path2D(glyphs[ch].d);
+const wob = i => Math.sin(i * 12.9898) * .5 + Math.sin(i * 4.1) * .5; // the same wobble every time, like a habit
+const TR = -28;
+
+export const measure = t => [...t].reduce((a, c) => a + (glyphs[c]?.w ?? 400) + TR, 0) / 1000;
+
+// lines: [{ text, size }]
+export function write(host, lines, { delay = 0, speed = 1, halo = '', underline = false, label } = {}) {
+  host.stopWriting?.();
+  const d = Math.min(devicePixelRatio || 1, 2), pad = lines[0].size * .3, jobs = []; let y = pad, W = 0, t = delay, n = 0, first = null;
+  for (const { text, size } of lines) {
+    const k = size / 1000, base = y + size * .98; let x = pad + (size < lines[0].size ? lines[0].size * .22 : 0);
+    for (const ch of text) {
+      const g = glyphs[ch]; n++; if (!g || !g.s.length) { x += (g?.w ?? 400) * k * .8; t += 70 / speed; continue; }
+      const J = { g, ch, x, y: base + wob(n) * size * .022, k: k * (1 + wob(n + 7) * .03), r: wob(n + 3) * .028, parts: [], t0: t };
+      for (const s of g.s) {
+        let len = 0; const cum = [0]; for (let i = 2; i < s.length; i += 2) cum.push(len += Math.hypot(s[i] - s[i - 2], s[i + 1] - s[i - 1]));
+        const dur = Math.max(26, len ** .78 * .92) / speed; J.parts.push({ s, cum, len, t, dur }); t += dur + (len > 250 ? 34 : 6) / speed; }
+      J.t1 = t; jobs.push(J); x += (g.w + TR) * k;
+    }
+    W = Math.max(W, x); first ??= { x, base, size }; y = base + size * .12; t += 150 / speed;
   }
-  const w = (x + 60) * sc, h = size * 1.15;
-  svg.setAttribute('viewBox', `-40 -820 ${x + 80} 1150`); svg.setAttribute('width', w); svg.setAttribute('height', h);
-  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', text);
-  host.replaceChildren(svg); let t = delay;
-  const parts = strokes.map(([dx, d]) => {
-    const mk = c => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('transform', `translate(${dx}) scale(1,-1)`); p.style.strokeWidth = c ? 270 : 50; if (c) p.classList.add(c); return p; };
-    return [mk(), halo && mk('halo')]; });
-  parts.forEach(p => p[1] && svg.append(p[1])); parts.forEach(p => svg.append(p[0]));
-  if (calm.matches) return 0;
-  for (const [p, q] of parts) {
-    const L = p.getTotalLength(), dur = Math.max(45, L * .30 / speed);
-    for (const n of [p, q]) if (n) { n.style.strokeDasharray = `${L} ${L + 400}`; n.animate([{ strokeDashoffset: L, opacity: 0 }, { strokeDashoffset: L * .98, opacity: 1, offset: .02 }, { strokeDashoffset: 0, opacity: 1 }], { duration: dur, delay: t, fill: 'both', easing: 'cubic-bezier(.4,.1,.5,1)' }); }
-    t += dur + 38 / speed;
-  }
-  return t;
+  const H = y + lines[0].size * .55, cv = document.createElement('canvas'), c = cv.getContext('2d');
+  cv.width = Math.ceil((W + pad * 2) * d); cv.height = Math.ceil(H * d); cv.style.cssText = `display:block;width:${W + pad * 2}px;height:${H}px;margin:${-pad * .6}px 0 0 ${-pad}px`;
+  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', label || lines.map(l => l.text).join(', ')); host.replaceChildren(cv);
+  const done = document.createElement('canvas'); done.width = cv.width; done.height = cv.height; const dc = done.getContext('2d');
+  const tmp = document.createElement('canvas'), tc = tmp.getContext('2d', { willReadFrequently: false }); let color = getComputedStyle(host).color;
+  const at = (x, J) => { x.translate(J.x, J.y); x.rotate(J.r); x.scale(J.k, J.k); };
+  const pull = (x, p, f, w) => { // the first f of a stroke
+    const L = p.len * f, s = p.s; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(s[0], s[1]); let i = 1;
+    for (; i < p.cum.length && p.cum[i] <= L; i++) x.lineTo(s[i * 2], s[i * 2 + 1]);
+    if (i < p.cum.length) { const q = (L - p.cum[i - 1]) / (p.cum[i] - p.cum[i - 1] || 1); x.lineTo(s[i * 2 - 2] + (s[i * 2] - s[i * 2 - 2]) * q, s[i * 2 - 1] + (s[i * 2 + 1] - s[i * 2 - 1]) * q); }
+    x.stroke(); };
+  const edge = (x, J, f) => { if (!halo) return; x.save(); at(x, J); x.strokeStyle = halo; for (const p of J.parts) { const v = f(p); if (v > 0) pull(x, p, v, J.g.m + 70); } x.restore(); };
+  const whole = (x, J) => { x.save(); at(x, J); x.fillStyle = color; x.fill(outline(J.ch)); x.restore(); };
+  const line = (x, f) => { // underline: pressed hard, then flicked off the page
+    const { x: X, base, size } = first, a = pad * .7, b = X + size * .12, yy = base + size * .2 + (lines[1] ? lines[1].size * 1.12 : 0); x.fillStyle = color; x.beginPath(); const N = 46, up = [], dn = [];
+    for (let i = 0; i <= N * f; i++) { const q = i / N, px = a + (b - a) * q, py = yy - size * .10 * q + Math.sin(q * 5.2) * size * .016, w = size * .034 * (1 - q ** 3 * .9) * (.7 + .3 * Math.sin(q * 9 + 1)) * Math.min(1, q * 9 + .5); up.push([px, py - w]); dn.push([px, py + w]); }
+    [...up, ...dn.reverse()].forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.fill(); };
+  const uT = t + 60, uD = 420 / speed, end = underline ? uT + uD : t; let k = 0, raf = 0, t0 = 0;
+  dc.setTransform(d, 0, 0, d, 0, 0);
+  const finish = () => { c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W * 2, H * 2); jobs.forEach(J => edge(c, J, () => 1)); jobs.forEach(J => whole(c, J)); if (underline) line(c, 1); };
+  const frame = now => {
+    t0 ||= now; const T = now - t0; if (T >= end) return finish();
+    while (k < jobs.length && T >= jobs[k].t1) { edge(dc, jobs[k], () => 1); k++; for (let i = Math.max(0, k - 2); i < k; i++) whole(dc, jobs[i]); }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.drawImage(done, 0, 0); c.setTransform(d, 0, 0, d, 0, 0);
+    const J = jobs[k];
+    if (J && T > J.t0) { const f = p => { const q = clamp((T - p.t) / p.dur); return q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2; };
+      edge(c, J, f); if (k) whole(c, jobs[k - 1]);
+      const M = J.g.w * J.k + 500 * J.k, w = Math.ceil(M * d), h = Math.ceil(1900 * J.k * d); if (tmp.width < w || tmp.height < h) { tmp.width = w; tmp.height = h; }
+      tc.setTransform(1, 0, 0, 1, 0, 0); tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, tmp.width, tmp.height);
+      const ox = 250 * J.k, oy = 1250 * J.k; tc.setTransform(d * J.k, 0, 0, d * J.k, ox * d, oy * d); tc.strokeStyle = '#000'; for (const p of J.parts) if (T > p.t) pull(tc, p, f(p), J.g.m);
+      tc.globalCompositeOperation = 'source-in'; tc.fillStyle = color; tc.fill(outline(J.ch));
+      c.save(); c.translate(J.x, J.y); c.rotate(J.r); c.drawImage(tmp, -ox, -oy, tmp.width / d, tmp.height / d); c.restore(); }
+    if (underline && T > uT) line(c, 1 - (1 - (T - uT) / uD) ** 3);
+    raf = requestAnimationFrame(frame); };
+  host.stopWriting = () => cancelAnimationFrame(raf);
+  if (calm.matches) finish(); else raf = requestAnimationFrame(frame);
+  return end;
 }

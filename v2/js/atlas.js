@@ -1,43 +1,63 @@
 import { places, bounds, placeOf, ROOT } from './data.js';
 import { $, $$, el, clamp, lerp, touch, calm, index, Spring } from './util.js';
-import { write } from './hand.js';
+import { write, measure } from './hand.js';
 import { box } from './box.js';
 const root = $('#atlas'), pins = $('.pins', root), sheet = $('.place', root), strip = $('.strip', root), nav = $('.index', root);
 let map, list, open = null, nodes = [], go, loaded = new Set(), detail = {}, live = false, layRaf = 0;
 const abs = u => new URL(u, document.baseURI).href, json = u => fetch(u).then(r => r.json());
 const empty = { type: 'FeatureCollection', features: [] };
 
-// Everything painted so far (relief shading) is re-read from the frame and printed as dots.
-// Layers added after this one stay crisp: coastlines, water, roads, names.
+// Relief and water are painted flat first, then this layer re-reads the frame and prints it.
+// Land is three inks (blue, red, yellow) stacked so exactly that they read as black. They drift apart
+// toward the edge of the sheet, and while the map is moving. Water is blue dots that thin out from the shore.
 const screen = {
-  id: 'screen', type: 'custom', renderingMode: '2d', px: 0, py: 0,
+  id: 'screen', type: 'custom', renderingMode: '2d', px: 0, py: 0, vx: 0, vy: 0,
   onAdd(m, gl) {
     const V = `#version 300 es
 void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}`, F = `#version 300 es
-precision highp float;uniform sampler2D t;uniform vec2 r,o;uniform float d,c;out vec4 f;
-void main(){vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/d+o;float a=.7854;mat2 m=mat2(cos(a),sin(a),-sin(a),cos(a));
-vec2 q=m*p/c,g=(floor(q)+.5)*c;vec2 s=(transpose(m)*g-o)*d;s.y=r.y-s.y;
-float k=1.-texture(t,clamp(s/r,.001,.999)).r;float R=sqrt(k/3.14159)*1.13,D=length(fract(q)-.5),e=.8/(c*d);
-f=vec4(mix(vec3(.957,.957,.945),vec3(.078,.078,.075),smoothstep(R+e,R-e,D)),1);}`;
+precision highp float;uniform sampler2D t;uniform vec2 r,o,v;uniform float d,c,a;out vec4 f;
+const float A=.7854;const mat2 M=mat2(.70711,.70711,-.70711,.70711);
+float dry(vec4 x){return 1.-clamp(x.r-x.g,0.,1.);} // water is painted pure red underneath, land is grey
+vec3 look(vec2 s){ // tone, how much land is nearby (soft), land right here
+  vec2 u=clamp(s/r,.002,.998);vec4 x=textureLod(t,u,0.);float l=0.;
+  float L=log2(10.*d);vec2 e=9.*d/r;
+  l+=dry(textureLod(t,u,L))*.2;for(int i=0;i<6;i++){float b=float(i)*1.0472;l+=dry(textureLod(t,u+vec2(cos(b),sin(b))*e*1.5,L))*.1333;}
+  return vec3(1.-x.r,l,dry(x));}
+float dotAt(vec2 p,int k){ // one ink's coverage
+  vec2 q=M*p/c,g=(floor(q)+.5)*c,s=(transpose(M)*g-o)*d;s.y=r.y-s.y;vec3 n=look(s);float tone;
+  if(k==0)tone=n.z>.5?n.x*smoothstep(.25,.95,n.y):0.;            // land ink, easing off as it nears water
+  else tone=n.z>.5?.30*(1.-smoothstep(.45,1.,n.y)):.46*pow(smoothstep(.0,.72,n.y),1.5); // shore ink
+  float R=sqrt(tone/3.14159)*1.13,D=length(fract(q)-.5),e=.8/(c*d);return tone<.004?0.:smoothstep(R+e,R-e,D);}
+void main(){
+  vec2 s=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/d,h=r/d*.5,n=(s-h)/length(h);float m=dot(n,n);
+  vec2 w=n*m*a+v,p=s+o;vec3 C=vec3(.957,.957,.945);
+  C*=mix(vec3(1),vec3(.10,.30,.86),max(dotAt(p-w,0),dotAt(p,1)));
+  C*=mix(vec3(1),vec3(1.,.27,.17),dotAt(p+w,0));
+  C*=mix(vec3(1),vec3(1.,.80,.05),dotAt(p+vec2(-w.y,w.x)*.55,0));
+  f=vec4(C,1);}`;
     const p = this.p = gl.createProgram();
     for (const [k, s] of [[gl.VERTEX_SHADER, V], [gl.FRAGMENT_SHADER, F]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }
-    gl.linkProgram(p); this.u = Object.fromEntries(['t', 'r', 'o', 'd', 'c'].map(k => [k, gl.getUniformLocation(p, k)]));
+    gl.linkProgram(p); this.u = Object.fromEntries(['t', 'r', 'o', 'd', 'c', 'v', 'a'].map(k => [k, gl.getUniformLocation(p, k)]));
     this.tex = gl.createTexture(); this.vao = gl.createVertexArray();
   },
   render(gl) {
-    const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, c = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), s = 512 * 2 ** map.getZoom();
+    const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, c = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), s = 512 * 2 ** map.getZoom(), z = map.getZoom();
     // dots travel with the paper when you pan, and hold their size when you zoom
-    if (this.c) { this.px = (this.px + (c.x - this.c.x) * s) % 1e4; this.py = (this.py + (c.y - this.c.y) * s) % 1e4; } this.c = c;
+    let mx = 0, my = 0; if (this.c) { mx = (c.x - this.c.x) * s; my = (c.y - this.c.y) * s; this.px = (this.px + mx) % 1e4; this.py = (this.py + my) % 1e4; }
+    const dz = Math.min(1, Math.abs(z - (this.z ?? z)) * 14), slip = v => calm.matches ? 0 : clamp(v * .11, -2.6, 2.6); this.c = c; this.z = z;
+    this.vx = lerp(this.vx, slip(mx), .16); this.vy = lerp(this.vy, slip(my), .16); this.vz = lerp(this.vz || 0, calm.matches ? 0 : dz, .12);
+    if (Math.abs(this.vx) + Math.abs(this.vy) + this.vz > .02) map.triggerRepaint();
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex);
-    gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 0, 0, W, H, 0);
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 0, 0, W, H, 0); gl.generateMipmap(gl.TEXTURE_2D);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     gl.useProgram(this.p); gl.bindVertexArray(this.vao); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE);
-    gl.uniform1i(this.u.t, 0); gl.uniform2f(this.u.r, W, H); gl.uniform2f(this.u.o, this.px, this.py); gl.uniform1f(this.u.d, W / map.getContainer().clientWidth); gl.uniform1f(this.u.c, touch.matches ? 4.6 : 5);
+    const u = this.u, w = map.getContainer().clientWidth;
+    gl.uniform1i(u.t, 0); gl.uniform2f(u.r, W, H); gl.uniform2f(u.o, this.px, this.py); gl.uniform1f(u.d, W / w); gl.uniform1f(u.c, touch.matches ? 4.6 : 5); gl.uniform2f(u.v, this.vx, this.vy); gl.uniform1f(u.a, (touch.matches ? 2.1 : 3) + this.vz * 3);
     gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
   } };
 
 async function build() {
-  const world = await json('map/world.json'), P = '#f4f4f1', I = '#141413';
+  const world = await json('map/world.json');
   const img = k => { const [w, n, e, s] = bounds[k]; return { type: 'image', url: abs(`map/${k}.webp`), coordinates: [[w, n], [e, n], [e, s], [w, s]] }; };
   const ras = (id, op) => ({ id, type: 'raster', source: id, paint: { 'raster-opacity': op, 'raster-fade-duration': 0 } });
   const w = (a, b, c) => ['interpolate', ['exponential', 1.6], ['zoom'], 7, a, 11, b, 14, c];
@@ -46,11 +66,10 @@ async function build() {
     maxBounds: [[-179.9, -64], [179.9, 83]], ...home(), localIdeographFontFamily: false,
     style: { version: 8, sources: { world: img('world'), europe: img('europe'), sea: { type: 'geojson', data: world.sea, tolerance: .2 }, water: { type: 'geojson', data: world.water, tolerance: .2 } },
       layers: [{ id: 'paper', type: 'background', paint: { 'background-color': '#fff' } }, ras('world', 1), ras('europe', ['interpolate', ['linear'], ['zoom'], 4, 0, 5, 1]),
-        { id: 'sea', type: 'fill', source: 'sea', paint: { 'fill-color': P, 'fill-opacity': .996, 'fill-antialias': false } },
-        { id: 'water', type: 'fill', source: 'water', paint: { 'fill-color': P, 'fill-opacity': .996 } },
-        { id: 'coast', type: 'line', source: 'water', minzoom: 8, paint: { 'line-color': I, 'line-width': .7, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9.5, .8] } }] } });
+        { id: 'sea', type: 'fill', source: 'sea', paint: { 'fill-color': '#f00', 'fill-opacity': .996, 'fill-antialias': false } },
+        { id: 'water', type: 'fill', source: 'water', paint: { 'fill-color': '#f00', 'fill-opacity': .996 } }] } });
   map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
-  map.addLayer; map.on('style.load', () => map.addLayer(screen, 'sea'));
+  map.addLayer; map.on('style.load', () => map.addLayer(screen));
   map.on('render', () => { if (!layRaf) layRaf = requestAnimationFrame(pinsUp); });
   map.on('moveend', near);
   window.__map = map;
@@ -65,7 +84,8 @@ async function build() {
     preview: n => { nodes.forEach((m, i) => { m.hot = i === n; m.a.classList.toggle('on', i === n); }); if (touch.matches) fly({ center: places[n].at, zoom: Math.max(4.2, Math.min(map.getZoom(), 5.5)), duration: 700 }); else map.triggerRepaint(); },
     leave: () => { nodes.forEach(m => { m.hot = false; m.a.classList.remove('on'); }); map.triggerRepaint(); } });
 }
-const home = () => touch.matches && innerWidth < innerHeight ? { center: [9.5, 52.5], zoom: 2.9 } : { bounds: [[-128, 2], [32, 66]], fitBoundsOptions: { padding: { left: 190, top: 90, right: 50, bottom: 60 } } };
+const home = () => touch.matches && innerWidth < innerHeight ? { center: [11, 55.5], zoom: 2.55 } : { bounds: [[-128, 2], [32, 66]], fitBoundsOptions: { padding: { left: 190, top: 90, right: 50, bottom: 60 } } };
+const frameFor = p => { const h = home(); if (!h.bounds) return { center: p.at, zoom: Math.max(3, h.zoom) }; const c = map.cameraForBounds(h.bounds, { padding: h.fitBoundsOptions.padding }); return { center: c.center, zoom: c.zoom }; };
 const fly = o => calm.matches ? map.jumpTo(o) : map.flyTo({ curve: 1.5, essential: true, ...o });
 
 // Pins keep to their towns but push each other apart until none overlap.
@@ -97,7 +117,7 @@ async function street(p) { // roads, shoreline and town names load only for plac
   if (loaded.has(p.id)) return; loaded.add(p.id); const d = await json(`map/${p.id}.json`), k = p.id, [w, n, e, s] = bounds[k], z = (a, b) => ['interpolate', ['linear'], ['zoom'], a, 0, b, 1];
   const put = () => {
     map.addSource(k + '-t', { type: 'image', url: abs(`map/${k}.webp`), coordinates: [[w, n], [e, n], [e, s], [w, s]] });
-    map.addLayer({ id: k + '-t', type: 'raster', source: k + '-t', paint: { 'raster-opacity': z(6.5, 8), 'raster-fade-duration': 0 } }, 'screen');
+    map.addLayer({ id: k + '-t', type: 'raster', source: k + '-t', paint: { 'raster-opacity': z(6.5, 8), 'raster-fade-duration': 0 } }, 'sea');
     const water = map.getSource('water'); detail[k] = d.water.features; const feats = [...worldWater.filter(f => !detail[f.properties.k]), ...Object.values(detail).flat()]; water.setData({ type: 'FeatureCollection', features: feats });
     map.addSource(k + '-r', { type: 'geojson', data: d.roads, tolerance: .3 });
     const width = ['interpolate', ['exponential', 1.5], ['zoom'], 8, ['match', ['get', 'c'], ['motorway', 'trunk'], .9, 'primary', .6, 0], 11, ['match', ['get', 'c'], ['motorway', 'trunk'], 2.6, 'primary', 2, 'secondary', 1.4, 'tertiary', .9, .3], 13.6, ['match', ['get', 'c'], ['motorway', 'trunk'], 8, 'primary', 6.5, 'secondary', 5, 'tertiary', 4, 2.4]];
@@ -114,9 +134,9 @@ function near(e) { if (!live || !e.originalEvent) return; const z = map.getZoom(
   if (!open && z > 8) { const n = nodes.find(n => { const q = map.project(n.p.at); return q.x > innerWidth * .1 && q.x < innerWidth * .9 && q.y > 0 && q.y < innerHeight; }); if (n) { quiet = true; go(n.p.id, true); } } }
 let quiet = false;
 function show(p) {
-  open = p; root.classList.toggle('opened', !!p); sheet.classList.toggle('open', !!p); sheet.inert = !p; $('.hand', sheet).replaceChildren();
+  open = p; root.classList.toggle('opened', !!p); sheet.classList.toggle('open', !!p); sheet.inert = !p; $('.hand', sheet).stopWriting?.(); $('.hand', sheet).replaceChildren();
   if (!p) return; list.reset(); street(p);
-  $('.hand', sheet).setAttribute('aria-label', p.label); write($('.hand', sheet), p.short, { size: touch.matches ? Math.min(48, 380 / p.short.length) : 68, delay: 380, halo: true, speed: 1.3 });
+  { const h = $('.hand', sheet), t = touch.matches; write(h, [{ text: p.short, size: Math.min(t ? 60 : 118, innerWidth * (t ? .5 : .55) / measure(p.short)) }], { delay: 420, halo: '#f4f4f1', underline: !t, label: p.label, speed: 1.25 }); }
   strip.innerHTML = p.photos.map((q, i) => `<a href="#${p.id}" style="aspect-ratio:${q.r}" draggable="false"><img src="${q.sm}" alt="${p.label}, photo ${i + 1}" draggable="false"></a>`).join(''); strip.scrollLeft = 0;
   [...strip.children].forEach((a, i) => { a.onclick = e => { e.preventDefault(); e.stopPropagation(); if (!moved) box.open(p.photos, i, k => strip.children[k]); }; if (!calm.matches && i < 7) a.animate([{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 120 + i * 45, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); });
   const i = places.indexOf(p), k = places.length; $('[data-a=prev]', sheet).onclick = () => go(places[(i + k - 1) % k].id, true); $('[data-a=next]', sheet).onclick = () => go(places[(i + 1) % k].id, true);
@@ -128,12 +148,17 @@ addEventListener('pointerup', () => { if (!sd) return; let v = sd.v * 16; sd = n
 strip.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); strip.scrollLeft += e.deltaY; } }, { passive: false });
 addEventListener('keydown', e => { if (live && open && !box.isOpen && e.key === 'Escape') go('map', true); });
 
+let making; // the map builds itself behind the slideshow, so it is ready when you ask for it
+const make = () => making ??= (async () => { worldWater = (await json('map/world.json')).water.features; await build(); if (!map.loaded()) await new Promise(r => { map.once('load', r); setTimeout(r, 6000); });
+})();
 export default {
   root, onGo: f => go = f,
+  warm() { if (making || !root.hidden) return; root.classList.add('warm'); root.hidden = false; make().finally(() => { root.classList.remove('warm'); if (!live) root.hidden = true; }); },
+  frame(id) { map.jumpTo({ ...frameFor(placeOf(id)), padding: { top: 0, left: 0, right: 0, bottom: 0 } }); },
+  pin(id) { const n = nodes.find(n => n.p.id === id); if (!n || n.a.style.display === 'none') return; const r = n.a.children[1].getBoundingClientRect(); return r.width ? { el: n.a, rect: r, photo: n.p.photos.find(q => q.id === n.p.cover) || n.p.photos[0] } : null; },
+  visible() { return nodes.filter(n => n.a.style.display !== 'none').map(n => n.p.id); },
   async enter(id) {
-    live = true; const p = id && placeOf(id), fresh = !map;
-    if (fresh) { worldWater = (await json('map/world.json')).water.features; await build(); if (!map.loaded()) await new Promise(r => { map.once('load', r); setTimeout(r, 6000); }); }
-    else map.resize();
+    live = true; const p = id && placeOf(id), fresh = !map; root.classList.remove('warm'); await make(); map.resize();
     if (!live) return;
     if (p === open && !fresh) return; const hand = quiet; quiet = false; const had = open; show(p || null);
     const pad = { top: 60, left: 0, right: 0, bottom: p ? sheet.offsetHeight : 0 };

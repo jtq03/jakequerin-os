@@ -19,7 +19,7 @@
 <header id="bar">
   <a class="name" href="#home">Jake Querin</a>
   <nav aria-label="Main">
-    <a href="#photos">Slideshow</a><a href="#gallery">Gallery</a><a href="#map">Map</a><a href="#work">Work</a>
+    <a href="#map">Map</a><a href="#photos">Slideshow</a><a href="#work">Work</a>
   </nav>
 </header>
 
@@ -34,13 +34,14 @@
     <div class="stage"></div>
     <div class="hand" aria-live="off"></div>
     <div class="controls">
-      <a class="btn where" href="#map">Map</a>
+      <a class="where tile" href="#map"><img alt=""><i></i><span>Map</span></a>
       <span class="grp">
         <button class="btn sq" data-a="prev" aria-label="Previous photo">←</button>
         <button class="btn" data-a="play">Pause</button>
         <button class="btn sq" data-a="next" aria-label="Next photo">→</button>
       </span>
       <button class="btn" data-a="full">Full screen</button>
+      <a class="btn all" href="#gallery">All photos</a>
     </div>
   </section>
 
@@ -70,12 +71,14 @@
       </div>
       <div class="strip" tabindex="0" aria-label="Photos from this place"></div>
     </div>
+    <div class="dock"><a class="btn" href="#gallery">All photos</a></div>
     <p class="credit">© OpenStreetMap contributors, Overture Maps, Natural Earth, Mapzen terrain</p>
   </section>
 
   <section id="work" class="view" hidden aria-label="Work">
     <div class="pile"></div>
     <nav class="index" aria-label="Projects"></nav>
+    <div class="acts" inert><button class="btn go" data-a="open">Open project</button><button class="btn" data-a="close">Close</button></div>
     <button class="btn tidy" aria-pressed="false"><span>Tidy up</span></button>
   </section>
 

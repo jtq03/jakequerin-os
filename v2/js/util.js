@@ -37,7 +37,7 @@ export function rows(items, width, height, gap, out = []) {
 }
 
 // Shared list behaviour: hover previews with a mouse, scrubbing previews with a thumb, tap or click opens.
-export function index(nav, items, { preview, leave }) {
+export function index(nav, items, { preview, leave, pick }) {
   nav.innerHTML = items.map(i => `<a href="#${i.id}" style="${i.css || ''}"><i></i>${esc(i.text)}</a>`).join('');
   const as = [...nav.children]; let cur = -1, armed = false, t;
   const on = n => { if (n === cur) return; cur = n; as.forEach((a, i) => a.classList.toggle('on', i === n)); };
@@ -46,6 +46,8 @@ export function index(nav, items, { preview, leave }) {
     a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { on(n); preview(n); } });
     a.addEventListener('blur', () => { if (!touch.matches) { on(-1); leave?.(); } });
   });
+  // `pick` decides whether a press opens the link or only selects it
+  if (pick) as.forEach((a, n) => a.addEventListener('click', e => { if (!pick(n, e)) { e.preventDefault(); e.stopPropagation(); } }));
   nav.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch.matches) { on(-1); leave?.(); } });
   nav.addEventListener('pointerdown', () => armed = true);
   nav.addEventListener('wheel', () => armed = true, { passive: true });

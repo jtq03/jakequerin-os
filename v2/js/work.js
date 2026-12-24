@@ -2,7 +2,7 @@ import { work, INK } from './data.js';
 import { $, el, esc, clamp, touch, calm, index } from './util.js';
 import { press } from './press.js';
 
-const root = $('#work'), pile = $('.pile', root), nav = $('.index', root), btn = $('.tidy', root);
+const root = $('#work'), pile = $('.pile', root), nav = $('.index', root), btn = $('.tidy', root), acts = $('.acts', root);
 let tidy = false, on = -1, z = 20, list, raf = 0, built = false, open;
 const parts = [];
 
@@ -24,10 +24,13 @@ function build() {
     p.cap = el('div', 'caption', `${esc(p.title)}<small>${esc(p.kind)}</small>`); pile.append(p.cap);
   });
   list = index(nav, work.map(p => ({ id: p.id, text: p.title, css: `--c:${INK[p.ink[0]][0]};--on:${INK[p.ink[0]][1]}` })),
-    { preview: n => focus(n, true), leave: () => focus(-1) });
-  btn.onclick = () => { tidy = !tidy; btn.firstChild.textContent = tidy ? 'Mess it up' : 'Tidy up'; btn.setAttribute('aria-pressed', tidy); focus(-1); list.reset(); if (!tidy) parts.forEach(q => q.moved = false); layout(true); if (!tidy) scrollTo({ top: 0 }); };
+    { preview: n => touch.matches ? focus(n) : nudge(n), leave: () => nudge(-1), pick: (n, e) => press_(n, e) });
+  $('[data-a=open]', acts).onclick = e => open(work[on], e);
+  $('[data-a=close]', acts).onclick = () => shut();
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !root.hidden && on >= 0) shut(); });
+  btn.onclick = () => { tidy = !tidy; btn.firstChild.textContent = tidy ? 'Mess it up' : 'Tidy up'; btn.setAttribute('aria-pressed', tidy); shut(); if (!tidy) parts.forEach(q => q.moved = false); layout(true); if (!tidy) scrollTo({ top: 0 }); };
   // tapping bare paper lets go of whatever is selected
-  pile.addEventListener('click', e => { if (e.target === pile) { focus(-1); list.reset(); } });
+  pile.addEventListener('click', e => { if (e.target === pile && !tidy) shut(); });
   let t; addEventListener('resize', () => { if (!root.hidden) { clearTimeout(t); t = setTimeout(() => layout(false), 60); } });
 }
 const put = q => q.a.style.transform = `translate(${q.x - q.w / 2}px,${q.y - q.h / 2}px) rotate(${q.r}deg) scale(${q.s * (q.up || 1)})`;
@@ -67,9 +70,15 @@ function layout(move) {
     });
   }
 }
-// n: project index. lift: bring its lead print to the middle (used when the pile isn't under the pointer)
-function focus(n, lift) {
-  if (n === on && !lift) return; on = n;
+const shut = () => { focus(-1); list.reset(); };
+// Hovering only makes a project's prints swell a little. Nothing else on the table moves.
+function nudge(n) { if (touch.matches) return; parts.forEach(q => q.a.classList.toggle('near', q.n === n && on < 0)); list.mark(on >= 0 ? on : n); }
+// The one rule: first press brings a project forward, the second opens it.
+function press_(n, e) { if (tidy || n === on) { open(work[n], e); return false; } nudge(-1); focus(n); list.to(n); return false; }
+function focus(n) {
+  const lift = n >= 0; if (n === on && n >= 0) return; on = n;
+  acts.classList.toggle('on', n >= 0 && !tidy); acts.inert = n < 0 || tidy; if (n >= 0) acts.style.setProperty('--c', INK[work[n].ink[0]][0]), acts.style.setProperty('--on', INK[work[n].ink[0]][1]);
+  pile.classList.toggle('picked', n >= 0);
   if (!tidy || n < 0) press.focus(tidy ? -1 : n);
   parts.forEach(q => {
     const me = q.n === n; q.a.classList.toggle('off', n >= 0 && !me && !tidy);
@@ -86,11 +95,11 @@ function focus(n, lift) {
   });
 }
 function drag(q) {
-  const { a } = q; let s, hist, block = false, t;
-  a.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || touch.matches || e.buttons || held) return; clearTimeout(t); t = setTimeout(() => { if (!q.lift) { list.mark(q.n); focus(q.n); } }, 70); });
-  a.addEventListener('pointerleave', e => { clearTimeout(t); if (e.pointerType === 'mouse' && !held && !q.lift) { list.mark(-1); focus(-1); } });
-  a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { focus(q.n); q.a.style.zIndex = ++z; if (tidy) a.scrollIntoView({ block: 'nearest' }); } });
-  a.addEventListener('blur', () => { if (!touch.matches) focus(-1); });
+  const { a } = q; let s, hist, block = false;
+  a.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || e.buttons || held || on >= 0 || tidy) return; nudge(q.n); });
+  a.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !held) nudge(-1); });
+  a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { nudge(q.n); if (tidy) a.scrollIntoView({ block: 'nearest' }); } });
+  a.addEventListener('blur', () => nudge(-1));
   a.addEventListener('pointerdown', e => {
     if (tidy || e.button || held) return; e.preventDefault(); block = false;
     // pick up from wherever it is mid-flight
@@ -104,18 +113,18 @@ function drag(q) {
   });
   a.addEventListener('pointermove', e => {
     if (!s || e.pointerId !== s.id) return; const dx = e.clientX - s.x, dy = e.clientY - s.y; s.far = Math.max(s.far, Math.hypot(dx, dy));
-    if (s.far < 6) return; block = true; q.moved = true; if (q.lift) { q.lift = false; }
+    if (s.far < 6) return; block = true; q.moved = true; q.lift = false;
     const px = hist[hist.length - 1]; q.r += clamp((s.arm * (e.clientY - px[1]) - s.armY * (e.clientX - px[0])) * .09, -4, 4); // it swings from where you hold it
     q.x = s.qx + dx; q.y = s.qy + dy; put(q); hist.push([e.clientX, e.clientY, e.timeStamp]); if (hist.length > 6) hist.shift();
   });
   const up = e => {
     if (!s || e.pointerId !== s.id) return; a.classList.remove('held'); held = null;
     if (block && q.up !== 1) { q.up = 1; glide(q, 200); }
-    if (block) { const f = hist[0], dt = Math.max(16, e.timeStamp - f[2]), idle = e.timeStamp - hist[hist.length - 1][2] > 60; if (!idle) { q.vx = (e.clientX - f[0]) / dt; q.vy = (e.clientY - f[1]) / dt; q.vr = clamp((s.arm * q.vy - s.armY * q.vx) * .05, -.15, .15); throwIt(); } if (touch.matches) { focus(-1); list.reset(); } }
+    if (block) { const f = hist[0], dt = Math.max(16, e.timeStamp - f[2]), idle = e.timeStamp - hist[hist.length - 1][2] > 60; if (!idle) { q.vx = (e.clientX - f[0]) / dt; q.vy = (e.clientY - f[1]) / dt; q.vr = clamp((s.arm * q.vy - s.armY * q.vx) * .05, -.15, .15); throwIt(); } }
     s = null;
   };
   a.addEventListener('pointerup', up); a.addEventListener('pointercancel', up);
-  a.addEventListener('click', e => { if (block) { e.preventDefault(); e.stopPropagation(); block = false; return; } e.preventDefault(); e.stopPropagation(); open(q.p, e, q.a.querySelector('img')); });
+  a.addEventListener('click', e => { if (block) { e.preventDefault(); e.stopPropagation(); block = false; return; } e.preventDefault(); e.stopPropagation(); press_(q.n, e); });
 }
 let held = null, prev = 0;
 function throwIt() { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(slide); } }
@@ -140,4 +149,4 @@ export default {
       if (!calm.matches && !tidy) parts.forEach((q, i) => q.a.animate([{ opacity: 0, transform: `translate(${q.x - q.w / 2}px,${q.y - q.h / 2 - 50}px) rotate(${q.r + (i % 2 ? 9 : -9)}deg) scale(1.12)` }, { opacity: 1, transform: q.a.style.transform }], { duration: 480, delay: 260 + i * 45, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
     }
   },
-  leave() { focus(-1); press.show(false); } };
+  leave() { shut(); press.show(false); } };

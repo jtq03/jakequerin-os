@@ -36,6 +36,23 @@ handle.addEventListener('keydown', e => { const d = { ArrowLeft: -.08, ArrowUp: 
 const views = { home: door, photos: show, gallery: wall, map: atlas, work: desk, project };
 let now = null, from = '', seen = false;
 const read = () => { const h = location.hash.slice(1); if (placeOf(h)) return ['map', h]; if (projectOf(h)) return ['project', projectOf(h)]; return [views[h] && h !== 'project' ? h : 'home']; };
+// A photo travels between the slideshow and its pin, so the two never feel like separate pages.
+const flying = async (src, a, b, ms) => { if (calm.matches) return; const im = document.createElement('img'); im.id = 'fly'; im.src = src; const w = innerWidth, set = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); document.body.append(im); await im.decode().catch(() => { }); const an = im.animate([set(a), set(b)], { duration: ms, easing: 'cubic-bezier(.6,0,.15,1)', fill: 'both' }); return { im, done: an.finished }; };
+async function toMap(id) {
+  const cur = show.current; if (!cur) return location.hash = 'map';
+  const src = cur.photo.lg, r = cur.rect, f = await flying(src, r, r, 1); from = 'fly'; const there = new Promise(q => addEventListener('hashchange', q, { once: true })); location.hash = 'map';
+  await there; await atlas.ready; if (now !== atlas) return f?.im.remove(); atlas.frame(id); await new Promise(q => setTimeout(q, 180)); const pin = atlas.pin(id);
+  if (!f) return; if (!pin) return f.im.remove(); pin.el.style.visibility = 'hidden';
+  const an = f.im.animate([{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }, { left: pin.rect.left + 'px', top: pin.rect.top + 'px', width: pin.rect.width + 'px', height: pin.rect.height + 'px' }], { duration: 850, easing: 'cubic-bezier(.6,0,.15,1)', fill: 'both' });
+  await an.finished; pin.el.style.visibility = ''; f.im.remove(); pin.el.animate([{ scale: 1.25 }, { scale: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.6,.4,1)' });
+}
+async function fromMap() { // the slideshow starts with a photo picked up off the map
+  const ids = shuffle(atlas.visible()), pin = ids.map(i => atlas.pin(i)).find(Boolean); if (!pin || calm.matches) return location.hash = 'photos';
+  const p = pin.photo, k = Math.max(innerWidth / p.r, innerHeight), W = Math.max(innerWidth, innerHeight * p.r), H = W / p.r; await load(p.lg);
+  const f = await flying(p.lg, pin.rect, pin.rect, 1); pin.el.style.visibility = 'hidden';
+  await f.im.animate([{ left: pin.rect.left + 'px', top: pin.rect.top + 'px', width: pin.rect.width + 'px', height: pin.rect.height + 'px' }, { left: (innerWidth - W) / 2 + 'px', top: (innerHeight - H) / 2 + 'px', width: W + 'px', height: H + 'px' }], { duration: 700, easing: 'cubic-bezier(.6,0,.15,1)', fill: 'both' }).finished;
+  pin.el.style.visibility = ''; first = p; from = 'photo'; location.hash = 'photos'; await new Promise(r => setTimeout(r, 160)); f.im.remove();
+}
 const NAME = { home: '', photos: 'Slideshow', gallery: 'Gallery', map: 'Map', work: 'Work' };
 let topTone = '', topInk = '';
 // once content slides under it, the bar picks up a paper backing
@@ -50,7 +67,8 @@ function route() {
   document.title = (k === 'project' ? arg.title : arg ? placeOf(arg).short : NAME[k]) ? (k === 'project' ? arg.title : arg ? placeOf(arg).short : NAME[k]) + ', Jake Querin' : 'Jake Querin';
   $$('#bar nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + (k === 'project' ? 'work' : k)));
   if (old !== v) scrollTo(0, 0);
-  if (k === 'work') { v.enter(!seen || from === 'paper'); seen = true; if (from === 'back') scrollTo(0, v.y || 0); } else if (k === 'photos') v.enter(from === 'photo' ? first : null); else v.enter(arg);
+  if (k === 'work') { v.enter(!seen || from === 'paper'); seen = true; if (from === 'back') scrollTo(0, v.y || 0); } else if (k === 'photos') v.enter(from === 'photo' ? first : null); else { const w = v.enter(arg); if (v === atlas) atlas.ready = w; }
+  if (k === 'photos') setTimeout(() => now === show && atlas.warm(), 4200);
   if (k !== 'project' && old && old !== v && !from) v.root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
   from = '';
 }
@@ -64,6 +82,8 @@ document.addEventListener('click', e => {
   if (id === location.hash.slice(1)) return e.preventDefault();
   const kb = e.detail === 0; if (kb) return;
   if (p) { e.preventDefault(); return openProject(p, e); }
+  if (now === show && id === 'map') { e.preventDefault(); return toMap(show.current?.photo.place); }
+  if (now === atlas && id === 'photos' && !document.querySelector('.place.open')) { e.preventDefault(); return fromMap(); }
   const toWork = id === 'work', isWork = now === desk || now === project;
   if (now !== door && toWork !== isWork || now === project && toWork) { e.preventDefault(); if (id === 'home') { location.hash = id; return; } flood(e, toWork ? '#f4f4f1' : id === 'photos' ? '#141413' : '#f4f4f1', () => new Promise(r => { from = 'ink'; location.hash = id; setTimeout(r, 60); })); }
 });
