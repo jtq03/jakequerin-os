@@ -6,7 +6,9 @@
 I'm a designer, photographer and marketer from Kitchener, Ontario. I just finished university, I work at Lumeto, and I like to spend my free time taking photos, editing them, or 3D printing anything I can think of! This site is where I get to put all of it.
 
 [about/school]
-I just finished my degree at the University of Waterloo in Global Business and Digital Arts, or GBDA, which always takes a bit of explaining. Basically it's half business and half design. You learn how to make things, and you also learn how to get people to care about them. I like both halves, so it was a pretty good fit.
+I just finished my degree at the University of Waterloo in Global Business and Digital Arts, or GBDA. A lot of people have no clue what that means when I say it, and that's alright! It's kind of a confusing name.
+
+Much of my program was split between design and business. It took us through identifying a gap in a market, making something to fill it, testing it, then bringing it to market and understanding how to position, sell and successfully deploy it.
 
 [about/lumeto]
 Lumeto makes simulation software for healthcare training. People like nursing students get to practise with virtual patients, so they can try things, mess up and learn from it before it's a real person in front of them.
