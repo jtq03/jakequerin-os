@@ -16,7 +16,7 @@ Lumeto makes simulation software for healthcare training. People like nursing st
 I started there as a co-op student, then stayed on part time as an associate for two years while I finished school. Now that I've graduated I'm moving into a full-time role as a product marketing specialist, which means I get to split my time between marketing and design.
 
 [about/dance]
-I grew up dancing, and it was a huge part of my life. I went to Eastwood Collegiate in Kitchener, which is an arts school, for dance and digital arts.
+I grew up dancing, and it was a huge part of my life. I went to Eastwood Collegiate in Kitchener, an arts school where I majored in dance and digital arts.
 
 Dance is where I learned how to communicate and how to tell a story, and it gave me a lot of the softer creative skills I still use. It's not on any software list, but it's in pretty much everything I make.
 
