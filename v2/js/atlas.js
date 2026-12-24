@@ -1,0 +1,144 @@
+import { places, bounds, placeOf, ROOT } from './data.js';
+import { $, $$, el, clamp, lerp, touch, calm, index, Spring } from './util.js';
+import { write } from './hand.js';
+import { box } from './box.js';
+const root = $('#atlas'), pins = $('.pins', root), sheet = $('.place', root), strip = $('.strip', root), nav = $('.index', root);
+let map, list, open = null, nodes = [], go, loaded = new Set(), detail = {}, live = false, layRaf = 0;
+const abs = u => new URL(u, document.baseURI).href, json = u => fetch(u).then(r => r.json());
+const empty = { type: 'FeatureCollection', features: [] };
+
+// Everything painted so far (relief shading) is re-read from the frame and printed as dots.
+// Layers added after this one stay crisp: coastlines, water, roads, names.
+const screen = {
+  id: 'screen', type: 'custom', renderingMode: '2d', px: 0, py: 0,
+  onAdd(m, gl) {
+    const V = `#version 300 es
+void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}`, F = `#version 300 es
+precision highp float;uniform sampler2D t;uniform vec2 r,o;uniform float d,c;out vec4 f;
+void main(){vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/d+o;float a=.7854;mat2 m=mat2(cos(a),sin(a),-sin(a),cos(a));
+vec2 q=m*p/c,g=(floor(q)+.5)*c;vec2 s=(transpose(m)*g-o)*d;s.y=r.y-s.y;
+float k=1.-texture(t,clamp(s/r,.001,.999)).r;float R=sqrt(k/3.14159)*1.13,D=length(fract(q)-.5),e=.8/(c*d);
+f=vec4(mix(vec3(.957,.957,.945),vec3(.078,.078,.075),smoothstep(R+e,R-e,D)),1);}`;
+    const p = this.p = gl.createProgram();
+    for (const [k, s] of [[gl.VERTEX_SHADER, V], [gl.FRAGMENT_SHADER, F]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }
+    gl.linkProgram(p); this.u = Object.fromEntries(['t', 'r', 'o', 'd', 'c'].map(k => [k, gl.getUniformLocation(p, k)]));
+    this.tex = gl.createTexture(); this.vao = gl.createVertexArray();
+  },
+  render(gl) {
+    const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, c = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), s = 512 * 2 ** map.getZoom();
+    // dots travel with the paper when you pan, and hold their size when you zoom
+    if (this.c) { this.px = (this.px + (c.x - this.c.x) * s) % 1e4; this.py = (this.py + (c.y - this.c.y) * s) % 1e4; } this.c = c;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex);
+    gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 0, 0, W, H, 0);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.useProgram(this.p); gl.bindVertexArray(this.vao); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.STENCIL_TEST); gl.disable(gl.CULL_FACE);
+    gl.uniform1i(this.u.t, 0); gl.uniform2f(this.u.r, W, H); gl.uniform2f(this.u.o, this.px, this.py); gl.uniform1f(this.u.d, W / map.getContainer().clientWidth); gl.uniform1f(this.u.c, touch.matches ? 4.6 : 5);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
+  } };
+
+async function build() {
+  const world = await json('map/world.json'), P = '#f4f4f1', I = '#141413';
+  const img = k => { const [w, n, e, s] = bounds[k]; return { type: 'image', url: abs(`map/${k}.webp`), coordinates: [[w, n], [e, n], [e, s], [w, s]] }; };
+  const ras = (id, op) => ({ id, type: 'raster', source: id, paint: { 'raster-opacity': op, 'raster-fade-duration': 0 } });
+  const w = (a, b, c) => ['interpolate', ['exponential', 1.6], ['zoom'], 7, a, 11, b, 14, c];
+  map = new maplibregl.Map({
+    container: 'map', attributionControl: false, renderWorldCopies: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, minZoom: .6, maxZoom: 13.6, fadeDuration: 150,
+    maxBounds: [[-179.9, -64], [179.9, 83]], ...home(), localIdeographFontFamily: false,
+    style: { version: 8, sources: { world: img('world'), europe: img('europe'), sea: { type: 'geojson', data: world.sea, tolerance: .2 }, water: { type: 'geojson', data: world.water, tolerance: .2 } },
+      layers: [{ id: 'paper', type: 'background', paint: { 'background-color': '#fff' } }, ras('world', 1), ras('europe', ['interpolate', ['linear'], ['zoom'], 4, 0, 5, 1]),
+        { id: 'sea', type: 'fill', source: 'sea', paint: { 'fill-color': P, 'fill-opacity': .996, 'fill-antialias': false } },
+        { id: 'water', type: 'fill', source: 'water', paint: { 'fill-color': P, 'fill-opacity': .996 } },
+        { id: 'coast', type: 'line', source: 'water', minzoom: 8, paint: { 'line-color': I, 'line-width': .7, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0, 9.5, .8] } }] } });
+  map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
+  map.addLayer; map.on('style.load', () => map.addLayer(screen, 'sea'));
+  map.on('render', () => { if (!layRaf) layRaf = requestAnimationFrame(pinsUp); });
+  map.on('moveend', near);
+  window.__map = map;
+  places.forEach(p => {
+    const ps = p.photos, a = el('a', 'pin', `<b style="background-image:url(${ps[1].sm})"></b><b style="background-image:url(${(ps.find(x => x.id === p.cover) || ps[0]).sm})"></b><b style="background-image:url(${ps[3].sm})"></b>`), lead = el('div', 'lead'), dot = el('div', 'dot');
+    a.href = '#' + p.id; a.setAttribute('aria-label', p.label); pins.append(lead, dot, a);
+    const n = { p, a, lead, dot, x: 0, y: 0, f: new Spring(0, 220, 20) }; nodes.push(n);
+    a.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; n.hot = true; a.classList.add('on'); list.mark(places.indexOf(p)); map.triggerRepaint(); });
+    a.addEventListener('pointerleave', () => { n.hot = false; a.classList.remove('on'); list.mark(-1); map.triggerRepaint(); });
+  });
+  list = index(nav, places.map(p => ({ id: p.id, text: p.short })), {
+    preview: n => { nodes.forEach((m, i) => { m.hot = i === n; m.a.classList.toggle('on', i === n); }); if (touch.matches) fly({ center: places[n].at, zoom: Math.max(4.2, Math.min(map.getZoom(), 5.5)), duration: 700 }); else map.triggerRepaint(); },
+    leave: () => { nodes.forEach(m => { m.hot = false; m.a.classList.remove('on'); }); map.triggerRepaint(); } });
+}
+const home = () => touch.matches && innerWidth < innerHeight ? { center: [9.5, 52.5], zoom: 2.9 } : { bounds: [[-128, 2], [32, 66]], fitBoundsOptions: { padding: { left: 190, top: 90, right: 50, bottom: 60 } } };
+const fly = o => calm.matches ? map.jumpTo(o) : map.flyTo({ curve: 1.5, essential: true, ...o });
+
+// Pins keep to their towns but push each other apart until none overlap.
+let was = 0; const towns = [];
+function pinsUp(now) {
+  layRaf = 0; if (!live) return; const dt = Math.min(.033, (now - was) / 1000); was = now; const z = map.getZoom(), S = touch.matches ? 54 : 68, W = innerWidth, H = innerHeight; let busy = false;
+  const fan = clamp((z - 4.4) / 3) * S * .62;
+  const T = nodes.map(n => { const q = map.project(n.p.at); return { n, ax: q.x, ay: q.y, x: q.x, y: q.y - S * .95, r: S * .56 }; });
+  for (let k = 0; k < 40; k++) for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+    const a = T[i], b = T[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, m = S * 1.22; if (d < m) { const s = (m - d) / d / 2; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
+  for (const t of T) {
+    const n = t.n, ox = t.x - t.ax, oy = t.y - t.ay; if (n.x === 0 && n.y === 0) { n.x = ox; n.y = oy; }
+    n.x = lerp(n.x, ox, .18); n.y = lerp(n.y, oy, .18); if (Math.hypot(n.x - ox, n.y - oy) > .3) busy = true;
+    n.f.to = n.hot ? Math.max(fan, S * .62) : fan; if (n.f.step(dt || .016)) busy = true;
+    const vis = t.ax > -120 && t.ax < W + 120 && t.ay > -120 && t.ay < H + 160; for (const e of [n.a, n.lead, n.dot]) e.style.display = vis ? '' : 'none'; if (!vis) continue;
+    n.a.style.transform = `translate(${t.ax + n.x}px,${t.ay + n.y}px)`; n.a.style.setProperty('--w', S + 'px'); n.a.style.setProperty('--f', n.f.x);
+    n.dot.style.transform = `translate(${t.ax}px,${t.ay}px)`; n.lead.style.width = Math.hypot(n.x, n.y) + 'px'; n.lead.style.transform = `translate(${t.ax}px,${t.ay}px) rotate(${Math.atan2(n.y, n.x)}rad)`;
+  }
+  // town names, biggest first, dropped where they would touch each other or a pin
+  const put = nodes.map(n => { const q = map.project(n.p.at); return [q.x - 10, q.y - 10, q.x + 10, q.y + 10]; }), floor = H - (open ? sheet.offsetHeight : 0);
+  for (const t of towns) {
+    const q = map.project(t.at); let ok = z > 8.6 && q.x > 0 && q.x < W && q.y > 90 && q.y < floor - 10;
+    if (ok) { t.w ||= (t.e.style.display = '', t.e.offsetWidth); const r = [q.x - t.w / 2, q.y - 12, q.x + t.w / 2, q.y + 12]; ok = r[0] > 4 && r[2] < W - 4 && !put.some(b => r[0] < b[2] + 16 && r[2] > b[0] - 16 && r[1] < b[3] + 12 && r[3] > b[1] - 12); if (ok) { put.push(r); t.e.style.transform = `translate(${r[0]}px,${r[1]}px)`; } }
+    t.e.style.display = ok ? '' : 'none';
+  }
+  if (busy) layRaf = requestAnimationFrame(pinsUp);
+}
+async function street(p) { // roads, shoreline and town names load only for places you visit
+  if (loaded.has(p.id)) return; loaded.add(p.id); const d = await json(`map/${p.id}.json`), k = p.id, [w, n, e, s] = bounds[k], z = (a, b) => ['interpolate', ['linear'], ['zoom'], a, 0, b, 1];
+  const put = () => {
+    map.addSource(k + '-t', { type: 'image', url: abs(`map/${k}.webp`), coordinates: [[w, n], [e, n], [e, s], [w, s]] });
+    map.addLayer({ id: k + '-t', type: 'raster', source: k + '-t', paint: { 'raster-opacity': z(6.5, 8), 'raster-fade-duration': 0 } }, 'screen');
+    const water = map.getSource('water'); detail[k] = d.water.features; const feats = [...worldWater.filter(f => !detail[f.properties.k]), ...Object.values(detail).flat()]; water.setData({ type: 'FeatureCollection', features: feats });
+    map.addSource(k + '-r', { type: 'geojson', data: d.roads, tolerance: .3 });
+    const width = ['interpolate', ['exponential', 1.5], ['zoom'], 8, ['match', ['get', 'c'], ['motorway', 'trunk'], .9, 'primary', .6, 0], 11, ['match', ['get', 'c'], ['motorway', 'trunk'], 2.6, 'primary', 2, 'secondary', 1.4, 'tertiary', .9, .3], 13.6, ['match', ['get', 'c'], ['motorway', 'trunk'], 8, 'primary', 6.5, 'secondary', 5, 'tertiary', 4, 2.4]];
+    map.addLayer({ id: k + '-r', type: 'line', source: k + '-r', minzoom: 8, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#f4f4f1', 'line-width': width } });
+    d.towns.features.forEach(f => { const e = el('span', 'town'); e.textContent = f.properties.n; pins.prepend(e); towns.push({ e, at: f.geometry.coordinates, k, w: 0 }); });
+    map.triggerRepaint();
+  };
+  map.isStyleLoaded() || map.getLayer('screen') ? put() : map.once('load', put);
+}
+let worldWater = [];
+// zooming in far enough by hand opens the place; zooming back out closes it
+function near(e) { if (!live || !e.originalEvent) return; const z = map.getZoom();
+  if (open && z < 7.2) return go('map', true);
+  if (!open && z > 8) { const n = nodes.find(n => { const q = map.project(n.p.at); return q.x > innerWidth * .1 && q.x < innerWidth * .9 && q.y > 0 && q.y < innerHeight; }); if (n) { quiet = true; go(n.p.id, true); } } }
+let quiet = false;
+function show(p) {
+  open = p; root.classList.toggle('opened', !!p); sheet.classList.toggle('open', !!p); sheet.inert = !p; $('.hand', sheet).replaceChildren();
+  if (!p) return; list.reset(); street(p);
+  $('.hand', sheet).setAttribute('aria-label', p.label); write($('.hand', sheet), p.short, { size: touch.matches ? Math.min(48, 380 / p.short.length) : 68, delay: 380, halo: true, speed: 1.3 });
+  strip.innerHTML = p.photos.map((q, i) => `<a href="#${p.id}" style="aspect-ratio:${q.r}" draggable="false"><img src="${q.sm}" alt="${p.label}, photo ${i + 1}" draggable="false"></a>`).join(''); strip.scrollLeft = 0;
+  [...strip.children].forEach((a, i) => { a.onclick = e => { e.preventDefault(); e.stopPropagation(); if (!moved) box.open(p.photos, i, k => strip.children[k]); }; if (!calm.matches && i < 7) a.animate([{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 120 + i * 45, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); });
+  const i = places.indexOf(p), k = places.length; $('[data-a=prev]', sheet).onclick = () => go(places[(i + k - 1) % k].id, true); $('[data-a=next]', sheet).onclick = () => go(places[(i + 1) % k].id, true);
+}
+let moved = false, sd; // drag the strip with a mouse; touch scrolls it natively
+strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; sd = { x: e.clientX, s: strip.scrollLeft, v: 0, l: e.clientX, t: e.timeStamp }; moved = false; });
+addEventListener('pointermove', e => { if (!sd) return; const dx = e.clientX - sd.x; if (Math.abs(dx) > 5) { moved = true; strip.style.scrollSnapType = 'none'; } if (moved) { strip.scrollLeft = sd.s - dx; sd.v = .7 * sd.v + .3 * (sd.l - e.clientX) / Math.max(1, e.timeStamp - sd.t); sd.l = e.clientX; sd.t = e.timeStamp; } });
+addEventListener('pointerup', () => { if (!sd) return; let v = sd.v * 16; sd = null; const roll = () => { if (Math.abs(v) < .3 || sd) { strip.style.scrollSnapType = ''; return; } strip.scrollLeft += v; v *= .94; requestAnimationFrame(roll); }; if (moved) roll(); setTimeout(() => moved = false); });
+strip.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); strip.scrollLeft += e.deltaY; } }, { passive: false });
+addEventListener('keydown', e => { if (live && open && !box.isOpen && e.key === 'Escape') go('map', true); });
+
+export default {
+  root, onGo: f => go = f,
+  async enter(id) {
+    live = true; const p = id && placeOf(id), fresh = !map;
+    if (fresh) { worldWater = (await json('map/world.json')).water.features; await build(); if (!map.loaded()) await new Promise(r => { map.once('load', r); setTimeout(r, 6000); }); }
+    else map.resize();
+    if (!live) return;
+    if (p === open && !fresh) return; const hand = quiet; quiet = false; const had = open; show(p || null);
+    const pad = { top: 60, left: 0, right: 0, bottom: p ? sheet.offsetHeight : 0 };
+    if (p) { if (hand) map.easeTo({ padding: pad, duration: 400 }); else fly({ center: p.at, zoom: p.z, padding: pad, duration: fresh && !had ? 2200 : 2400 }); }
+    else if (had && map.getZoom() > 7.2) { const h = home(); if (h.bounds) { const c = map.cameraForBounds(h.bounds, { padding: h.fitBoundsOptions.padding }); fly({ center: had.at, zoom: 4.4, padding: pad, duration: 1500 }); } else fly({ center: had.at, zoom: 3.6, padding: pad, duration: 1500 }); }
+    map.triggerRepaint();
+  },
+  leave() { live = false; if (box.isOpen) box.close(); if (open) { show(null); } } };
