@@ -1,68 +1,116 @@
 {
- "title": "Jake\u2019s listening room",
+ "title": "Jake’s listening room",
  "tracks": [
   {
    "title": "For Emma",
    "artist": "Bon Iver",
-   "video": "4JjSyITsyIs"
+   "video": "4JjSyITsyIs",
+   "album": "For Emma, Forever Ago",
+   "cover": "media/covers/for-emma-forever-ago.webp",
+   "color": "#818172",
+   "on": "#141413"
   },
   {
    "title": "Call On Me",
    "artist": "Daniel Caesar",
-   "video": "HvFFtA-huhw"
+   "video": "HvFFtA-huhw",
+   "album": "Son Of Spergy",
+   "cover": "media/covers/son-of-spergy.webp",
+   "color": "#77242b",
+   "on": "#f4f4f1"
   },
   {
    "title": "drive ME crazy!",
    "artist": "Lil Yachty",
-   "video": "2IRr_3lwC9Y"
+   "video": "2IRr_3lwC9Y",
+   "album": "Let’s Start Here.",
+   "cover": "media/covers/let-s-start-here.webp",
+   "color": "#571e1f",
+   "on": "#f4f4f1"
   },
   {
    "title": "HIGHER!",
    "artist": "Dijon",
    "video": "mrUE3al1XJ8",
    "fallback": "DN-73CtVm8o",
-   "fallbackLabel": "Live on SNL"
+   "fallbackLabel": "Live on SNL",
+   "album": "Baby",
+   "cover": "media/covers/baby.webp",
+   "color": "#3f3f3f",
+   "on": "#f4f4f1"
   },
   {
    "title": "5 Dollar Pony Rides",
    "artist": "Mac Miller",
-   "video": "dpdc-sKurus"
+   "video": "dpdc-sKurus",
+   "album": "Balloonerism",
+   "cover": "media/covers/balloonerism.webp",
+   "color": "#2f5da8",
+   "on": "#f4f4f1"
   },
   {
    "title": "Walk Home",
    "artist": "Bon Iver",
-   "video": "Rxw5oT_BaD0"
+   "video": "Rxw5oT_BaD0",
+   "album": "SABLE, fABLE",
+   "cover": "media/covers/sable-fable.webp",
+   "color": "#fe947e",
+   "on": "#141413"
   },
   {
    "title": "Cumulus / Memory",
    "artist": "Sampha",
-   "video": "0-_UwrPD6_M"
+   "video": "0-_UwrPD6_M",
+   "album": "Cumulus / Memory - Single",
+   "cover": "media/covers/cumulus-memory.webp",
+   "color": "#fd5915",
+   "on": "#141413"
   },
   {
    "title": "Capo (feat. Sampha)",
    "artist": "Mustafa",
-   "video": "YMAUJStzrX0"
+   "video": "YMAUJStzrX0",
+   "album": "When Smoke Rises - EP",
+   "cover": "media/covers/when-smoke-rises.webp",
+   "color": "#26344f",
+   "on": "#f4f4f1"
   },
   {
    "title": "Indecision",
    "artist": "Sampha",
-   "video": "BGlmlcYn05s"
+   "video": "BGlmlcYn05s",
+   "album": "Dual - EP",
+   "cover": "media/covers/dual.webp",
+   "color": "#ad474a",
+   "on": "#f4f4f1"
   },
   {
    "title": "Toronto 2014",
    "artist": "Daniel Caesar",
-   "video": "SHP-xh5NnVs"
+   "video": "SHP-xh5NnVs",
+   "album": "NEVER ENOUGH",
+   "cover": "media/covers/never-enough.webp",
+   "color": "#1d45e5",
+   "on": "#f4f4f1"
   },
   {
    "title": "Good News",
    "artist": "Mac Miller",
-   "video": "dLWV58BhE7Q"
+   "video": "dLWV58BhE7Q",
+   "album": "Circles",
+   "cover": "media/covers/circles.webp",
+   "color": "#b4b4b0",
+   "on": "#141413"
   },
   {
    "title": "Imaan",
    "artist": "Mustafa",
    "video": "C07xfDB40tQ",
-   "extra": true
+   "extra": true,
+   "album": "Dunya",
+   "cover": "media/covers/dunya.webp",
+   "color": "#0f6b47",
+   "on": "#f4f4f1"
   }
  ]
 }
