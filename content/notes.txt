@@ -11,7 +11,7 @@ I just graduated from the University of Waterloo with an Honours Bachelor of Glo
 Much of my program was split between design and business. It took us through identifying a gap in a market, making something to fill it, testing it, then bringing it to market and understanding how to position, sell and successfully deploy it.
 
 [about/lumeto]
-Lumeto makes simulation software for healthcare training. People like nursing students get to practise with virtual patients, so they can try things, mess up and learn from it before it's a real person in front of them.
+Lumeto makes simulation software for healthcare training. People like nursing students get to practise with virtual patients, so they can try things, make mistakes and learn from them before it's a real person in front of them.
 
 I started there as a co-op student, then stayed on part time as an associate for two years while I finished school. Now that I've graduated I'm moving into a full-time role as a product marketing specialist, which means I get to split my time between marketing and design.
 
