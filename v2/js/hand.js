@@ -4,16 +4,19 @@ import { glyphs } from './data.js';
 import { calm, clamp } from './util.js';
 const outlines = {}, outline = ch => outlines[ch] ??= new Path2D(glyphs[ch].d);
 const wob = i => Math.sin(i * 12.9898) * .5 + Math.sin(i * 4.1) * .5; // the same wobble every time, like a habit
-const TR = -28;
+const TR = -28, lead_ = ls => ls.some(l => l.lead);
 
+export const clean = t => [...t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/\s+/g, ' ')].map(c => glyphs[c] ? c : glyphs[c.normalize('NFD')[0]] ? c.normalize('NFD')[0] : '').join('');
+export function wrap(t, w, size) { const out = []; let l = ''; for (const x of clean(t).split(' ')) { const n = l ? l + ' ' + x : x; if (l && measure(n) * size > w) { out.push(l); l = x; } else l = n; } if (l) out.push(l); return out; }
 export const measure = t => [...t].reduce((a, c) => a + (glyphs[c]?.w ?? 400) + TR, 0) / 1000;
 
-// lines: [{ text, size }]
-export function write(host, lines, { delay = 0, speed = 1, halo = '', underline = false, label } = {}) {
+// lines: [{ text, size, speed?, lead?, indent? }]. `within` caps how long the whole thing may take, in ms.
+export function write(host, lines, { delay = 0, speed = 1, halo = '', underline = false, label, within = 0 } = {}) {
   host.stopWriting?.();
   const d = Math.min(devicePixelRatio || 1, 2), pad = lines[0].size * .3, jobs = []; let y = pad, W = 0, t = delay, n = 0, first = null;
-  for (const { text, size } of lines) {
-    const k = size / 1000, base = y + size * .98; let x = pad + (size < lines[0].size ? lines[0].size * .22 : 0);
+  const pace = speed;
+  for (const { text, size, lead = .12, indent, speed: own } of lines) { const speed = own || pace;
+    const k = size / 1000, base = y + size * .98; let x = pad + (indent ?? (size < lines[0].size && !lead_(lines) ? lines[0].size * .22 : 0));
     for (const ch of text) {
       const g = glyphs[ch]; n++; if (!g || !g.s.length) { x += (g?.w ?? 400) * k * .8; t += 70 / speed; continue; }
       const J = { g, ch, x, y: base + wob(n) * size * .022, k: k * (1 + wob(n + 7) * .03), r: wob(n + 3) * .028, parts: [], t0: t };
@@ -22,8 +25,9 @@ export function write(host, lines, { delay = 0, speed = 1, halo = '', underline 
         const dur = Math.max(26, len ** .78 * .92) / speed; J.parts.push({ s, cum, len, t, dur }); t += dur + (len > 250 ? 34 : 6) / speed; }
       J.t1 = t; jobs.push(J); x += (g.w + TR) * k;
     }
-    W = Math.max(W, x); first ??= { x, base, size }; y = base + size * .12; t += 150 / speed;
+    W = Math.max(W, x); first ??= { x, base, size }; y = base + size * lead; t += 150 / speed;
   }
+  if (within && t - delay > within) { const f = within / (t - delay), q = v => delay + (v - delay) * f; for (const J of jobs) { J.t0 = q(J.t0); J.t1 = q(J.t1); for (const p of J.parts) { p.t = q(p.t); p.dur *= f; } } t = delay + within; }
   const H = y + lines[0].size * .55, cv = document.createElement('canvas'), c = cv.getContext('2d');
   cv.width = Math.ceil((W + pad * 2) * d); cv.height = Math.ceil(H * d); cv.style.cssText = `display:block;width:${W + pad * 2}px;height:${H}px;margin:${-pad * .6}px 0 0 ${-pad}px`;
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', label || lines.map(l => l.text).join(', ')); host.replaceChildren(cv);

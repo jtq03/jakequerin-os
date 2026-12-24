@@ -1,10 +1,12 @@
 // Content comes from ../content/*.json. This file only holds how it is presented.
 export const ROOT = document.documentElement.dataset.root;
 const json = u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r.json(); });
-const [albums, projects, sizes, glyphs, bounds] = await Promise.all([
+const [albums, projects, sizes, glyphs, bounds, site, music, notesText] = await Promise.all([
   json(ROOT + 'content/albums.json'), json(ROOT + 'content/projects.json'),
-  json('data/sizes.json'), json('data/hand.json'), json('map/bounds.json')]);
-export { glyphs, bounds };
+  json('data/sizes.json'), json('data/hand.json'), json('map/bounds.json'),
+  json(ROOT + 'content/site.json'), json(ROOT + 'content/music.json'), fetch(ROOT + 'content/notes.txt').then(r => r.ok ? r.text() : '')]);
+export { glyphs, bounds, site, notesText };
+export const tracks = music.tracks;
 
 export const INK = {
   red: ['#ff4a2e', '#141413'], yellow: ['#ffcb05', '#141413'],
@@ -24,7 +26,7 @@ const PLACE = {
 export const places = albums.albums.map(a => {
   const [label, lng, lat, z] = PLACE[a.id];
   return { id: a.id, cover: a.cover, label, short: label.split(',')[0], at: [lng, lat], z, photos: a.photos.map(p => ({
-    id: p.id, sm: ROOT + p.sm, lg: ROOT + p.lg, r: p.w / p.h, place: a.id, label })) };
+    id: p.id, key: a.id + '/' + p.id, sm: ROOT + p.sm, lg: ROOT + p.lg, r: p.w / p.h, place: a.id, label })) };
 });
 export const photos = places.flatMap(p => p.photos);
 export const placeOf = id => places.find(p => p.id === id);

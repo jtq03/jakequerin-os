@@ -1,5 +1,6 @@
 import { work, INK } from './data.js';
 import { $, $$, el, esc, rows } from './util.js';
+import { note } from './notes.js';
 import { box } from './box.js';
 const root = $('#project'); let p;
 const css = p => `--c:${INK[p.ink[0]][0]};--on:${INK[p.ink[0]][1]}`;
@@ -17,7 +18,7 @@ export default {
     const facts = [['Role', p.role], ['Year', p.year], ['Made with', p.tools?.join(', ')]].filter(f => f[1]).map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')
       + p.links.map(l => `<div><dt>Live</dt><dd><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></dd></div>`).join('');
     root.innerHTML = `<header class="lede${hero ? '' : ' bare'}" style="${css(p)}"><div><h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p></div>${hero ? `<div class="hero"><a href="#${p.id}" data-i="0"><img src="${hero.lg || hero.sm}" alt="${esc(p.title)}"></a></div>` : ''}</header>
-      <div class="body"><dl class="facts">${facts}</dl>
+      <div class="body">${note(p.id) ? `<p class="why">${esc(note(p.id))}</p>` : ''}<dl class="facts">${facts}</dl>
       ${p.rest.length ? `<div class="rows">${p.rest.map((i, k) => `<a href="#${p.id}" data-i="${k + (hero ? 1 : 0)}"><img src="${i.sm}" loading="lazy" alt="${esc(p.title)}, image ${k + 2}"></a>`).join('')}</div>` : ''}
       <div class="text">${p.sections.map(s => `<div><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p></div>`).join('')}</div></div>
       <a class="next" href="#${nx.id}" style="${css(nx)}"><small>Next</small><span>${esc(nx.title)}</span></a>`;

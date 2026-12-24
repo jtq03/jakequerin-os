@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="../">
+<html lang="en" data-root="../" data-draft>
 <head>
 <meta charset="utf-8">
 <title>Jake Querin</title>
@@ -17,9 +17,9 @@
 <canvas id="press" aria-hidden="true"></canvas>
 
 <header id="bar">
-  <a class="name" href="#home">Jake Querin</a>
+  <a class="name" href="#home">Jake<span> Querin</span></a>
   <nav aria-label="Main">
-    <a href="#map">Map</a><a href="#photos">Slideshow</a><a href="#work">Work</a>
+    <a href="#map">Map</a><a href="#photos">Slideshow</a><a href="#work">Work</a><a href="#about">About</a>
   </nav>
 </header>
 
@@ -66,12 +66,20 @@
         <span class="grp">
           <button class="btn sq" data-a="prev" aria-label="Previous place">←</button>
           <button class="btn sq" data-a="next" aria-label="Next place">→</button>
+          <a class="btn" href="#gallery">All photos</a>
           <a class="btn" href="#map">All places</a>
         </span>
       </div>
+      <p class="about"></p>
       <div class="strip" tabindex="0" aria-label="Photos from this place"></div>
     </div>
-    <div class="dock"><a class="btn" href="#gallery">All photos</a></div>
+    <div class="dock"><a class="btn" href="#gallery">All photos</a><a class="btn main" href="#tour">Take me somewhere</a></div>
+    <div class="tour" hidden>
+      <div class="veil"></div><div class="prints"></div><div class="hand"></div>
+      <div class="run"><button class="btn sq" data-a="prev" aria-label="Back">←</button><button class="btn" data-a="play">Pause</button><button class="btn sq" data-a="next" aria-label="Next">→</button><span class="ticks" aria-hidden="true"></span></div>
+      <a class="btn leave" href="#map">End tour</a>
+      <div class="done" inert><button class="btn main" data-a="again">Take me somewhere else</button><a class="btn seeall" href="#map"></a></div>
+    </div>
     <p class="credit">© OpenStreetMap contributors, Overture Maps, Natural Earth, Mapzen terrain</p>
   </section>
 
@@ -83,12 +91,15 @@
   </section>
 
   <article id="project" class="view" hidden></article>
+  <section id="about" class="view" hidden aria-label="About"></section>
+  <section id="write" class="view" hidden aria-label="Notebook"></section>
 </main>
 
 <div id="box" role="dialog" aria-modal="true" aria-label="Photo" hidden>
   <div class="back"></div>
   <div class="track"></div>
-  <div class="cap"><span class="t"></span><a class="btn where" href="#map">See on map</a>
+  <div class="words hand"></div>
+  <div class="cap"><span class="t"></span><a class="btn where" href="#map">See on map</a><a class="btn all" href="#gallery">All photos</a>
     <span class="grp"><button class="btn sq" data-a="prev" aria-label="Previous">←</button><button class="btn sq" data-a="next" aria-label="Next">→</button></span>
     <button class="btn" data-a="close">Close</button></div>
 </div>

@@ -7,7 +7,7 @@ const STEPS = [90, 150, 230, 340, 520];
 const height = () => STEPS[step] * (innerWidth < 760 ? .62 : 1);
 function build() {
   photos.forEach(p => { const a = el('a', '', `<img src="${p.sm}" alt="${p.label}" loading="lazy" draggable="false"><span class="tag">${p.label}</span>`); a.href = '#gallery'; a.draggable = false;
-    a.onclick = e => { e.preventDefault(); e.stopPropagation(); if (!pinched) box.open(order, order.indexOf(p), i => els.get(order[i])); }; els.set(p, a); });
+    a.onclick = e => { e.preventDefault(); e.stopPropagation(); if (!pinched) box.open(order, order.indexOf(p), i => els.get(order[i]), { from: 'gallery' }); }; els.set(p, a); });
 }
 function lay(anim, ax = innerWidth / 2, ay = innerHeight / 2) {
   const old = anim && !calm.matches ? new Map(order.map(p => [p, els.get(p).getBoundingClientRect()])) : null;
@@ -28,4 +28,4 @@ let p0 = 0, pinched = false; const gap = t => Math.hypot(t[0].clientX - t[1].cli
 root.addEventListener('touchstart', e => { if (e.touches.length === 1) pinched = false; if (e.touches.length === 2) { p0 = gap(e.touches); pinched = true; } }, { passive: true });
 root.addEventListener('touchmove', e => { if (e.touches.length !== 2) return; e.preventDefault(); const k = gap(e.touches) / p0, x = (e.touches[0].clientX + e.touches[1].clientX) / 2, y = (e.touches[0].clientY + e.touches[1].clientY) / 2; if (k > 1.28 || k < .78) { scale(k > 1 ? 1 : -1, x, y); p0 = gap(e.touches); } }, { passive: false });
 addEventListener('resize', () => { if (!root.hidden && sheet.clientWidth !== W) lay(); });
-export default { root, enter() { if (!els.size) build(); lay(); }, leave() { box.isOpen && box.close(); } };
+export default { root, enter() { if (!els.size) build(); lay(); const p = box.wanted; box.wanted = null; if (!p) return; const a = els.get(photos.find(q => q.key === p.key)); a.scrollIntoView({ block: 'center' }); if (!calm.matches) order.forEach(q => { const e = els.get(q); if (e !== a) e.animate([{ opacity: .15 }, { opacity: .15, offset: .35 }, { opacity: 1 }], { duration: 1100 }); }); }, leave() { box.isOpen && box.close(); } };
