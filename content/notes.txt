@@ -3,7 +3,7 @@
 # To tie a note to one photo, add a heading like [lake-como/dsc04267-2].
 
 [about]
-I'm a designer, photographer and marketer from Kitchener, Ontario. I just finished university, I work at Lumeto, and most of my free time goes into taking photos, editing them, or 3D printing something oddly specific. This site is where I get to put all of it.
+I'm a designer, photographer and marketer from Kitchener, Ontario. I just finished university, I work at Lumeto, and I like to spend my free time taking photos, editing them, or 3D printing something oddly specific. This site is where I get to put all of it.
 
 [about/school]
 I just finished my degree at the University of Waterloo in Global Business and Digital Arts, or GBDA, which always takes a bit of explaining. Basically it's half business and half design. You learn how to make things, and you also learn how to get people to care about them. I like both halves, so it was a pretty good fit.
