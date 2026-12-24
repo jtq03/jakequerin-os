@@ -181,7 +181,7 @@ a:focus-visible .tag{transform:none}
 .print:not(.here){box-shadow:0 0 0 10px #fff,0 20px 60px #0005}
 .print img{width:100%;height:100%;object-fit:cover}
 .tour>.hand{position:absolute;z-index:30;pointer-events:none}
-.long{margin:0;font-size:19px;line-height:1.45;font-weight:500;max-width:38em}
+.long{text-shadow:0 0 5px var(--paper),0 0 5px var(--paper),0 0 10px var(--paper);margin:0;font-size:19px;line-height:1.45;font-weight:500;max-width:38em}
 .run,.done{position:absolute;z-index:31;bottom:calc(var(--pad) + var(--b));display:flex;gap:8px;align-items:center;transition:opacity .3s}
 .run{left:var(--pad)}.done{left:0;right:0;justify-content:center;bottom:calc(35vh + var(--b));opacity:0}
 .leave{position:absolute;z-index:31;right:var(--pad);bottom:calc(var(--pad) + var(--b))}
@@ -342,4 +342,4 @@ body[data-view=about] #bar,body[data-view=write] #bar{background:var(--paper)}
 #box .cap .t{margin-right:auto;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:480px){#box .cap .t{display:none}#box .cap [data-a=close]{margin-left:auto}#box .cap{gap:6px}#box .cap .btn{padding:0 11px}#box .cap .btn.sq{padding:0}#box .cap .t{font-size:15px}}
 @media(hover:none){#box .grp{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

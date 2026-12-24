@@ -25,7 +25,7 @@ function arrange() { // small thumbnails leave no room to read, so notes step as
     order.forEach((q, i) => { const [x, y, w, k] = b.boxes[i]; list.push(q); boxes.push([x, y + add, w, k]); const n = flow[flow.indexOf(q) + 1]; if (n?.text) held.push(n);
       if (!b.boxes[i + 1] || b.boxes[i + 1][1] > y) { for (const n of held) { const H = n.text.length > 110 ? Math.ceil(n.text.length / ((W - 40) / 8.6)) * 24 + 78 : 150; list.push(n); boxes.push([0, y + k + gap + add, W, H]); add += H + gap; } held = []; } });
     return [list, { boxes, height: b.height + add }]; }
-  let list = h < 135 ? order : flow.filter(q => !q.text || (q.r = clamp((q.text.length * 190 + 9000) / (h * h * .8), .85, 2.4)) * h < W); let b;
+  let list = h < 135 ? order : flow.filter(q => { if (!q.text) return true; const low = h * .82, need = (q.text.length * (q.text.length > 110 ? 215 : 330) / (low - 66) + 40) / low; q.r = Math.max(.85, need); return need < 3.2 && q.r * h < W * .8; }); let b; // rows can come out shorter than asked, so notes leave room for that
   for (let k = 0; k < 6; k++) { b = rows(list, W, h, gap); const i = list.findIndex((q, i) => i && q.text && b.boxes[i][0] === 0 && !list[i - 1].text && b.boxes[i - 1][0] > 0); if (i < 0) break; list = [...list]; [list[i - 1], list[i]] = [list[i], list[i - 1]]; } // keep a note on the same row as its photo
   return [list, b]; }
 let list = [];
@@ -36,7 +36,7 @@ function lay(anim, ax = innerWidth / 2, ay = innerHeight / 2) {
   W = sheet.clientWidth; let b; [list, b] = arrange(); notes.forEach(n => { if (!list.includes(n)) els.get(n).remove(); });
   list.forEach((p, i) => { const [x, y, w, h] = b.boxes[i], a = els.get(p); a.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; if (a.parentNode !== sheet || sheet.children[i] !== a) sheet.insertBefore(a, sheet.children[i] || null); });
   sheet.style.height = b.height + 'px';
-  notes.forEach(n => { io.unobserve(els.get(n)); if (list.includes(n)) io.observe(els.get(n)); });
+  notes.forEach(n => { io.unobserve(els.get(n)); if (list.includes(n)) shown.has(n) ? ink(n, true) : io.observe(els.get(n)); });
   if (keep && list.includes(keep)) { const r = els.get(keep).getBoundingClientRect(), o = old.get(keep); scrollBy(0, r.top + r.height / 2 - (o.top + o.height / 2)); }
   if (old) list.forEach(p => { const a = els.get(p), o = old.get(p); if (!o?.width) return; const r = a.getBoundingClientRect(); if ((o.bottom < -300 || o.top > innerHeight + 300) && (r.bottom < -300 || r.top > innerHeight + 300)) return;
     a.animate([{ transform: `translate(${o.left - r.left}px,${o.top - r.top}px) scale(${o.width / r.width},${o.height / r.height})` }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.23,1,.32,1)' }); });

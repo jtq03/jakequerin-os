@@ -1,5 +1,6 @@
 # Everything personal on the site. Write under a [heading].
 # Places: leave a blank line between thoughts. Each one becomes its own note. The first is the opening line.
+# Places with no photos yet can sit here too. Their notes show up once an album with the same name is added.
 # To tie a note to one photo, add a heading like [lake-como/dsc04267-2].
 
 [about]
@@ -34,14 +35,56 @@ I grew up a dancer, so music has always been a huge creative inspiration for me.
 [lake-como]
 
 [chamonix]
+Chamonix is probably my favourite spot I've ever taken photos.
+
+It honestly wasn't on my radar. A friend recommended a hike there, we knew we wanted to do a hike, so we booked a bus.
+
+Even just the bus ride was phenomenal. We went so quickly from city roads in Geneva to driving on a road perched up like a bridge between two mountains. I've never really seen anything else like it.
+
+It reminded me of mountain towns like Banff, mixed with the French countryside and culture, and this little town nestled right in between some of the most amazing mountains I've ever seen.
+
+When we got there it was pretty cloudy and overcast, and I was really worried about it. Then I went through the photos after and saw how amazing that cloudiness made them look.
+
+We were exhausted. We hiked for hours. My asthma did not appreciate any of it. It was some of the most fun I've ever had.
+
+That hike is what took us from people who had just met to good friends.
 
 [bergen]
+Such a beautiful little city. Something about it felt so quaint and homey.
+
+I only got a few days in Bergen. I went with my girlfriend on a weekend off during classes.
+
+In a lot of ways it reminded me of the other Scandinavian cities I'd visited, but at the same time it felt so uniquely its own, kind of isolated from the rest of Scandinavia.
+
+I can't imagine living in a spot like that, nestled in between these amazing, beautiful fjords.
 
 [banff]
 
 [copenhagen-christmas]
+I could leave my place in Malmö and be standing in downtown Copenhagen in less than an hour.
+
+When I lived in Malmö, Copenhagen was one of the most common trips I'd take with my friends. The train was less than 30 minutes.
+
+It blends art and happiness and cleanliness and so many other things into one beautiful city.
+
+Obviously there are all kinds of tourist areas, but some of my favourite spots were the more residential ones, where I could just walk around and see how people live.
+
+It's often called one of the happiest cities on earth, and I think seeing it year round shows that. In the summer, people are swimming everywhere off the coast, and it's just amazing to watch.
+
+The Christmas markets are some of the best I've ever seen.
 
 [stockholm]
+Stockholm was the first trip I ever took entirely on my own.
+
+It was kind of a spur-of-the-moment decision. So many of my friends had plans that weekend, and I realized I'd be spending it alone. If I didn't go now, I never would have gotten the chance.
+
+I fell in love with it pretty quick, and the city made it easy to do that trip on my own.
+
+In so many ways it reminded me of a bigger Malmö. There's the quaint downtown in Gamla Stan and then the more built-up areas, but Stockholm does it in such an artistic way, and it fits so nicely on the islands it's built on.
+
+It was supposed to rain on my main day there, so I planned to spend it touring the subway.
+
+They have one of the most beautiful subway systems in the world, with stations designed as their own art pieces. I spent almost half a day just going stop to stop taking photos, and it was one of my favourite things I did.
 
 [costa-rica]
 
@@ -64,4 +107,62 @@ I grew up a dancer, so music has always been a huge creative inspiration for me.
 [iphone-air-flow]
 
 [lumeto]
+
+[malmo]
+The place I was able to call home for a period of time.
+
+Sweden as a whole, but Malmö specifically, holds such a special place in my heart. I got the chance to go on exchange during university, and I ended up at Malmö University studying interaction design.
+
+I often hear that Swedes aren't the most welcoming to people they don't know. Honestly, my experience couldn't have been more different. The people I met there were amazing.
+
+In the winter there were days where the sun would rise at about 9 a.m. and be fully set by 3 p.m. And then there were days where it felt like it didn't rise at all, because it was just grey and dark the entire day.
+
+In Canada, I think we'd spend that time shutting ourselves in our homes. There, they make more of an effort to go out and spend time with each other, with candles lit everywhere. It made those long, hard winters so much easier to get through.
+
+They put such an emphasis on personal time, and on spending time with your friends and family.
+
+My entire building was exchange students. Some were coincidentally from very close to where I was, and some were from the other side of the world in Australia. I still keep in contact with them today.
+
+I miss it constantly, and I'd love to go back and live there. But I know it wouldn't be the same without the people I spent that time with.
+
+Also, I love cardamom buns. They're my favourite thing ever, and I miss them so much lol
+
+[oslo]
+Oslo was the first moment where I would know if I made the right choice or not.
+
+I flew into Oslo when I was moving to Sweden for school. I couldn't have been more stressed and panicked, figuring out if this would be the right place for me and if it would live up to what I had hoped.
+
+I'd spent pretty much my entire undergrad dreaming about what my exchange would look like.
+
+I knew I was in the right spot the second I got there.
+
+I just got such a sense that the people who lived there felt happy and looked after. They didn't have the stress that so many people in North America have.
+
+A lot of day-to-day living honestly felt really similar to Canada, but at the same time so different.
+
+Oslo will always hold a special place in my heart for being my introduction to Scandinavia. It made me feel excited, and it calmed the nerves for a little bit before I made it to Malmö.
+
+[gothenburg]
+I hadn't done much research before getting there. I kind of just wanted to get there and experience it.
+
+Gothenburg was the second place I went in Scandinavia, after Oslo, and I was thrown off by just how different it was. Maybe it was naive of me, but I'd imagined that much of Scandinavia would feel similar.
+
+It took a lot of the feeling I found in Oslo and blended it with the big city feeling I'm more used to in somewhere like Toronto.
+
+Getting out to explore the islands was amazing, and so was seeing the way people live there.
+
+This was my first time trying a Swedish cardamom bun and cinnamon bun. Those became my daily little treat for the next part of my life.
+
+[geneva]
+Geneva was the first trip I took while I was living in Sweden, and I hadn't even really planned to go.
+
+I'd only been in Sweden a couple of weeks and barely knew the people I was living with. In one of my first conversations with what went on to be a good friend of mine, he said he'd booked a solo trip to Geneva and thought I should come. It turned into six or seven of us.
+
+It's a beautiful city, nestled right in between so many mountains. Switzerland is somewhere I had always wanted to go.
+
+Some of my favourite memories are eating fondue on the water late at night, and having Swiss people come up and teach us the authentic way to eat it.
+
+They didn't speak English, and none of us speak fluent French, so it was our broken Quebecois French with their Swiss French. We made it work.
+
+Geneva was also our home base for Chamonix. All we knew was we wanted to do a hike, so we just decided, let's do that, and booked it.
 

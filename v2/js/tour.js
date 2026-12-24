@@ -12,7 +12,7 @@ function choose(q) {
   const told = story(q.id).slice(1), pinned = q.photos.filter(x => written(x.key)), c = q.photos.find(x => x.id === q.cover) || q.photos[0], n = Math.min(q.photos.length, clamp(told.length + pinned.length + 2, 5, 9));
   const rest = shuffle(q.photos.filter(x => x !== c && !pinned.includes(x))), pick = [...new Set([c, ...pinned, ...rest])].slice(0, n), set = [c, ...shuffle(pick.filter(x => x !== c))], words = set.map(x => written(x.key)), free = words.map((w, k) => w ? -1 : k).filter(k => k >= 0);
   const use = told.slice(0, free.length); use.forEach((t, k) => { words[free[Math.floor(k * free.length / use.length)]] = t; }); return [set, words]; }
-const LONG = 160, room = t => { const p = tall(); return !t ? 96 : t.length > LONG ? 104 + Math.ceil(t.length / (p ? 40 : 84)) * (p ? 25 : 28) : p ? 200 : 178; }; // space kept under a photo for its words
+const LONG = 160, room = t => { const p = tall(); return !t ? 96 : t.length > LONG ? 104 + Math.ceil(t.length / (p ? 37 : 70)) * (p ? 25 : 28) : p ? 200 : 178; }; // space kept under a photo for its words
 const tall = () => innerHeight > innerWidth;
 const SPOT = [[.13, .27, -5], [.87, .30, 4], [.14, .68, 3], [.86, .70, -4], [.37, .17, 2], [.64, .16, -3], [.36, .84, -2], [.65, .85, 3], [.5, .16, 2]], SPOTm = [[.24, .19, -5], [.77, .21, 4], [.22, .72, 4], [.78, .71, -4], [.5, .14, 2], [.5, .78, -2], [.14, .45, 3], [.88, .46, -3], [.5, .3, 2]];
 function lay(ms = 900) {

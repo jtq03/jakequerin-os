@@ -13,5 +13,7 @@ export const written = k => mine[k] ?? file[k] ?? '';
 export const note = k => written(k) || (draft ? hold(k) : '');
 export const story = id => note(id).split(/\n\s*\n/).map(t => t.trim().replace(/\s*\n\s*/g, ' ')).filter(Boolean); // a place's notes, one per paragraph
 export function put(k, v) { mine[k] = v; try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch { return false; } }
-export const keys = () => [...about.map(a => a[0]), ...places.flatMap(p => [p.id, ...p.photos.map(q => q.key)]), ...work.map(p => p.id)];
-export const all = () => '# Everything personal on the site. Write under a [heading].\n# Places: leave a blank line between thoughts. Each one becomes its own note. The first is the opening line.\n# To tie a note to one photo, add a heading like [lake-como/dsc04267-2].\n\n' + keys().filter(k => !k.includes('/') || written(k).trim()).map(k => `[${k}]\n${written(k).trim()}\n`).join('\n');
+const known = new Set([...about.map(a => a[0]), ...places.map(p => p.id), ...work.map(p => p.id)]);
+export const banked = Object.keys(file).filter(k => !known.has(k) && !k.includes('/')); // written ahead, for places whose photos are not in yet
+export const keys = () => [...about.map(a => a[0]), ...places.flatMap(p => [p.id, ...p.photos.map(q => q.key)]), ...work.map(p => p.id), ...banked];
+export const all = () => '# Everything personal on the site. Write under a [heading].\n# Places: leave a blank line between thoughts. Each one becomes its own note. The first is the opening line.\n# Places with no photos yet can sit here too. Their notes show up once an album with the same name is added.\n# To tie a note to one photo, add a heading like [lake-como/dsc04267-2].\n\n' + keys().filter(k => !k.includes('/') || written(k).trim()).map(k => `[${k}]\n${written(k).trim()}\n`).join('\n');

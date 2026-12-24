@@ -146,8 +146,9 @@ function show(p) {
   if (!p) return; list.reset(); street(p);
   { const h = $('.hand', sheet), t = touch.matches; write(h, [{ text: p.short, size: Math.min(t ? 60 : 118, innerWidth * (t ? .5 : .55) / measure(p.short)) }], { delay: 420, halo: '#f4f4f1', underline: !t, label: p.label, speed: 1.25 }); }
   const [first, ...rest] = story(p.id), n = $('.about', sheet); n.textContent = first || ''; n.hidden = !first;
-  // the other notes sit between the photos, two photos apart
-  strip.innerHTML = p.photos.map((q, i) => `<a href="#${p.id}" style="aspect-ratio:${q.r}" draggable="false"><img src="${q.sm}" alt="${p.label}, photo ${i + 1}" draggable="false"></a>` + (i % 2 && rest[i >> 1] ? `<div class="card-note" data-t="${i >> 1}"></div>` : '')).join(''); strip.scrollLeft = 0;
+  // the other notes are spread evenly between the photos
+  const P = p.photos.length, after = new Map(rest.slice(0, P).map((t, j, a) => [Math.floor((j + 1) * P / (a.length + 1) - 1e-6), j]));
+  strip.innerHTML = p.photos.map((q, i) => `<a href="#${p.id}" style="aspect-ratio:${q.r}" draggable="false"><img src="${q.sm}" alt="${p.label}, photo ${i + 1}" draggable="false"></a>` + (after.has(i) ? `<div class="card-note" data-t="${after.get(i)}"></div>` : '')).join(''); strip.scrollLeft = 0;
   const cards = $$('a', strip), H = cards[0].clientHeight; seen?.disconnect(); seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); const c = e.target; fill(c, rest[c.dataset.t], c.clientWidth - 36, H - 36); }), { root: strip, threshold: .3 });
   $$('.card-note', strip).forEach(c => { c.style.width = Math.min(innerWidth * .8, clamp(190 + rest[c.dataset.t].length * 1.1, 260, 460)) + 'px'; seen.observe(c); });
   cards.forEach((a, i) => { a.onclick = e => { e.preventDefault(); e.stopPropagation(); if (!moved) box.open(p.photos, i, k => cards[k], { from: 'map' }); }; });
