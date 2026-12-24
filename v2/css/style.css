@@ -205,12 +205,14 @@ body[data-view=about] #bar,body[data-view=write] #bar{background:var(--paper)}
 .stack{display:grid;gap:clamp(36px,7vh,72px)}
 .pic{display:block;overflow:hidden}.pic img{width:100%;height:auto;transition:transform .7s var(--out)}
 @media(hover:hover){.pic:hover img{transform:scale(1.025)}}
-.pic.cocoa,.pic.dog{max-width:480px;justify-self:center;width:100%}
+.pic.dog{max-width:480px;justify-self:center;width:100%}
 #about .btn{margin-top:10px}
 .links{display:flex;flex-wrap:wrap;gap:4px 24px}.links a{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:8px 0}
 .sign{margin:24px 0 0 26px;min-height:150px}
 #about footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-size:14px;color:#555;border-top:1.5px solid var(--ink);padding-top:14px}
 #about footer a{text-decoration:underline;text-underline-offset:3px}
+#about .solo{display:block}
+@media(min-width:761px){#about .solo>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(28px,6vw,110px);justify-items:start}#about .solo>div>*{grid-column:2}#about .solo h2{grid-column:1;grid-row:1/9;font-size:clamp(60px,9.5vw,150px)}}
 @media(max-width:760px){#about section,#about .flip{grid-template-columns:minmax(0,1fr)}#about .flip .pic{order:2}}
 
 /* ---- notes among photos ---- */
