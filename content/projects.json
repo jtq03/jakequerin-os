@@ -1,5 +1,5 @@
 {
- "_readme": "Every project in the portfolio. 'draft: true' shows a 'needs Jake' badge so placeholders are obvious. 'images' are paths under media/. 'apps' decides which in-OS apps surface the project (photoshoppe = design case studies, slice = 3D printing, terminal = everywhere).",
+ "_readme": "Every project. 'images' are paths under media/. Projects marked 'draft: true' still need something from Jake.",
  "projects": [
   {
    "id": "flightdeck",
@@ -451,54 +451,6 @@
    "outcome": "The winning mark was adopted as Eastwood Collegiate Institute’s visual identity.",
    "question": "Build a symbol the school community can make its own.",
    "collection": "Brand & print"
-  },
-  {
-   "id": "jake-os",
-   "title": "Jake OS (this site)",
-   "year": 2026,
-   "kind": "Web / Interaction design",
-   "tags": [
-    "web dev",
-    "interaction design",
-    "humour"
-   ],
-   "apps": [
-    "photoshoppe",
-    "terminal"
-   ],
-   "role": "Design and development, with AI assistance",
-   "tools": [
-    "Vanilla JS",
-    "Web Audio",
-    "sharp",
-    "GitHub Pages"
-   ],
-   "summary": "You're in it. A portfolio disguised as two parody operating systems, with content driven by JSON so a future CMS app can edit it without touching code.",
-   "sections": [
-    {
-     "h": "Two reasons to visit",
-     "p": "Shutter OS is entirely about photography: albums, contact sheets, a light table, a photo atlas and a develop playground. Build 95 is about making: product work, identity design, packaging, interaction experiments and physical prototypes."
-    },
-    {
-     "h": "An interface with a job",
-     "p": "Windows move, resize, minimize and restore. Menus open real tools. The listening room plays through YouTube and stays with you between desktops. The OS metaphor should help people find the work and have fun doing it."
-    },
-    {
-     "h": "A small, editable system",
-     "p": "The site uses plain HTML, CSS and JavaScript. Projects, albums and music live in JSON, and GitHub Pages publishes changes from the main branch. The content stays separate from the window manager, so the experience can grow without rewriting the shell."
-    }
-   ],
-   "images": [
-    "projects/jake-os/overview.svg"
-   ],
-   "cover": "projects/jake-os/overview.svg",
-   "context": "Independent web project · You are here",
-   "outcome": "Two focused workspaces: a photo studio and a project desk, connected by a shared listening room.",
-   "question": "Make exploring the work feel like discovering someone’s computer.",
-   "collection": "Product & code",
-   "imageCaptions": [
-    "Design study / project overview. This is a diagram, not a photograph of a finished product."
-   ]
   }
  ]
 }

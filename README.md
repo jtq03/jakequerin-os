@@ -1,53 +1,38 @@
-# Jake OS
+# Jake Querin
 
-Jake Querin’s portfolio as two focused operating systems. Plain HTML, CSS and JavaScript, published to GitHub Pages.
-
-- **Shutter OS 9** is a photo studio: Photo Library, album contact sheets, Loupe, saved picks, Light Table comparison, Photo Atlas, Slideshow, Camera Bag, Field Notes and Brightroom’s develop playground.
-- **Build 95** is the project workspace: searchable case files, project collections, Design Files / Photoshoppe, Slice Studio, Skills / Wee Menu, JPaint and jqTerm.
-- **Jamp** is shared. The official YouTube player stays mounted while you minimize, focus another app, or switch OS. It moves to a corner widget; closing it stops playback. The queue lives in `content/music.json`.
-
-The windows support dragging, corner resizing, keyboard resizing, maximize / restore, minimize and close. Double-click a title bar to maximize. Use the shelf or taskbar to restore a minimized app. Shutter’s menus open actual tools and manage windows. On small screens, apps use the available workspace with touch-sized controls.
-
-## Run and check
+Jake's portfolio: photography on one side, design work on the other. Plain HTML, CSS and JavaScript modules with no build step. Live at https://jtq03.github.io/jakequerin-os/
 
 ```sh
-npm run dev
-npm run check
+npm run dev     # http://localhost:4173
+npm run check   # runs before every deploy too
 ```
 
-The site needs a local server because it loads JSON. The image-processing dependencies are needed only when processing new source images, not for running or deploying the existing site. `npm run check` validates project and photo references, JavaScript syntax, entry-point assets and the music queue. The same checks run before GitHub Pages deploys.
+Pushing to `main` checks and publishes the site.
 
-## Content and implementation
+## Changing things
 
-| File | Purpose |
+| File | What it holds |
 | --- | --- |
-| `content/site.json` | Identity, links, contact preferences and skills |
-| `content/projects.json` | Case file text, role, context, outcomes, collections and imagery |
-| `content/albums.json` | Published albums and photo references |
-| `content/albums.meta.json` | Album processing metadata |
-| `content/music.json` | Jamp queue: title, artist, 11-character official YouTube video ID |
-| `js/core.js` | Window manager, OS shell, menus and switching |
-| `js/apps-studio.js` | Photo Studio tools and desktop shortcuts |
-| `js/apps-portfolio.js` | Searchable project browser, case files, contact and image viewer |
-| `js/apps-system.js` | Persistent YouTube playback and remaining system tools |
-| `css/studio.css` | Workspace layouts, device framing and responsive refinements |
+| `content/notes.txt` | Everything personal, under one `[heading]` per place or project. See `content/VOICE.md` |
+| `content/places.json` | Places: which albums they hold, their cover, where the pin goes, and which spare edits are hidden |
+| `content/photos.json` | Every photo and its size, in the order taken. Written by `npm run photos` |
+| `content/projects.json` | Design projects |
+| `content/music.json` | The record player's songs. Covers are in `media/covers` |
+| `content/site.json` | Links and email |
+| `js/data.js` | How each project is laid out on the pile |
 
-Project descriptions distinguish independent concepts, team work, professional role overviews and physical prototypes. Prototype diagrams are explicitly labelled; they do not stand in for photos of a finished product. Flightdeck visuals are captures from the real working app, presented in CSS device frames. They are portfolio imagery, not current weather information.
+Add `?draft` to the address to see placeholders for anything unwritten. The notebook at `#write` edits the notes in the browser and copies them out.
 
-## Privacy and local preferences
+## Photos
 
-The public album JSON omits capture dates and uses regional, rounded map pins. Keep those protections when importing new photos. The image processors should be reviewed before regenerating published metadata. Photo picks and click-sound/wallpaper preferences are stored only in the visitor’s browser. No visitor photo selections are uploaded.
+They come from [jtq03/Portfolio-Photos](https://github.com/jtq03/Portfolio-Photos) and are copied as they are, never resized or renamed. `photos/` is the full view, `thumbs/` is for grids. To bring in new ones, clone that repo beside this one and run `npm run photos`, then add any new album to a place in `content/places.json`.
 
-The contact email is still marked as a placeholder. The contact app uses Jake’s existing social links until a real address is configured.
+Photos are grouped by location, not by album. Pins sit on town centres, never where a photo was taken. Capture times stay out of this repo.
 
-## Deep links
+## Maps
 
-- `?boot=shutter` / `?boot=b95` — open a workspace
-- `?album=lake-como` — open an album contact sheet
-- `?project=flightdeck` — open a project case file
+`map/` is real map data built by `scripts/map`. A new pinned place needs an `area` there, plus a `map/tile-<place>.webp`, the small map in the slideshow.
 
-## Publishing
+## Credits
 
-The repository is `jtq03/jakequerin-os`. Pushing to `main` runs `.github/workflows/pages.yml`, checks the source, and deploys to `https://jtq03.github.io/jakequerin-os/`. GitHub Pages uses **GitHub Actions** as its source.
-
-YouTube playback uses the official IFrame Player API. It starts only after a visitor chooses a track. Region restrictions, embed restrictions, browser autoplay settings or content blockers may require the provided **YouTube ↗** link. Queue entries were matched to the artist’s official channel; `Capo (feat. Sampha)` is the Mustafa track matching Jake’s “Cap” request. `Imaan` is an additional selection.
+Map data © OpenStreetMap contributors and Overture Maps Foundation, Natural Earth, Mapzen terrain tiles. MapLibre GL JS (BSD). Fonts: Dela Gothic One, Familjen Grotesk (SIL OFL) and Rock Salt (Apache 2.0). Handwriting is traced by `scripts/hand/trace.py`. Music plays through YouTube.

@@ -25,8 +25,8 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html css js content media _site/
-          rm -f _site/content/albums.meta.json
+          cp -r index.html css js data fonts map vendor content media photos thumbs _site/
+          rm -f _site/content/VOICE.md
           [ -f CNAME ] && cp CNAME _site/ || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
