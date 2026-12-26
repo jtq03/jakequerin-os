@@ -5,7 +5,10 @@ from shapely import wkb,STRtree
 from shapely.geometry import box,shape,mapping
 from shapely.ops import unary_union
 import numpy as np
-P={'lake-como':(9.24,45.99),'chamonix':(6.87,45.93),'bergen':(5.32,60.39),'banff':(-116.0,51.35),'copenhagen-christmas':(12.58,55.68),'stockholm':(18.07,59.325),'costa-rica':(-84.1,9.95),'porsche-tour':(-79.38,43.66)}
+import json as _j,os as _o
+_A=[p for p in _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'../../content/places.json')))['places'] if 'at' in p]
+P={};C={} # P: the centre each map file is cut around. C: every town that shares that file
+for p in _A:P.setdefault(p['area'],tuple(p['at']));C.setdefault(p['area'],[]).append(p['at'])
 B=json.load(open('tone/bounds.json'))
 c=duckdb.connect();os.makedirs('out',exist_ok=True)
 def rows(k,n):
@@ -15,8 +18,11 @@ def feats(g,p,d):
     g=shapely.set_precision(g,10**-d)
     return [] if g.is_empty else [{'type':'Feature','properties':p,'geometry':json.loads(shapely.to_geojson(g))}]
 def fc(l):return {'type':'FeatureCollection','features':l}
+CUT={'geneva':(-180,-85,6.5,85),'chamonix':(6.5,-85,180,85),'milan':(-180,-85,180,45.72),'lake-como':(-180,45.72,180,85)} # where two maps overlap, each keeps its own side
 def patch(k):
-    w,n,e,s=B[k];return box(w,s,e,n)
+    w,n,e,s=B[k];g=box(w,s,e,n)
+    if k in CUT:g=g.intersection(box(*CUT[k]))
+    return g
 def polys(g):
     return [q for q in shapely.get_parts(g) if q.geom_type=='Polygon']
 base=json.load(open('out/world.json'))['water']['features'] if 'worldonly' in sys.argv else []
@@ -83,7 +89,7 @@ if 'world' in sys.argv or 'worldonly' in sys.argv or not os.path.exists('out/wor
         return unary_union(G)
     D='pk/world-atlas-2.0.2/package/'
     L50,L10=topo(D+'land-50m.json'),topo(D+'land-10m.json')
-    near=unary_union([box(-8,42,22,63),box(-122,47,-110,55),box(-88,7,-80,13),box(-84,41,-74,47)])
+    near=unary_union([box(-8,42,22,63),box(-126,47,-110,55),box(-88,7,-80,13),box(-84,41,-74,47)])
     land=unary_union([shapely.simplify(L50.difference(near),.01),shapely.simplify(L10.intersection(near),.004)])
     sea=box(-180,-85.05,180,85.05).difference(land).difference(unary_union([patch(k).buffer(-.002) for k in P]))
     lk=json.load(open('geo/lakes.json'))['features'];ex=unary_union([patch(k).buffer(-.002) for k in P])

@@ -1,8 +1,8 @@
 // Content comes from ../content/*.json. This file only holds how it is presented.
 export const ROOT = document.documentElement.dataset.root;
 const json = u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r.json(); });
-const [albums, projects, sizes, glyphs, bounds, site, music, notesText] = await Promise.all([
-  json(ROOT + 'content/albums.json'), json(ROOT + 'content/projects.json'),
+const [shots, atlas, projects, sizes, glyphs, bounds, site, music, notesText] = await Promise.all([
+  json(ROOT + 'content/photos.json'), json(ROOT + 'content/places.json'), json(ROOT + 'content/projects.json'),
   json('data/sizes.json'), json('data/hand.json'), json('map/bounds.json'),
   json(ROOT + 'content/site.json'), json(ROOT + 'content/music.json'), fetch(ROOT + 'content/notes.txt').then(r => r.ok ? r.text() : '')]);
 export { glyphs, bounds, site, notesText };
@@ -13,21 +13,13 @@ export const INK = {
   blue: ['#1b4fe0', '#ffffff'], green: ['#12b886', '#141413'] };
 export const INKS = Object.keys(INK);
 
-// Town centres, never the spot a photo was taken. `z` is how close the map flies in.
-const PLACE = {
-  'lake-como': ['Lake Como, Italy', 9.24, 45.99, 10.2],
-  'chamonix': ['Chamonix, France', 6.87, 45.925, 10.9],
-  'bergen': ['Bergen, Norway', 5.32, 60.392, 11.2],
-  'banff': ['Banff, Alberta', -116.0, 51.35, 9.8],
-  'copenhagen-christmas': ['Copenhagen, Denmark', 12.58, 55.682, 12],
-  'stockholm': ['Stockholm, Sweden', 18.07, 59.325, 11.8],
-  'costa-rica': ['Costa Rica', -84.1, 9.95, 9.4],
-  'porsche-tour': ['Porsche Tour', -79.38, 43.66, 11] };
-export const places = albums.albums.map(a => {
-  const [label, lng, lat, z] = PLACE[a.id];
-  return { id: a.id, cover: a.cover, label, short: label.split(',')[0], at: [lng, lat], z, photos: a.photos.map(p => ({
-    id: p.id, key: a.id + '/' + p.id, sm: ROOT + p.sm, lg: ROOT + p.lg, r: p.w / p.h, place: a.id, label })) };
-});
+// Places and which albums belong to them live in content/places.json. A place without a pin shows everywhere but the map.
+const album = Map.groupBy ? Map.groupBy(shots, p => p.id.split('/')[0]) : shots.reduce((m, p) => { const k = p.id.split('/')[0]; return m.set(k, [...(m.get(k) || []), p]); }, new Map());
+const hide = new Set(atlas.hide), turn = new Map(shots.map((p, i) => [p, i]));
+export const places = atlas.places.map(a => ({ id: a.id, cover: a.cover, label: a.label, short: a.name, at: a.at, z: a.z, area: a.area,
+  photos: a.albums.flatMap(k => album.get(k) || []).filter(p => !hide.has(p.id)).sort((p, q) => turn.get(p) - turn.get(q)).map(p => ({ // oldest first
+    id: p.id, key: p.id, sm: `${ROOT}thumbs/${p.id}.webp`, lg: `${ROOT}photos/${p.id}.webp`, r: p.w / p.h, place: a.id, pinned: !!a.at, label: a.label })) }));
+export const mapped = places.filter(p => p.at);
 export const photos = places.flatMap(p => p.photos);
 export const placeOf = id => places.find(p => p.id === id);
 

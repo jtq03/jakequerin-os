@@ -1,6 +1,6 @@
 // "Take me somewhere": the map picks a place, flies there, and lays the photos down on it one at a time with their notes.
 // Every print stays on the map once you have seen it, so by the end the whole trip is spread out in front of you.
-import { places } from './data.js';
+import { mapped as places } from './data.js';
 import { $, el, touch, calm, shuffle, clamp } from './util.js';
 import { write, measure, wrap } from './hand.js';
 import { story, written } from './notes.js';

@@ -11,4 +11,4 @@ for f in glob.glob('out/*.json'):
     d=json.load(open(f))
     for k in('sea','water'):
         if k in d:d[k]=fix(d[k])
-    json.dump(d,open('../../v2/map/'+f.split('/')[-1],'w'),separators=(',',':'),ensure_ascii=False)
+    json.dump(d,open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'../../map/')+f.split('/')[-1],'w'),separators=(',',':'),ensure_ascii=False)

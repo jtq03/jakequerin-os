@@ -25,7 +25,7 @@ function place(ms = 0) {
     c.style.cursor = !me ? 'pointer' : z.s > 1 ? 'grab' : 'zoom-in'; c.firstChild.style.width = '100%';
   }
 }
-function info() { const p = L[i]; cap.textContent = p.label; where.hidden = !p.place; where.href = '#' + (p.place || 'map'); where.hidden ||= source === 'map'; every.hidden = !p.place || source === 'gallery';
+function info() { const p = L[i]; cap.textContent = p.label; where.hidden = !p.pinned; where.href = '#' + (p.place || 'map'); where.hidden ||= source === 'map'; every.hidden = !p.place || source === 'gallery';
   clearTimeout(wt); words.stopWriting?.(); words.replaceChildren(); const t = p.key && note(p.key); if (!t) return;
   wt = setTimeout(() => { if (!isOpen) return; if (t.length > 160) { words.innerHTML = '<p class="long"></p>'; words.firstChild.textContent = t; return; } let s = innerWidth > 760 ? 24 : 18, l = wrap(t, words.clientWidth, s); while (l.length > 2 && s > 12) l = wrap(t, words.clientWidth, --s); write(words, l.map(x => ({ text: x, size: s, lead: .32 })), { within: 500 + t.length * 16, label: t }); }, 380); }
 function go(d, ms = 340) { const n = clamp(i + d, 0, L.length - 1); i = n; z = { s: 1, x: 0, y: 0 }; off = 0; info(); place(ms); }
@@ -73,4 +73,4 @@ const end = e => { if (!pts.delete(e.pointerId) || !g || pts.size) return; const
   off = 0; bound(); place(260); };
 track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
 addEventListener('resize', () => { if (isOpen) { cells.forEach(c => c.remove()); cells.clear(); place(); } });
-export const box = { open, close, wanted: null, get isOpen() { return isOpen; } };
+export const box = { open, close, wanted: null, from: null, get isOpen() { return isOpen; } };

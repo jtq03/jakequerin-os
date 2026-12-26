@@ -1,6 +1,10 @@
 import duckdb,sys,os,time
+for v in ("AWS_ACCESS_KEY_ID","AWS_SECRET_ACCESS_KEY","AWS_SESSION_TOKEN"):os.environ.pop(v,None) # the Overture bucket is public, so read it without signing
 import duckdb_extension_httpfs
-P={'lake-como':(9.24,45.99),'chamonix':(6.87,45.93),'bergen':(5.32,60.39),'banff':(-116.0,51.35),'copenhagen-christmas':(12.58,55.68),'stockholm':(18.07,59.325),'costa-rica':(-84.1,9.95),'porsche-tour':(-79.38,43.66)}
+import json as _j,os as _o
+_A=[p for p in _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'../../content/places.json')))['places'] if 'at' in p]
+P={};C={} # P: the centre each map file is cut around. C: every town that shares that file
+for p in _A:P.setdefault(p['area'],tuple(p['at']));C.setdefault(p['area'],[]).append(p['at'])
 R='s3://overturemaps-us-west-2/release/2026-12-16.0/'
 k=sys.argv[1];x,y=P[k]
 c=duckdb.connect()
@@ -13,9 +17,10 @@ ca=os.environ.get('SSL_CERT_FILE') or '/root/.ccr/ca-bundle.crt'
 for s in (f"set ca_cert_file='{ca}'",f"set http_proxy='{os.environ['HTTPS_PROXY'].replace('http://','')}'"):
     try:c.sql(s)
     except Exception as e:print(s,e)
-def box(w,h):return f"bbox.xmin<{x+w} and bbox.xmax>{x-w} and bbox.ymin<{y+h} and bbox.ymax>{y-h}"
+def box(w,h,x=x,y=y):return f"bbox.xmin<{x+w} and bbox.xmax>{x-w} and bbox.ymin<{y+h} and bbox.ymax>{y-h}"
+def any_(w,h):return '('+' or '.join('('+box(w,h,*q)+')' for q in C[k])+')'
 Q={'water':(f"select subtype,class,ST_AsWKB(geometry) g from read_parquet('{R}theme=base/type=water/*.parquet') where {box(1.0,.6)} and ST_GeometryType(geometry) in ('POLYGON','MULTIPOLYGON')"),
-'roads':(f"select class as subtype,'' as class,ST_AsWKB(geometry) g from read_parquet('{R}theme=transportation/type=segment/*.parquet') where {box(.9,.5)} and subtype='road' and ((class in ('motorway','trunk','primary') and {box(.9,.5)}) or (class in ('secondary','tertiary') and {box(.3,.18)}) or (class in ('residential','living_street','unclassified','pedestrian') and {box(.075,.042)}))"),
+'roads':(f"select class as subtype,'' as class,ST_AsWKB(geometry) g from read_parquet('{R}theme=transportation/type=segment/*.parquet') where {box(.9,.5)} and subtype='road' and ((class in ('motorway','trunk','primary') and {box(.9,.5)}) or (class in ('secondary','tertiary') and {any_(.3,.18)}) or (class in ('residential','living_street','unclassified','pedestrian') and {any_(.075,.042)}))"),
 'towns':(f"select names.primary as subtype,class,ST_AsWKB(geometry) g, population from read_parquet('{R}theme=divisions/type=division/*.parquet') where subtype in ('locality') and {box(1.0,.6)}")}
 for n,q in Q.items():
     if os.path.exists(f'geo/{k}-{n}.parquet'):continue

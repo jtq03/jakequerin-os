@@ -1,5 +1,5 @@
 // The slideshow is a room of prints. Sideways is the next place; up and down is more from this one.
-import { places, photos, ROOT } from './data.js';
+import { places, placeOf } from './data.js';
 import { $, el, clamp, shuffle, calm, Spring } from './util.js';
 import { write, measure } from './hand.js';
 const root = $('#show'), stage = $('.stage', root), hand = $('.hand', root), playB = $('[data-a=play]', root), where = $('.where', root);
@@ -58,7 +58,7 @@ function draw(now) {
 }
 function sign(delay) {
   clearTimeout(wT); const p = col(c); if (seenCol === p) return; seenCol = p; const [a, b] = p.label.split(', ');
-  where.href = '#map'; where.dataset.place = p.id; $('img', where).src = `map/tile-${p.id}.webp`; where.setAttribute('aria-label', `See ${a} on the map`);
+  where.hidden = !placeOf(p.id).at; where.href = '#map'; where.dataset.place = p.id; if (!where.hidden) $('img', where).src = `map/tile-${p.id}.webp`; where.setAttribute('aria-label', `See ${a} on the map`);
   if (hand.firstChild) hand.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' });
   const size = Math.min(tall() ? 92 : 190, innerWidth * (tall() ? .86 : .5) / measure(a), innerHeight * .2);
   wT = setTimeout(() => live && write(hand, b ? [{ text: a, size }, { text: b, size: Math.max(22, size * .36) }] : [{ text: a, size }], { underline: true, label: p.label, speed: 1 }), delay);

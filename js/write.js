@@ -4,7 +4,7 @@ import { $, $$, el, esc } from './util.js';
 import { written, put, keys, all, about, banked } from './notes.js';
 const root = $('#write');
 const row = (k, q, pic) => `<label class="nrow${pic ? '' : ' wide'}">${pic || ''}<span><b>${esc(q)}</b><textarea data-k="${esc(k)}" rows="2">${esc(written(k))}</textarea></span></label>`;
-const count = () => { const k = keys().filter(x => !places.some(p => x.startsWith(p.id + '/'))), n = k.filter(x => written(x).trim()).length; $('.count', root).textContent = `${n} of ${k.length} written`; };
+const count = () => { const k = keys().filter(x => !x.includes('/') || x.startsWith('about/')), n = k.filter(x => written(x).trim()).length; $('.count', root).textContent = `${n} of ${k.length} written`; };
 const say = t => { $('.said', root).textContent = t; };
 const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
 export default {

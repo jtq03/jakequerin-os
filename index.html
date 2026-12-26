@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="en" data-root="../" data-draft>
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <title>Jake Querin</title>
-<meta name="claude:search" content="A designer and photographer's personal portfolio prototype. One side is travel photography: a slow full-screen slideshow, a photo wall and a halftone world map built from real terrain. The other is design work, laid out as a pile of prints you can drag around over overprinted ink type. It also has guided photo tours with short written notes, an about page, and a small record player in the menu.">
+<meta name="claude:search" content="A designer and photographer's personal portfolio. One side is travel photography: a slow full-screen slideshow, a photo wall and a halftone world map built from real terrain. The other is design work, laid out as a pile of prints you can drag around over overprinted ink type. It also has guided photo tours with short written notes, an about page, and a small record player in the menu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Photography and design work by Jake Querin.">
 <meta name="theme-color" content="#f4f4f1">
-<link rel="icon" href="data:,">
+<meta property="og:title" content="Jake Querin">
+<meta property="og:description" content="Photography and design work by Jake Querin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jtq03.github.io/jakequerin-os/">
+<meta property="og:image" content="https://jtq03.github.io/jakequerin-os/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<script>if (new URLSearchParams(location.search).has("draft")) document.documentElement.dataset.draft = ""; // ?draft shows what is still unwritten, and the notebook</script>
 <link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="css/style.css">
@@ -51,6 +58,7 @@
   <section id="wall" class="view" hidden aria-label="Gallery">
     <div class="sheet"></div>
     <div class="dock">
+      <span class="btn pick"><select aria-label="Show photos from"></select></span>
       <button class="btn" data-a="shuffle">Shuffle</button>
       <span class="grp">
         <button class="btn sq" data-a="less" aria-label="Smaller photos">−</button>
@@ -69,7 +77,7 @@
         <span class="grp">
           <button class="btn sq" data-a="prev" aria-label="Previous place">←</button>
           <button class="btn sq" data-a="next" aria-label="Next place">→</button>
-          <a class="btn" href="#gallery">All photos</a>
+          <a class="btn all" href="#gallery">All photos</a>
           <a class="btn" href="#map">All places</a>
         </span>
       </div>

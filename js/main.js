@@ -38,7 +38,7 @@ handle.addEventListener('keydown', e => { const d = { ArrowLeft: -.08, ArrowUp: 
 // ---- routes
 const views = { home: door, photos: show, gallery: wall, map: atlas, work: desk, project, about, write: notebook };
 let now = null, from = '', seen = false;
-const read = () => { const h = location.hash.slice(1); if (h === 'tour') return ['map', 'tour']; if (placeOf(h)) return ['map', h]; if (projectOf(h)) return ['project', projectOf(h)]; return [views[h] && h !== 'project' ? h : 'home']; };
+const read = () => { const h = location.hash.slice(1); if (h === 'tour') return ['map', 'tour']; if (placeOf(h)?.at) return ['map', h]; if (placeOf(h)) { box.from = h; return ['gallery']; } if (projectOf(h)) return ['project', projectOf(h)]; return [views[h] && h !== 'project' ? h : 'home']; };
 // A photo travels between the slideshow and its pin, so the two never feel like separate pages.
 const flying = async (src, a, b, ms) => { if (calm.matches) return; const im = document.createElement('img'); im.id = 'fly'; im.src = src; const w = innerWidth, set = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); document.body.append(im); await im.decode().catch(() => { }); const an = im.animate([set(a), set(b)], { duration: ms, easing: 'cubic-bezier(.6,0,.15,1)', fill: 'both' }); return { im, done: an.finished }; };
 async function toMap(id) {

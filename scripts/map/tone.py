@@ -1,7 +1,10 @@
 import math,io,os,sys,json,urllib.request,concurrent.futures as cf
 import numpy as np
 from PIL import Image
-P={'lake-como':(9.24,45.99),'chamonix':(6.87,45.93),'bergen':(5.32,60.39),'banff':(-116.0,51.35),'copenhagen-christmas':(12.58,55.68),'stockholm':(18.07,59.325),'costa-rica':(-84.1,9.95),'porsche-tour':(-79.38,43.66)}
+import json as _j,os as _o
+_A=[p for p in _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'../../content/places.json')))['places'] if 'at' in p]
+P={};C={} # P: the centre each map file is cut around. C: every town that shares that file
+for p in _A:P.setdefault(p['area'],tuple(p['at']));C.setdefault(p['area'],[]).append(p['at'])
 def t(lng,lat,z):
     n=2**z;return (lng+180)/360*n,(1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2*n
 def ll(x,y,z):

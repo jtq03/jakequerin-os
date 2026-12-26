@@ -1,4 +1,4 @@
-import { places, bounds, placeOf, ROOT } from './data.js';
+import { mapped as places, bounds, placeOf, ROOT } from './data.js';
 import { $, $$, el, clamp, lerp, touch, calm, index, Spring } from './util.js';
 import { write, measure, fill } from './hand.js';
 import { box } from './box.js';
@@ -80,9 +80,9 @@ async function build() {
   map.on('render', () => { if (!layRaf) layRaf = requestAnimationFrame(pinsUp); });
   map.on('moveend', near);
   places.forEach(p => {
-    const ps = p.photos, a = el('a', 'pin', `<b style="background-image:url(${ps[1].sm})"></b><b style="background-image:url(${(ps.find(x => x.id === p.cover) || ps[0]).sm})"></b><b style="background-image:url(${ps[3].sm})"></b>`), lead = el('div', 'lead'), dot = el('div', 'dot');
+    const ps = p.photos, lead_ = ps.find(x => x.id === p.cover) || ps[0], more = ps.filter(x => x !== lead_), a = el('a', 'pin', `<b></b><b style="background-image:url(${lead_.sm})"></b><b></b>`), lead = el('div', 'lead'), dot = el('div', 'dot');
     a.href = '#' + p.id; a.setAttribute('aria-label', p.label); pins.append(lead, dot, a);
-    const n = { p, a, lead, dot, x: 0, y: 0, f: new Spring(0, 220, 20) }; nodes.push(n);
+    const n = { p, a, lead, dot, x: 0, y: 0, f: new Spring(0, 220, 20), sides() { this.sides = null; [0, 2].forEach((k, i) => a.children[k].style.backgroundImage = `url(${more[Math.floor(more.length * (i + 1) / 3)].sm})`); } }; nodes.push(n);
     a.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; n.hot = true; a.classList.add('on'); list.mark(places.indexOf(p)); map.triggerRepaint(); });
     a.addEventListener('pointerleave', () => { n.hot = false; a.classList.remove('on'); list.mark(-1); map.triggerRepaint(); });
   });
@@ -97,17 +97,21 @@ const frameFor = p => { const h = home(); if (!h.bounds) return { center: p.at, 
 const fly = o => calm.matches ? map.jumpTo(o) : map.flyTo({ curve: 1.5, essential: true, ...o });
 
 // Pins keep to their towns but push each other apart until none overlap.
-let was = 0; const towns = [];
+let was = 0, held; const towns = [];
 function pinsUp(now) {
   layRaf = 0; if (!live) return; const dt = Math.min(.033, (now - was) / 1000); was = now; const z = map.getZoom(), S = touch.matches ? 54 : 68, W = innerWidth, H = innerHeight; let busy = false;
   const fan = clamp((z - 4.4) / 3) * S * .62;
-  const T = nodes.map(n => { const q = at(n.p.at); return { n, ax: q.x, ay: q.y, x: q.x, y: q.y - S * .95, r: S * .56 }; });
+  // towns that land almost on top of each other share the first one's pin until you zoom in
+  const spots = new Map(nodes.map(n => [n, at(n.p.at)])), up = [], first = n => n.hot ? 0 : n.p.id === held ? 1 : 2;
+  for (const n of [...nodes].sort((a, b) => first(a) - first(b))) { const q = spots.get(n), was = n.folded; n.folded = !n.hot && up.some(o => Math.hypot(o.x - q.x, o.y - q.y) < S * .24); if (!n.folded && !n.hot) up.push(q); if (was !== n.folded) for (const e of [n.a, n.lead]) e.classList.toggle('folded', n.folded); }
+  const T = nodes.filter(n => !n.folded).map(n => { const q = spots.get(n); return { n, ax: q.x, ay: q.y, x: q.x, y: q.y - S * .95, r: S * .56 }; });
+  for (const n of nodes) if (n.folded) { const q = spots.get(n); n.x = n.y = 0; n.dot.style.display = ''; n.dot.style.transform = `translate(${q.x}px,${q.y}px)`; }
   for (let k = 0; k < 40; k++) for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
     const a = T[i], b = T[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, m = S * 1.22; if (d < m) { const s = (m - d) / d / 2; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
   for (const t of T) {
     const n = t.n, ox = t.x - t.ax, oy = t.y - t.ay; if (n.x === 0 && n.y === 0) { n.x = ox; n.y = oy; }
     n.x = lerp(n.x, ox, .18); n.y = lerp(n.y, oy, .18); if (Math.hypot(n.x - ox, n.y - oy) > .3) busy = true;
-    n.f.to = n.hot ? Math.max(fan, S * .62) : fan; if (n.f.step(dt || .016)) busy = true;
+    n.f.to = n.hot ? Math.max(fan, S * .62) : fan; if (n.f.to > 0) n.sides?.(); if (n.f.step(dt || .016)) busy = true;
     const vis = t.ax > -120 && t.ax < W + 120 && t.ay > -120 && t.ay < H + 160; for (const e of [n.a, n.lead, n.dot]) e.style.display = vis ? '' : 'none'; if (!vis) continue;
     n.a.style.transform = `translate(${t.ax + n.x}px,${t.ay + n.y}px)`; n.a.style.setProperty('--w', S + 'px'); n.a.style.setProperty('--f', n.f.x);
     n.dot.style.transform = `translate(${t.ax}px,${t.ay}px)`; n.lead.style.width = Math.hypot(n.x, n.y) + 'px'; n.lead.style.transform = `translate(${t.ax}px,${t.ay}px) rotate(${Math.atan2(n.y, n.x)}rad)`;
@@ -122,7 +126,7 @@ function pinsUp(now) {
   if (busy) layRaf = requestAnimationFrame(pinsUp);
 }
 async function street(p) { // roads, shoreline and town names load only for places you visit
-  if (loaded.has(p.id)) return; loaded.add(p.id); const d = await json(`map/${p.id}.json`), k = p.id, [w, n, e, s] = bounds[k], z = (a, b) => ['interpolate', ['linear'], ['zoom'], a, 0, b, 1];
+  const k = p.area; if (loaded.has(k)) return; loaded.add(k); const d = await json(`map/${k}.json`), [w, n, e, s] = bounds[k], z = (a, b) => ['interpolate', ['linear'], ['zoom'], a, 0, b, 1];
   const put = () => {
     map.addSource(k + '-t', { type: 'image', url: abs(`map/${k}.webp`), coordinates: [[w, n], [e, n], [e, s], [w, s]] });
     map.addLayer({ id: k + '-t', type: 'raster', source: k + '-t', paint: { 'raster-opacity': z(6.5, 8), 'raster-fade-duration': 0 } }, 'sea');
@@ -139,16 +143,17 @@ let worldWater = [];
 // zooming in far enough by hand opens the place; zooming back out closes it
 function near(e) { if (!live || tour.live || !e.originalEvent) return; const z = map.getZoom();
   if (open && z < 7.2) return go('map', true);
-  if (!open && z > 8) { const n = nodes.find(n => { const q = at(n.p.at); return q.x > innerWidth * .1 && q.x < innerWidth * .9 && q.y > 0 && q.y < innerHeight; }); if (n) { quiet = true; go(n.p.id, true); } } }
+  if (!open && z > 8) { const mid = n => { const q = at(n.p.at); return Math.hypot(q.x - innerWidth / 2, q.y - innerHeight / 2); }, n = [...nodes].sort((a, b) => mid(a) - mid(b)).find(n => { const q = at(n.p.at); return q.x > innerWidth * .1 && q.x < innerWidth * .9 && q.y > 0 && q.y < innerHeight; }); if (n) { quiet = true; go(n.p.id, true); } } }
 let quiet = false, seen;
 function show(p) {
   open = p; root.classList.toggle('opened', !!p); sheet.classList.toggle('open', !!p); sheet.inert = !p; $('.hand', sheet).stopWriting?.(); $('.hand', sheet).replaceChildren();
+  $('.head .all', sheet).onclick = () => { box.from = p?.id; };
   if (!p) return; list.reset(); street(p);
   { const h = $('.hand', sheet), t = touch.matches; write(h, [{ text: p.short, size: Math.min(t ? 60 : 118, innerWidth * (t ? .5 : .55) / measure(p.short)) }], { delay: 420, halo: '#f4f4f1', underline: !t, label: p.label, speed: 1.25 }); }
   const [first, ...rest] = story(p.id), n = $('.about', sheet); n.textContent = first || ''; n.hidden = !first;
   // the other notes are spread evenly between the photos
   const P = p.photos.length, after = new Map(rest.slice(0, P).map((t, j, a) => [Math.floor((j + 1) * P / (a.length + 1) - 1e-6), j]));
-  strip.innerHTML = p.photos.map((q, i) => `<a href="#${p.id}" style="aspect-ratio:${q.r}" draggable="false"><img src="${q.sm}" alt="${p.label}, photo ${i + 1}" draggable="false"></a>` + (after.has(i) ? `<div class="card-note" data-t="${after.get(i)}"></div>` : '')).join(''); strip.scrollLeft = 0;
+  strip.innerHTML = p.photos.map((q, i) => `<a href="#${p.id}" style="aspect-ratio:${q.r}" draggable="false"><img src="${q.sm}" alt="${p.label}, photo ${i + 1}" draggable="false"${i > 8 ? ' loading="lazy"' : ''}></a>` + (after.has(i) ? `<div class="card-note" data-t="${after.get(i)}"></div>` : '')).join(''); strip.scrollLeft = 0;
   const cards = $$('a', strip), H = cards[0].clientHeight; seen?.disconnect(); seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); const c = e.target; fill(c, rest[c.dataset.t], c.clientWidth - 36, H - 36); }), { root: strip, threshold: .3 });
   $$('.card-note', strip).forEach(c => { c.style.width = Math.min(innerWidth * .8, clamp(190 + rest[c.dataset.t].length * 1.1, 260, 460)) + 'px'; seen.observe(c); });
   cards.forEach((a, i) => { a.onclick = e => { e.preventDefault(); e.stopPropagation(); if (!moved) box.open(p.photos, i, k => cards[k], { from: 'map' }); }; });
@@ -177,9 +182,9 @@ function endTour() { if (!tour.live) return; tour.stop(); root.classList.remove(
 export default {
   root, onGo: f => go = f,
   warm() { if (making || !root.hidden) return; root.classList.add('warm'); root.hidden = false; make().finally(() => { root.classList.remove('warm'); if (!live) root.hidden = true; }); },
-  frame(id) { map.jumpTo({ ...frameFor(placeOf(id)), padding: { top: 0, left: 0, right: 0, bottom: 0 } }); },
-  pin(id) { const n = nodes.find(n => n.p.id === id); if (!n || n.a.style.display === 'none') return; const r = n.a.children[1].getBoundingClientRect(); return r.width ? { el: n.a, rect: r, photo: n.p.photos.find(q => q.id === n.p.cover) || n.p.photos[0] } : null; },
-  visible() { return nodes.filter(n => n.a.style.display !== 'none').map(n => n.p.id); },
+  frame(id) { held = id; map.jumpTo({ ...frameFor(placeOf(id)), padding: { top: 0, left: 0, right: 0, bottom: 0 } }); },
+  pin(id) { const n = nodes.find(n => n.p.id === id); if (!n || n.folded || n.a.style.display === 'none') return; const r = n.a.children[1].getBoundingClientRect(); return r.width ? { el: n.a, rect: r, photo: n.p.photos.find(q => q.id === n.p.cover) || n.p.photos[0] } : null; },
+  visible() { return nodes.filter(n => !n.folded && n.a.style.display !== 'none').map(n => n.p.id); },
   async enter(id) {
     live = true; const p = id && placeOf(id), fresh = !map, was = tour.live; endTour(); root.classList.remove('warm'); await make(); map.resize();
     if (!live) return; if (id === 'tour') return begin(); if (was && !p) { const f = frameFor(placeOf(last)); fly({ ...f, padding: { top: 0, left: 0, right: 0, bottom: 0 }, duration: 1800 }); return; }
